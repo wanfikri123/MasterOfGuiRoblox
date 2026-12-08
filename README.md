@@ -1,47 +1,42 @@
 # MasterOfGuiRoblox
 
-**Principal-level Roblox GUI/UX design, engineering, motion and quality system.**
+**A compact, full-access Roblox Studio production skill system.**
 
-A compact five-skill agent framework backed by reusable asset indexes, UX patterns, motion recipes, design templates, Luau examples and automated repository checks.
+The agent's default behaviour is to inspect the connected Studio toolset and execute the user's requested work directly. Granted Studio access must not be mistaken for a missing capability, and missing capabilities must not be hidden or fabricated.
 
-## Five skills only
+## Two skills only
 
 | Skill | Responsibility |
 |---|---|
-| [Master](SKILL.md) | Orchestration, standards, asset routing and release authority |
-| [Visual UX](skills/visual-ux/SKILL.md) | Player journeys, UX architecture, visual identity and design systems |
-| [UI Engineering](skills/ui-engineering/SKILL.md) | Luau architecture, responsive UI, state, security and performance |
-| [Motion & Cinematics](skills/motion-cinematics/SKILL.md) | UX animation, transitions, timelines and cutscene UI |
-| [Visual Intelligence](skills/visual-intelligence/SKILL.md) | Screenshot/frame audits, scoring, comparison and QA |
+| [Master Operator](SKILL.md) | Tool discovery, access semantics, execution routing, project integrity, release authority and truthful limitation handling |
+| [Studio Production](skills/studio-production/SKILL.md) | Complete Roblox Studio building, Luau, UI/UX, animation, assets, integration, testing, debugging and publishing |
 
-## Included production libraries
+The previous visual design, engineering, motion and visual QA disciplines are consolidated into the Studio Production specialist. Root instructions remain the single execution contract.
 
-- `assets/` — curated UI/icon/font/audio discovery index, provenance registry and licensing rules.
-- `library/UX-PATTERNS.md` — reusable game UX patterns for HUD, inventory, shop, onboarding, settings, feedback and more.
-- `library/MOTION-RECIPES.md` — interaction and transition timing/easing recipes with failure cases.
-- `templates/` — design tokens, component spec and screen-review report.
-- `examples/luau/` — reusable lifecycle-aware TweenDirector example.
-- `references/` — Roblox primary docs, accessibility standards and visual QA lab.
-- `.github/workflows/` — CI checks for skill count, frontmatter, JSON and registry integrity.
+## Production libraries
 
-## Token-efficient use
+- `assets/` — curated asset discovery, provenance and licence tracking.
+- `library/UX-PATTERNS.md` — HUD, inventory, shop, onboarding, settings, feedback and other UX patterns.
+- `library/MOTION-RECIPES.md` — animation timing, easing, transitions and failure cases.
+- `templates/` — design tokens, component specifications and screen reviews.
+- `examples/luau/` — reusable lifecycle-aware Luau examples.
+- `references/` — official Roblox documentation and visual QA protocols.
+- `.github/workflows/` — repository validation.
 
-Read [Master](SKILL.md) first. Then load only the specialist skill and one relevant library page. Do not load the entire repository for routine tasks.
+## Important capability boundary
 
-## Asset and licence policy
+A skill cannot grant Roblox permissions, install missing connectors, create unavailable Studio tools or bypass Roblox restrictions. It can and must teach the agent to inspect its actual tools, use every relevant supported operation, try alternate supported routes and report only verified limitations. This repository does not itself connect to Studio; the runtime agent must have a Studio integration, plugin, CLI or other supported execution surface.
 
-This repository indexes third-party sources; it does not mirror their art or grant additional rights. Each asset must be checked at its original source. Record creator, exact licence/version, attribution, modifications, source URL and Roblox asset ID before shipping. See [Asset Library](assets/ASSET-LIBRARY.md) and [Asset Registry](assets/ASSET-REGISTRY.json).
+## Asset licensing
+
+The asset library is an index, not a bundle of third-party artwork or a blanket reuse licence. Verify each asset's current licence and record attribution, modifications, source and Roblox asset ID before shipping.
 
 ## Validation
 
-Run locally:
+Run:
 
 ```bash
 python scripts/validate_repo.py
 ```
 
-GitHub Actions runs the same checks on pushes and pull requests. CI validates repository structure and metadata; it does not compile Luau or test Roblox Studio runtime behaviour.
-
-## Scope and limitations
-
-This is an agent skill and production-reference repository—not a Roblox Studio plugin, hosted asset CDN, automatic screenshot vision engine or game runtime. Actual visual inspection requires image access; functional/device testing requires Roblox Studio or an equivalent test environment. The agent must report those evidence limits honestly.
+CI validates skill count, frontmatter, JSON and registry integrity. It does not run Roblox Studio, compile all Luau or prove runtime behaviour.
