@@ -216,7 +216,7 @@ def validate_markdown_links(errors: list[str]) -> None:
         if ".git" in path.parts:
             continue
         text = path.read_text(encoding="utf-8")
-        for _, destination in pattern.findall(text):
+        for destination in pattern.findall(text):
             destination = destination.strip().strip("<>")
             if not destination or destination.startswith(
                 ("https://", "http://", "mailto:", "data:")
