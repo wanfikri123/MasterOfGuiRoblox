@@ -1,33 +1,22 @@
 # MasterOfGuiRoblox
 
-A modular, multi-specialist Roblox UI/UX engineering and evaluation system for AI agents.
+A compact, production-oriented Roblox GUI skill system for design, implementation, animation and evidence-based visual QA.
 
-## Start here
-- [Master orchestrator](./SKILL.md) — task routing, production workflow, role coordination, quality gates.
-- [Reference library](./references/REFERENCES.md) — official Roblox documentation and accessibility references.
+## Exactly five skills
+1. **Master** — `/SKILL.md`: routes work and enforces release gates.
+2. **Visual UX** — `skills/visual-ux/SKILL.md`: art direction, layout and usability.
+3. **UI Engineering** — `skills/ui-engineering/SKILL.md`: Luau, responsive UI, state, security and performance.
+4. **Motion & Cinematics** — `skills/motion-cinematics/SKILL.md`: tweens, button feedback and cutscene UI.
+5. **Visual Intelligence** — `skills/visual-intelligence/SKILL.md`: screenshot/frame audits, A/B comparison, scoring and QA.
 
-## Specialist skills
-| Specialist | Responsibility |
-|---|---|
-| [Visual Design](./skills/visual-design/SKILL.md) | Art direction, composition, hierarchy, typography, originality |
-| [GUI Engineering](./skills/gui-engineering/SKILL.md) | ScreenGui architecture, Luau, layouts, input, lifecycle |
-| [Responsive Design](./skills/responsive-design/SKILL.md) | Mobile, tablet, desktop, ultrawide, console, safe areas |
-| [Motion Design](./skills/motion-design/SKILL.md) | Tween choreography, transitions, interaction feedback |
-| [Cinematic UI](./skills/cinematic-ui/SKILL.md) | Cutscenes, dialogue, subtitles, choices, recovery |
-| [Component Systems](./skills/component-systems/SKILL.md) | Design tokens, reusable controls, modals, forms |
-| [Game UI Systems](./skills/game-ui-systems/SKILL.md) | HUD, inventory, shop, menus, settings, live operations |
-| [Accessibility](./skills/accessibility/SKILL.md) | Text scaling, contrast, reduced motion, input diversity |
-| [Performance](./skills/performance-and-lifecycle/SKILL.md) | Profiling, instance cost, cleanup, lifecycle |
-| [Security and State](./skills/security-and-state/SKILL.md) | Server authority, remotes, purchases, state integrity |
-| [UI Judge](./skills/ui-judge/SKILL.md) | Score, compare, rank, diagnose, iterate |
-| [Research](./skills/research-and-references/SKILL.md) | API verification, research method, source quality |
-| [QA](./skills/qa-and-verification/SKILL.md) | Functional, visual, responsive, regression testing |
+## Token-efficient design
+Load the master router first, then only the specialist(s) required. Detailed visual-inspection protocol and official documentation remain in `references/` and are read only when needed. Avoid loading every file for every task.
 
-## Special feature: UI Judge
-The judge uses a weighted 100-point scorecard, evidence levels E0–E5, P0–P3 defect severity, hard caps, reference benchmarking, A/B comparison, animation review, responsive review, and iterative re-scoring. It must explain scores with observable evidence and cannot claim a screenshot proves functionality or performance.
+## Visual Intelligence Lab
+See [GUI-VISION-LAB](references/GUI-VISION-LAB.md) for screenshot/frame inspection, defect reporting and comparison protocol.
 
-## Usage
-Give the agent this repository. Instruct it to read SKILL.md first, route to specialist skills for each task, inspect the existing Roblox project before editing, and run the UI Judge before sign-off.
+## Documentation
+See [official references](references/REFERENCES.md). Prefer Roblox Creator Hub for current APIs. Open-source tools/assets are preferred when suitable; closed-source tools are permitted when justified by quality, licence and cost.
 
-## Standards
-No generic AI-slop, fake interactions, invented APIs/assets, fixed-resolution assumptions, unverified claims, or client-authoritative rewards. Production-ready means visual quality, working behaviour, responsive adaptation, accessibility, performance, security, cleanup, and evidence-based QA together.
+## Important
+This repository contains agent instructions and reference links, not a Roblox Studio plugin or autonomous visual-recognition runtime. Actual screenshot inspection and runtime testing require the agent's image/tool access and Roblox Studio test environment.
