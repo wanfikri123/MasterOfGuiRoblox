@@ -22,7 +22,7 @@ for path in skill_files + ([master] if master.exists() else []):
     if not content.startswith("---\n"):
         errors.append(f"Missing YAML frontmatter: {path.relative_to(ROOT)}")
     if len(content.split()) > 3000:
-        errors.append(f"Skill exceeds 2400 words: {path.relative_to(ROOT)}")
+        errors.append(f"Skill exceeds 3000 words: {path.relative_to(ROOT)}")
 
 registry = ROOT / "assets" / "ASSET-REGISTRY.json"
 if registry.exists():
