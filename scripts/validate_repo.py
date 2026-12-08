@@ -211,7 +211,7 @@ def validate_tween_director_contract(errors: list[str]) -> None:
 
 
 def validate_markdown_links(errors: list[str]) -> None:
-    pattern = re.compile(r"!?\\[([^\\]]*)\\]\\(([^)]+)\\)")
+    pattern = re.compile(r"\]\(([^)]+)\)")
     for path in sorted(ROOT.rglob("*.md")):
         if ".git" in path.parts:
             continue
