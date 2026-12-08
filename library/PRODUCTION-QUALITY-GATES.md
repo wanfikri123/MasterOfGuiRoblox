@@ -10,7 +10,7 @@ Do not edit Roblox-owned CoreGui. Distinguish source templates from runtime clon
 
 ## 2. Evidence levels
 
-Assign each audited screen one evidence level:
+Assign each screen a visual/interaction evidence level and report audio evidence separately:
 
 | Level | Meaning |
 |---|---|
@@ -19,9 +19,10 @@ Assign each audited screen one evidence level:
 | E2 — Render inspected | Actual Studio/runtime screenshot reviewed |
 | E3 — Interaction tested | Primary and failure paths executed |
 | E4 — Device verified | Tested on the relevant device emulator/runtime and input mode |
-| E5 — Audio listened | Actual audio preview/playback heard in context |
+| A0 — Metadata only | Sound tree/properties read; audio was not heard |
+| A1 — Audio listened | Actual audio preview/playback heard in context |
 
-Evidence levels are cumulative only when the underlying checks were performed. A source read is not a screenshot; a screenshot is not an interaction test; reading SoundId is not hearing audio. Keep separate visual and audio evidence where appropriate. State viewport, orientation, input mode, UI state, build/revision and capture conditions.
+Visual evidence levels E0–E4 are cumulative only when the underlying checks were performed. A source read is not a screenshot; a screenshot is not an interaction test. Audio evidence is separate: A0 means metadata/source inspection only; A1 means actual playback was heard in context. Reading SoundId is never A1. State viewport, orientation, input mode, UI state, build/revision and capture conditions.
 
 ## 3. Design and UX gates
 
