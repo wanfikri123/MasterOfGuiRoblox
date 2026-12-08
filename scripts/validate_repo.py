@@ -19,7 +19,7 @@ for path in ROOT.rglob("*.json"):
 
 for path in skill_files + ([master] if master.exists() else []):
     content = path.read_text(encoding="utf-8")
-    if not content.startswith("---\\n"):
+    if not content.startswith("---\n"):
         errors.append(f"Missing YAML frontmatter: {path.relative_to(ROOT)}")
     if len(content.split()) > 2400:
         errors.append(f"Skill exceeds 2400 words: {path.relative_to(ROOT)}")
@@ -32,7 +32,7 @@ if registry.exists():
         errors.append("Duplicate asset registry IDs")
 
 if errors:
-    print("\\n".join(f"ERROR: {e}" for e in errors))
+    print("\n".join(f"ERROR: {e}" for e in errors))
     sys.exit(1)
 
 print(f"OK: {len(skill_files) + 1} skills, JSON valid, asset IDs unique.")
