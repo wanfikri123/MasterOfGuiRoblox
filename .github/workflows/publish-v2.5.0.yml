@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   validate-release:
-    if: \${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: Checkout release source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
 
@@ -57,9 +57,9 @@ jobs:
           LUAU_SHA256: "f568cabf32f3ab69ce164de023cc0a089027092395b03ac66ec7093570f11bc4"
         run: |
           curl --fail --location --retry 3 \
-            "https://github.com/luau-lang/luau/releases/download/\${LUAU_VERSION}/luau-ubuntu.zip" \
+            "https://github.com/luau-lang/luau/releases/download/${LUAU_VERSION}/luau-ubuntu.zip" \
             --output /tmp/luau-ubuntu.zip
-          echo "\${LUAU_SHA256}  /tmp/luau-ubuntu.zip" | sha256sum --check
+          echo "${LUAU_SHA256}  /tmp/luau-ubuntu.zip" | sha256sum --check
           mkdir -p /tmp/luau-bin
           unzip -q /tmp/luau-ubuntu.zip -d /tmp/luau-bin
           compiler="$(find /tmp/luau-bin -type f -name luau-compile -print -quit)"
@@ -70,15 +70,15 @@ jobs:
       - name: Compile all bundled Luau examples
         run: |
           mapfile -d '' files < <(find examples -type f -name '*.luau' -print0)
-          test "\${#files[@]}" -gt 0
-          for file in "\${files[@]}"; do
+          test "${#files[@]}" -gt 0
+          for file in "${files[@]}"; do
             echo "Compiling $file"
             "$LUAU_COMPILER" "$file" >/dev/null
           done
 
   publish:
     needs: validate-release
-    if: \${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -92,13 +92,13 @@ jobs:
       - name: Checkout validated release notes
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
         with:
-          ref: \${{ github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 1
           persist-credentials: false
 
       - name: Publish immutable V2.5.0
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           TAG: v2.5.0
           RELEASE_TITLE: MasterOfGuiRoblox v2.5.0 — Five-Skill Production System
         run: |

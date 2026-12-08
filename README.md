@@ -2,7 +2,7 @@
 
 **Five-role production system for Roblox UI/UX, Luau engineering, motion, perception and regression QA.**
 
-<badge>Version 2.5.0</badge>
+**Version: 2.5.0**
 
 MasterOfGuiRoblox is an agent skill system for building and improving real Roblox interfaces without replacing working game behaviour with generic redesigns. It routes design, code, animation and independent QA to separate specialists, with shared production contracts and evidence-based acceptance.
 
