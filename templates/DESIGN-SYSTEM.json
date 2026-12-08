@@ -1,0 +1,48 @@
+{
+  "name": "Project UI System",
+  "version": "1.0.0",
+  "metadata": {
+    "game": "REPLACE_ME",
+    "genre": "REPLACE_ME",
+    "platforms": ["mobile", "tablet", "desktop", "console"],
+    "artDirection": ["REPLACE_ME"],
+    "owner": "REPLACE_ME"
+  },
+  "breakpoints": {
+    "compact": "Define using viewport and composition constraints, not device brand",
+    "regular": "Define after target-device inspection",
+    "expanded": "Define after target-device inspection"
+  },
+  "tokens": {
+    "color": {
+      "surface": "#171A21",
+      "surfaceRaised": "#222733",
+      "textPrimary": "#F5F7FA",
+      "textSecondary": "#B7C0CC",
+      "accent": "#77A9FF",
+      "success": "#5CCB91",
+      "warning": "#F2BE62",
+      "danger": "#F07878"
+    },
+    "spacing": { "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32 },
+    "radius": { "sm": 4, "md": 8, "lg": 12 },
+    "motionMs": { "instant": 80, "fast": 140, "normal": 220, "slow": 320 }
+  },
+  "typography": {
+    "fontFamily": "REPLACE_ME",
+    "scale": { "caption": 12, "body": 16, "subheading": 20, "heading": 28, "display": 36 },
+    "rules": ["Test long strings and localisation", "Respect player text scale", "Do not use font size as the only hierarchy signal"]
+  },
+  "components": [],
+  "accessibility": {
+    "reducedMotion": true,
+    "nonColorStatus": true,
+    "keyboardGamepadFocus": true,
+    "touchTargets": "Set and validate target size for actual devices"
+  },
+  "assetPolicy": {
+    "requireProvenance": true,
+    "requireLicenceEvidence": true,
+    "noUnverifiedRedistribution": true
+  }
+}

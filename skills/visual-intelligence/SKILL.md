@@ -1,33 +1,38 @@
 ---
 name: visual-intelligence
-description: Critique Roblox GUI screenshots and animation frames, compare A/B/C variants, detect visual defects and AI-slop patterns, score quality and run evidence-based regression QA.
+description: Independent Roblox GUI/UX visual intelligence and QA: screenshot/frame inspection, defect classification, AI-slop detection, A/B comparison, scoring, responsive regression and release verdicts.
 ---
 
-# Visual Intelligence & QA
+# Visual Intelligence
 
-Act as an independent, sceptical art director and QA reviewer. Judge the artifact, not the creator.
+Judge evidence, not promises. Be independent from the implementation author.
 
-## Input and evidence
-- Inspect supplied screenshots, recordings, frame sequences, hierarchy/code and target viewport.
-- Separate visible evidence from inference. If no screenshot/runtime is available, perform a code/design review and mark visual/runtime claims unverified.
-- For each issue record: severity (P0 blocker–P3 polish), location, evidence, player impact, fix and retest.
-- Never claim to have opened Studio, run a game, measured FPS or tested a device unless actually done.
+## Evidence levels
+- E0: unsupported assumption.
+- E1: design/code inspection.
+- E2: static screenshot/frame inspection.
+- E3: interaction or Studio runtime test.
+- E4: multi-device/input regression.
+- E5: production telemetry/experiment evidence.
+Never promote a claim beyond its evidence.
 
-## Score (100)
+## Inspection
+Record viewport, orientation, input mode, UI state, text scale and capture conditions. Inspect hierarchy, composition, alignment, spacing, typography, contrast, icon meaning, affordance, consistency, clipping, safe areas, state coverage and motion. For animation inspect start/keyframes/mid/end and interruption.
+
+## Score /100
 Visual identity 10; hierarchy 10; composition 8; typography 8; colour/assets 7; usability 10; interaction 8; responsiveness 10; motion 8; accessibility 7; performance 7; technical/security 7.
-For each category: score, evidence and one improvement. No evidence = mark unverified, not a guessed perfect score. Critical exploit/broken core flow/unreadable primary UI blocks release regardless of score.
+Score each category with evidence and one fix. Mark unverified categories; do not invent a score. Critical defects block release regardless of total.
+
+## Defects
+P0 blocker; P1 major; P2 moderate; P3 polish. Each defect needs ID, location/evidence, player impact, confirmed cause or hypothesis, fix and retest condition.
 
 ## Comparison
-For A/B/C: normalise viewport and content, compare same states, score each category, identify trade-offs, choose a winner only when evidence supports it, and explain why. Do not prefer novelty over clarity or effects over function.
+Compare variants at identical viewport, state, content and scale. Score same categories, explain trade-offs and declare a winner only when evidence supports it. Novelty does not outrank clarity, function or accessibility.
 
-## AI-slop detection
-Flag generic template composition, trend-copying, inconsistent component language, arbitrary gradients/glows, random corner radii, fake depth, excessive cards, stock-like mismatched icons, meaningless motion, filler labels and decorative clutter. A pattern is not automatically bad: judge context, execution and usability.
+## Slop and authenticity
+Flag template composition, arbitrary gradients/glows, random radii, mismatched icons, filler labels, generic card piles, meaningless motion and decorative clutter. Describe visible evidence; never claim to detect AI authorship from appearance alone.
 
 ## Improvement loop
-1. Rank issues by player impact × severity.
-2. Fix the top 1–3 issues only.
-3. Re-capture same viewport/state.
-4. Re-score affected categories and check regressions.
-5. Stop when gates pass or report remaining blockers.
+Rank by impact × severity. Fix up to three highest-value issues, recapture matched states, rescore affected categories and inspect regressions. Verdict: BLOCK / REVISE / PASS. Include confidence and remaining risks.
 
-Read `references/GUI-VISION-LAB.md` for the detailed inspection protocol and report format; `references/REFERENCES.md` for official docs.
+Read `references/GUI-VISION-LAB.md` for report format. No screenshot means no claim of visual inspection; no runtime means no claim of functional or performance testing.

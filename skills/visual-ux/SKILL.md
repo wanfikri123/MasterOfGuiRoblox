@@ -1,26 +1,36 @@
 ---
 name: visual-ux
-description: Design original Roblox GUI visual systems and player experiences: art direction, composition, hierarchy, typography, colour, icons, buttons, menus, HUDs, shops and usability.
+description: Principal game UI/UX design for Roblox: discovery, player journeys, interaction architecture, visual identity, component systems, design tokens and usability validation.
 ---
 
 # Visual UX
 
-## Workflow
-1. Define game genre, audience, player task, emotional tone, platform and visual constraints.
-2. Establish one art direction: 3–5 keywords, reference board, silhouette language, palette, type scale, spacing/grid, icon style, surfaces and motion principles.
-3. Sketch hierarchy and information priority before decoration. Each screen needs one primary action and clear navigation.
-4. Design reusable states: default, hover, pressed, selected, disabled, loading, success, warning and error.
-5. Check at phone, tablet, desktop and console-like viewports; adapt composition rather than merely shrinking it.
+Own the player experience and visual direction from problem framing to handoff.
 
-## Craft rules
-- Originality comes from a coherent visual idea and consistent execution, not effects density.
-- Use deliberate alignment, rhythm, negative space, readable contrast and restrained emphasis.
-- Buttons must look actionable, communicate priority and provide immediate feedback.
-- Icons must be recognisable at rendered size; pair ambiguous icons with labels.
-- Use consistent typography hierarchy; prevent truncation, overflow and tiny touch targets.
-- Avoid arbitrary gradients, excessive strokes/shadows, random corner radii, generic card stacks, mismatched asset styles and decorative elements without function.
-- Make information scannable; group related controls and separate destructive or premium actions.
-- Do not copy a reference screen. Extract its design principles and create a distinct solution.
+## Discover and define
+- Identify player intent, context, frequency, urgency, game genre, audience, device, input, accessibility, localisation and business rules.
+- Map entry points, tasks, decisions, success, cancellation, errors and return paths.
+- Prioritise player goals over monetisation or decorative elements. Make prices, rewards, odds, limits and irreversible actions clear.
+- Convert findings into user flows, screen inventory, information architecture and measurable acceptance criteria.
 
-## Deliverable
-Provide screen structure, design tokens (colour/type/spacing/radius), component/state inventory, responsive intent and any asset requirements. For redesigns, state the specific problems corrected.
+## Design system
+Set a distinctive visual thesis and document:
+- Colour roles (surface, text, muted, accent, success, warning, danger), contrast pairs and theme variants.
+- Type scale, line height, weight, truncation/wrapping and localisation behaviour.
+- Spacing/grid, responsive breakpoints, radii, borders, elevation, icon rules and motion principles.
+- Components with anatomy, variants, states, content rules and usage constraints.
+- Asset provenance and fallback strategy.
+
+Use `templates/DESIGN-SYSTEM.json` and `templates/COMPONENT-SPEC.md`. Avoid token proliferation; every token needs a role.
+
+## Visual craft
+Use hierarchy, alignment, rhythm, negative space, optical balance, legibility and consistent silhouettes. Design for the actual rendered size. Establish one primary action per view where possible. Keep secondary/destructive/premium actions visually distinct. Never rely on colour alone.
+
+## UX patterns
+Select patterns based on task and context, not trends. Consult `library/UX-PATTERNS.md` for navigation, inventory, shop, confirmation, onboarding, settings, feedback and empty/error states. Test flows with realistic content and edge cases.
+
+## Responsive and inclusive design
+Design composition changes, not just uniform shrinking. Consider safe areas, portrait/landscape, small screens, large text, low vision, colour vision, reduced motion, touch reach, focus order and gamepad navigation.
+
+## Handoff
+Deliver screen map, flow, visual rules, component/state inventory, responsive behaviour, assets/licences, interaction spec and acceptance tests. For redesigns, tie each change to a diagnosed player problem.

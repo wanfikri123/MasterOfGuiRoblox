@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "policy": "Index only. No third-party asset files are redistributed by this repository.",
+  "entries": [
+    {
+      "id": "kenney-ui-pack",
+      "name": "Kenney UI Pack",
+      "creator": "Kenney",
+      "url": "https://kenney.nl/assets/ui-pack",
+      "category": ["ui", "buttons", "panels", "sliders"],
+      "formats": ["PNG", "vector files (check current download)"],
+      "license": "CC0-1.0",
+      "licenseEvidence": "Official asset page states Creative Commons CC0.",
+      "attribution": "Not required; optional credit to Kenney.",
+      "redistribution": "Verify included licence and source files; this repository does not mirror the pack.",
+      "status": "source-checked",
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "tabler-icons",
+      "name": "Tabler Icons",
+      "creator": "Tabler contributors",
+      "url": "https://github.com/tabler/tabler-icons",
+      "category": ["icons", "outline", "filled"],
+      "formats": ["SVG"],
+      "license": "MIT",
+      "licenseEvidence": "Repository identifies MIT licence.",
+      "attribution": "Preserve copyright and licence notice in redistributed copies.",
+      "redistribution": "Permitted under MIT conditions.",
+      "status": "source-checked",
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "lucide",
+      "name": "Lucide",
+      "creator": "Lucide contributors",
+      "url": "https://lucide.dev/license",
+      "category": ["icons", "outline"],
+      "formats": ["SVG"],
+      "license": "ISC",
+      "licenseEvidence": "Official licence page states ISC.",
+      "attribution": "Preserve copyright and permission notice in copies.",
+      "redistribution": "Permitted under ISC conditions.",
+      "status": "source-checked",
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "phosphor-icons",
+      "name": "Phosphor Icons",
+      "creator": "Phosphor contributors",
+      "url": "https://phosphoricons.com/",
+      "category": ["icons", "multiple-weights"],
+      "formats": ["SVG", "font and framework packages"],
+      "license": "MIT",
+      "licenseEvidence": "Official site identifies the project as MIT licensed.",
+      "attribution": "Preserve copyright and licence notice in redistributed copies.",
+      "redistribution": "Permitted under MIT conditions.",
+      "status": "source-checked",
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "creator": "Individual font authors",
+      "url": "https://fonts.google.com/",
+      "category": ["typography", "fonts"],
+      "formats": ["TTF", "OTF", "variable fonts; family-dependent"],
+      "license": "Per-family; inspect exact font licence (often OFL)",
+      "licenseEvidence": "Family-level licence must be checked before use.",
+      "attribution": "Depends on family licence.",
+      "redistribution": "Depends on family licence; never infer from catalogue inclusion.",
+      "status": "verify-per-family",
+      "lastChecked": "2026-12-08"
+    },
+    {
+      "id": "opengameart",
+      "name": "OpenGameArt",
+      "creator": "Multiple creators",
+      "url": "https://opengameart.org/",
+      "category": ["ui", "illustration", "audio", "game-art"],
+      "formats": ["Per asset"],
+      "license": "Per asset; varies",
+      "licenseEvidence": "Inspect each asset page and included files.",
+      "attribution": "Per asset.",
+      "redistribution": "Per asset; do not assume.",
+      "status": "verify-per-asset",
+      "lastChecked": "2026-12-08"
+    }
+  ]
+}

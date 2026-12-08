@@ -1,34 +1,34 @@
 # GUI Visual Intelligence Lab
 
-Load only for screenshot audits, animation review, visual comparison or regression testing.
+Load for screenshot audits, frame reviews, A/B comparison or visual regression.
 
-## Inspection protocol
-1. Record viewport dimensions, device class, input mode, UI state and capture conditions.
-2. Inspect full screen, then hierarchy, spacing/alignment, type, contrast, icon clarity, affordance, consistency and clipping.
-3. Inspect critical controls in default/hover/pressed/selected/disabled/loading/error states.
-4. For animation, sample start, key transitions, midpoint and end; check easing, continuity, readability, interruption and skip behavior.
-5. Compare variants only at matched viewport, content, state and scale.
-6. Check narrow/wide, portrait/landscape, text expansion, safe areas and controller focus.
-7. Separate visual observations from code/runtime assumptions.
+## Capture protocol
+Record device class, viewport, orientation, input mode, UI state, text scale, build/revision and capture conditions. Compare matched captures only.
 
-## Defect format
+## Inspect
+1. Whole-screen hierarchy and visual identity.
+2. Alignment, grid, spacing, negative space and optical balance.
+3. Typography, contrast, truncation, wrapping and localisation.
+4. Icon meaning, component consistency, affordance and state coverage.
+5. Safe areas, touch reach, focus order and responsive rearrangement.
+6. Animation start/keyframes/mid/end, interruption, readability and skip.
+7. Interaction and runtime only when actually tested.
+
+## Score /100
+Identity 10; hierarchy 10; composition 8; typography 8; colour/assets 7; usability 10; interaction 8; responsiveness 10; motion 8; accessibility 7; performance 7; technical/security 7. Score with evidence; mark unknowns unverified.
+
+## Defect record
 | Field | Required |
 |---|---|
-| ID | Stable short ID |
-| Severity | P0 blocker / P1 major / P2 moderate / P3 polish |
-| Evidence | Screenshot region, frame/time or code location |
-| Impact | What the player experiences |
+| ID/severity | Stable ID; P0 blocker / P1 major / P2 moderate / P3 polish |
+| Evidence | Screenshot region, frame/time, code path or test |
+| Impact | Player consequence |
 | Cause | Confirmed or hypothesis |
-| Fix | Concrete change |
-| Retest | Exact state/device to verify |
+| Fix | Specific correction |
+| Retest | Exact state/device/action |
 
-## Score report
-- Overall: weighted score /100; state unverified categories.
-- Category: score, evidence, defect IDs.
-- Verdict: block / revise / pass.
-- Top fixes: maximum three, ordered by impact.
-- Comparison: winner and trade-offs, or no defensible winner.
-- Confidence: high/medium/low with reason.
+## Comparison
+Compare same content, viewport, state and scale. Explain trade-offs; don't prefer novelty over clarity. No defensible winner is a valid result.
 
-## Rules
-Never infer responsiveness from one screenshot. Never infer working interaction from appearance. Never infer performance from static images. Never call an image AI-generated solely from visual style; report observable template-like defects instead. Preserve original captures and compare before/after under matched conditions.
+## Verdict
+BLOCK / REVISE / PASS. Report total, unverified categories, top three fixes, confidence and residual risks. Critical defects block release regardless of score. Never claim AI authorship from appearance; report observable template-like defects only.
