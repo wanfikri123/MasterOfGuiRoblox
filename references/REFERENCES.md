@@ -21,7 +21,7 @@ Use primary documentation first. Verify the live page when an API, property, per
 - Input Action System: https://create.roblox.com/docs/input/input-action-system
 - UserInputService: https://create.roblox.com/docs/reference/engine/classes/UserInputService
 - Gamepad input: https://create.roblox.com/docs/input/gamepad
-- GuiService: https://create.roblox.com/docs/reference/engine/classes/GuiService
+- GuiService (ReducedMotionEnabled, PreferredTextSize, PreferredTransparency, TopbarInset): https://create.roblox.com/docs/reference/engine/classes/GuiService
 
 ## Motion and audio
 - UI animation/tweens: https://create.roblox.com/docs/ui/animation
@@ -30,7 +30,8 @@ Use primary documentation first. Verify the live page when an API, property, per
 - Audio overview: https://create.roblox.com/docs/audio
 - Sound: https://create.roblox.com/docs/reference/engine/classes/Sound
 - SoundService: https://create.roblox.com/docs/reference/engine/classes/SoundService
-- HapticService: https://create.roblox.com/docs/reference/engine/classes/HapticService
+- HapticEffect (preferred for new work): https://create.roblox.com/docs/reference/engine/classes/HapticEffect
+- HapticService (deprecated; legacy reference only): https://create.roblox.com/docs/reference/engine/classes/HapticService
 
 ## Luau, Studio and testing
 - Luau overview: https://create.roblox.com/docs/luau

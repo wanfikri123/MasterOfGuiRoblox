@@ -62,9 +62,9 @@ Stagger only related elements, typically with subtle delays. Never stagger essen
 
 ## 6. Input, accessibility and audio
 
-Hover is supplementary; touch and gamepad require equivalent focus/press feedback. Provide visible keyboard/gamepad focus. Avoid flashing, repeated pulsing and motion that causes disorientation. Provide reduced-motion behaviour; it should shorten or remove nonessential movement while preserving state feedback.
+Hover is supplementary; touch and gamepad require equivalent focus/press feedback. Provide visible keyboard/gamepad focus. Avoid flashing, repeated pulsing and motion that causes disorientation. Read GuiService.ReducedMotionEnabled and provide its reduced-motion behaviour by shortening/removing nonessential movement while preserving state feedback. Observe preference changes during a session. Do not force motion back on when the player has enabled reduced motion.
 
-Haptic feedback is optional and device-dependent. Never make a required action legible only through haptics or sound. UI sound cues must be short, distinct, correctly mixed and non-fatiguing. Avoid repetitive click spam, clipped transients, overlapping confirmations and abrupt music/SFX level changes. Respect separate music/SFX/voice settings.
+Haptic feedback is optional and device-dependent. For new work, prefer Roblox's HapticEffect instances and verify current platform support; HapticService is deprecated. Never make a required action legible only through haptics or sound. UI sound cues must be short, distinct, correctly mixed and non-fatiguing. Avoid repetitive click spam, clipped transients, overlapping confirmations and abrupt music/SFX level changes. Respect separate music/SFX/voice settings.
 
 Do not claim to have heard or tested a sound unless actual playback was available.
 

@@ -15,11 +15,13 @@ Apply these principles within Roblox's actual capabilities and target platforms.
 - Make focus/selection visible and selection order predictable.
 - Restore focus after modals and nested detail screens close.
 - Hover is supplementary, never an essential interaction.
-- Adapt control hints to PreferredInput or the project's input abstraction.
+- Adapt control hints to UserInputService.PreferredInput or the project's input abstraction.
+- Use GuiService player preferences as read-only inputs; never attempt to set them.
 - Do not trap focus or steal gameplay input unexpectedly.
 
 ## Motion, sound and perception
-- Offer a reduced-motion preference where supported.
+- Respect GuiService.ReducedMotionEnabled where available; observe changes during the session and shorten/remove nonessential motion without removing state feedback.
+- Respect GuiService.PreferredTextSize and GuiService.PreferredTransparency. Observe their property changes and adapt layout/background opacity without defeating the player's preference.
 - Keep state feedback understandable when animation is shortened or removed.
 - Avoid flashing, repeated pulses and unnecessary camera/viewport movement.
 - Do not use audio/haptics as the sole indication of a state.
