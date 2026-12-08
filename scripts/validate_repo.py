@@ -80,7 +80,7 @@ def mask_luau_comments_and_strings(source: str) -> str:
             i = end
             continue
 
-        if source[i] in ("'", '"'):
+        if source[i] in ("'", '"', "`"):
             quote = source[i]
             start = i
             i += 1
@@ -372,6 +372,37 @@ def validate_markdown_links(root: Path, errors: list[str]) -> None:
                 )
 
 
+def validate_accessibility_api_guidance(root: Path, errors: list[str]) -> None:
+    accessibility = root / "library" / "ACCESSIBILITY-AND-LOCALISATION.md"
+    motion = root / "skills" / "motion-feedback" / "SKILL.md"
+    engineer = root / "skills" / "roblox-ui-engineering" / "SKILL.md"
+    references = root / "references" / "REFERENCES.md"
+
+    required = {
+        accessibility: (
+            "GuiService.ReducedMotionEnabled",
+            "GuiService.PreferredTextSize",
+            "GuiService.PreferredTransparency",
+        ),
+        motion: ("GuiService.ReducedMotionEnabled", "HapticEffect"),
+        engineer: ("GuiService.PreferredTextSize", "GuiService.PreferredTransparency"),
+        references: (
+            "HapticEffect (preferred for new work)",
+            "HapticService (deprecated; legacy reference only)",
+        ),
+    }
+    for path, markers in required.items():
+        if not path.is_file():
+            errors.append(f"Missing accessibility/API guidance file: {path.relative_to(root)}")
+            continue
+        content = path.read_text(encoding="utf-8")
+        for marker in markers:
+            if marker not in content:
+                errors.append(
+                    f"Missing current Roblox accessibility guidance in {path.relative_to(root)}: {marker}"
+                )
+
+
 def validate_release_metadata(root: Path, errors: list[str]) -> None:
     version_file = root / "VERSION"
     if not version_file.is_file() or version_file.read_text(encoding="utf-8").strip() != "2.5.0":
@@ -405,6 +436,7 @@ def validate_repository(root: Path = ROOT) -> tuple[list[str], list[str]]:
     validate_design_system(root, errors)
     validate_asset_registry(root, errors)
     validate_tween_example(root, errors)
+    validate_accessibility_api_guidance(root, errors)
     validate_markdown_links(root, errors)
     validate_release_metadata(root, errors)
 
