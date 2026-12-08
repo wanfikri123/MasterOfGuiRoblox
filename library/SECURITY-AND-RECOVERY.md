@@ -10,7 +10,7 @@ The grant does not create unavailable tools or authorise unrelated computer acce
 
 ## 2. Mandatory pre-change snapshot
 
-Before structural edits or replacing/deleting an existing UI root:
+Before any modification to an existing UI root, including cosmetic property changes, or replacing/deleting it:
 
 1. Identify the exact target and owning system. Inspect parent, descendants, scripts, attributes, tags, constraints, references, source, asset IDs and external dependencies.
 2. Record the exact hierarchy path and original sibling/order information.
