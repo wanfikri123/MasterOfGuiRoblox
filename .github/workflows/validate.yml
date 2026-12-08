@@ -1,4 +1,4 @@
-name: Validate MasterOfGuiRoblox
+name: Validate MasterOfGuiRoblox V2.5.0
 
 on:
   push:
@@ -17,9 +17,9 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      # The remote repository uses SHA-256 Git objects.
+      # The repository uses SHA-256 Git objects.
       - name: Match Git object format
         run: |
           git config --global init.defaultObjectFormat sha256
@@ -32,8 +32,36 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Unit-test Luau security scanner
+      - name: Compile Python validation tools
+        run: python3 -m compileall -q scripts tests
+
+      - name: Unit-test repository contracts and Luau security scanner
         run: python3 -m unittest discover -s tests -v
 
       - name: Validate repository structure and content
         run: python3 scripts/validate_repo.py
+
+      - name: Download pinned Luau compiler
+        env:
+          LUAU_VERSION: "0.749"
+          LUAU_SHA256: "f568cabf32f3ab69ce164de023cc0a089027092395b03ac66ec7093570f11bc4"
+        run: |
+          curl --fail --location --retry 3 \
+            "https://github.com/luau-lang/luau/releases/download/${LUAU_VERSION}/luau-ubuntu.zip" \
+            --output /tmp/luau-ubuntu.zip
+          echo "${LUAU_SHA256}  /tmp/luau-ubuntu.zip" | sha256sum --check
+          mkdir -p /tmp/luau-bin
+          unzip -q /tmp/luau-ubuntu.zip -d /tmp/luau-bin
+          compiler="$(find /tmp/luau-bin -type f -name luau-compile -print -quit)"
+          test -n "$compiler"
+          chmod +x "$compiler"
+          echo "LUAU_COMPILER=$compiler" >> "$GITHUB_ENV"
+
+      - name: Compile every bundled Luau example
+        run: |
+          mapfile -d '' files < <(find examples -type f -name '*.luau' -print0)
+          test "${#files[@]}" -gt 0
+          for file in "${files[@]}"; do
+            echo "Compiling $file"
+            "$LUAU_COMPILER" "$file" >/dev/null
+          done
