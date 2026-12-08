@@ -106,7 +106,7 @@ The user's full-access setting is not a reason to avoid normal project edits. It
 ## Specialist routing
 
 Load only the one specialist needed:
-- `skills/studio-production/SKILL.md` — complete Studio execution, game systems, Luau, assets, integration, debugging, import/export and release.
+- `skills/studio-production/SKILL.md` — mandatory specialist for every Roblox UI/UX, HUD, menu, inventory, shop, interface animation, motion-polish or visual-audit task; also covers complete Studio execution, Luau, assets, integration, debugging, import/export and release.
 - Libraries: `library/UX-PATTERNS.md`, `library/MOTION-RECIPES.md`, `assets/ASSET-LIBRARY.md`, `assets/ASSET-REGISTRY.json`, `references/GUI-VISION-LAB.md`, `references/REFERENCES.md`.
 
 ## Token efficiency
