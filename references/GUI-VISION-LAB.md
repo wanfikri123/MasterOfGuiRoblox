@@ -1,27 +1,29 @@
 # GUI Visual Intelligence Lab
 
-Use with `skills/visual-intelligence/SKILL.md`. This is a capture/inspection checklist, not a second scoring system. The canonical rubric is `library/PRODUCTION-QUALITY-GATES.md`.
+Companion checklist for Visual Intelligence. The canonical quality score and hard gates live only in library/PRODUCTION-QUALITY-GATES.md.
 
 ## Capture contract
 
-Record place/build revision, exact UI path, viewport, orientation, device/input, text scale, state, test data and capture conditions. Capture matching before/after conditions. Preserve baseline evidence before edits.
+Record place/build revision, exact UI path, screen goal, viewport dimensions, orientation, device/emulator, input mode, text/UI scale, state, test data and capture conditions. Save baseline evidence before editing. Capture the same state after editing. Never compare different viewports or data without declaring the difference.
 
-## Inspect
+## Inspection passes
 
-1. **Identity:** genre fit, visual thesis, material language, consistent asset/icon family.
-2. **Hierarchy:** primary task, focal point, grouping, negative space and reading order.
-3. **Geometry:** grid, baselines, spacing, alignment, optical balance, clipping and overlap.
-4. **Typography/content:** native-size legibility, wrapping, long names, numbers, localisation and meaningful copy.
-5. **Colour/assets:** contrast over real gameplay, status semantics, recognisable silhouettes and actual asset quality.
+1. **Identity:** genre fit, visual thesis, material language, coherent typography/icon/asset family.
+2. **Hierarchy:** player task, primary action, focal point, reading order, grouping and negative space.
+3. **Geometry:** grid, baselines, spacing, optical alignment, clipping, overlap and touch zones.
+4. **Content:** native-size legibility, wrapping, long names, numbers, localisation and truthful copy.
+5. **Colour/assets:** contrast over live gameplay, semantic states, silhouette and actual quality.
 6. **Interaction:** affordance, focus, selected/disabled/loading/error/success states, hit target and input parity.
-7. **Adaptation:** safe areas, topbar, aspect ratios, touch-control zones and composition changes.
-8. **Motion:** purpose, origin, continuity, timing, interruption, reduced motion and final state.
-9. **Runtime:** only claim behaviour that was actually executed and checked.
-10. **Audio:** distinguish metadata/source inspection from actual playback heard in context.
+7. **Adaptation:** safe areas, topbar, aspect ratios, orientation and composition changes.
+8. **Motion:** purpose, origin, timing, interruption, retarget, reduced motion and final state.
+9. **Runtime:** behaviour only when actually executed and checked.
+10. **Audio:** metadata/source inspection versus playback actually heard in context.
+11. **Code:** changed diff, type/Script Analysis, nil safety, async races, event cleanup and server trust.
+12. **Regression:** preserved paths, shared components, data contracts, output messages and performance.
 
-## Comparison
+## Comparison rules
 
-Compare same content, viewport, state, input and scale. Explain player-impact trade-offs; do not choose novelty over clarity. No defensible winner is valid. Avoid "AI-generated" judgements—record observable template-like defects and why they harm the experience.
+Compare identical content, viewport, orientation, input, state and scale. State the player impact of trade-offs. Do not choose novelty over clarity. “Preserve current design” is a valid recommendation.
 
 ## Defect record
 
@@ -29,13 +31,13 @@ Compare same content, viewport, state, input and scale. Explain player-impact tr
 |---|---|
 | ID/path | Stable ID and exact hierarchy path |
 | Severity | P0/P1/P2/P3 |
-| Evidence | Capture region, frame/time, source path or test |
-| Impact | Player consequence and frequency |
-| Cause | Confirmed cause or explicit hypothesis |
-| Fix | Specific correction and backup ID |
+| Evidence | Capture/frame, source path or executed test |
+| Impact | Player consequence, frequency and exposure |
+| Cause | Confirmed cause or labelled hypothesis |
+| Fix | Specific change and snapshot ID |
 | Retest | Exact viewport/state/input/action |
 | Result | Pass / fail / not verified |
 
 ## Verdict
 
-Use **BLOCK / REVISE / PASS** and the canonical quality-gate rubric. Report evidence E0–E4, audio A0/A1, score/denominator, unverified categories, P0/P1 blockers, top fixes and residual risk. A critical defect blocks PASS regardless of numeric score.
+Use BLOCK / REVISE / PASS / NOT VERIFIED. Report coverage, evidence E0–E4 and A0/A1, score/denominator, hard-gate results, blockers, regressions, fixes and unknowns. One screenshot, one client mode or a successful static scan cannot certify the whole experience.
