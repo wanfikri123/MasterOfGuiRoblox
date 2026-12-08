@@ -1,6 +1,8 @@
 # MasterOfGuiRoblox
 
-**Autonomous Roblox Studio interface production, perception and QA.** Design, implement, inspect, repair and verify real Roblox UI with strict project safety and compact, task-routed instructions.
+**Autonomous Roblox Studio interface production, perception and QA.**
+
+**Latest release: [v2.0.0](releases/v2.0.0.md)** — three-specialist architecture, visual intelligence, audited recovery and tested validation. Design, implement, inspect, repair and verify real Roblox UI with strict project safety and compact, task-routed instructions.
 
 ## Three skills maximum
 
