@@ -1,34 +1,44 @@
-# Screen Review
+# Screen Review Record
 
-- Screen:
+## Capture identity
+- Screen / exact UI path:
+- Place revision:
 - Player goal:
-- Target viewport(s):
-- Input mode(s):
-- Build/revision:
-- Capture evidence:
+- Device / viewport / orientation:
+- Input mode / text scale:
+- UI state / test data:
+- Screenshot or capture reference:
 
-## Findings
-| ID | Severity | Evidence/location | Player impact | Fix | Retest |
-|---|---|---|---|---|---|
+## Evidence
+- Visual: E0 / E1 / E2 / E3 / E4
+- Audio: A0 metadata only / A1 actually heard / not applicable
+- Tests executed:
+- Unverified states/tools:
 
-## Scores
-| Category | Score | Evidence / uncertainty | Highest-value fix |
-|---|---:|---|---|
-| Identity | /10 | | |
-| Hierarchy | /10 | | |
-| Composition | /8 | | |
-| Typography | /8 | | |
-| Colour/assets | /7 | | |
-| Usability | /10 | | |
-| Interaction | /8 | | |
-| Responsiveness | /10 | | |
-| Motion | /8 | | |
-| Accessibility | /7 | | |
-| Performance | /7 | | |
-| Technical/security | /7 | | |
+## Defects
+| ID | P0–P3 | Evidence/path | Player impact | Cause/hypothesis | Fix | Backup ID | Retest/result |
+|---|---|---|---|---|---|---|---|
 
-Verdict: BLOCK / REVISE / PASS
+## Canonical score
+Use `library/PRODUCTION-QUALITY-GATES.md`; do not create another weighting model.
 
-Unverified claims:
-Top three fixes:
-Retest evidence:
+| Category | Earned | Possible | Evidence / uncertainty |
+|---|---:|---:|---|
+| Identity/cohesion | | 10 | |
+| Hierarchy/composition | | 12 | |
+| Responsive layout | | 12 | |
+| Typography/content | | 8 | |
+| Colour/assets/contrast | | 8 | |
+| Interaction/states | | 12 | |
+| Navigation/input/flow | | 10 | |
+| Motion/feedback | | 8 | |
+| Accessibility/localisation | | 8 | |
+| Performance/reliability | | 6 | |
+| Security/data integrity | | 6 | |
+| **Total assessed** | | **100** | |
+
+- Verdict: BLOCK / REVISE / PASS
+- Confidence:
+- P0/P1 blockers:
+- Highest-value fixes:
+- Regression results:

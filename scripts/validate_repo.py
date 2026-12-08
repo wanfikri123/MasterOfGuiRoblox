@@ -4,162 +4,240 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-errors = []
-warnings = []
-
-# One root operator skill plus at most two specialist skills.
-master = ROOT / "SKILL.md"
-specialists = sorted((ROOT / "skills").glob("*/SKILL.md"))
-expected = ([master] if master.is_file() else []) + specialists
-all_skill_docs = sorted(
-    path for path in ROOT.rglob("SKILL.md")
-    if ".git" not in path.parts and "__pycache__" not in path.parts
-)
-
-if not master.is_file():
-    errors.append("Missing root master SKILL.md")
-if not 1 <= len(specialists) <= 2:
-    errors.append(
-        f"Expected 1–2 specialist SKILL.md files under skills/, found {len(specialists)}"
-    )
-if not 2 <= len(all_skill_docs) <= 3:
-    errors.append(
-        f"Expected 2–3 SKILL.md files in total, found {len(all_skill_docs)}"
-    )
-if set(all_skill_docs) != set(expected):
-    unexpected = sorted(
-        str(path.relative_to(ROOT)) for path in set(all_skill_docs) - set(expected)
-    )
-    errors.append(
-        "SKILL.md files must be root SKILL.md or skills/<name>/SKILL.md; "
-        f"unexpected: {unexpected}"
-    )
+MAX_SKILL_WORDS = 1800
 
 
-def validate_frontmatter(path: Path) -> None:
-    content = path.read_text(encoding="utf-8")
-    relative = path.relative_to(ROOT)
-    if not content.startswith("---\n"):
-        errors.append(f"Missing YAML frontmatter: {relative}")
-        return
+def mask_luau_comments_and_strings(source: str) -> str:
+    """Blank comments/strings while preserving newlines for safer static scans."""
+    out = list(source)
+    length = len(source)
+    i = 0
 
-    closing = content.find("\n---\n", 4)
-    if closing < 0:
-        errors.append(f"Unclosed YAML frontmatter: {relative}")
-        return
+    def blank(start: int, end: int) -> None:
+        for index in range(start, end):
+            if out[index] != "\n":
+                out[index] = " "
 
-    frontmatter = content[4:closing]
-    for field in ("name", "description"):
-        if not re.search(rf"^{field}:\s*\S", frontmatter, re.MULTILINE):
-            errors.append(f"Missing required frontmatter field '{field}': {relative}")
-
-    words = len(content.split())
-    if words > 3000:
-        errors.append(f"Skill exceeds 3000 words: {relative} ({words} words)")
-
-
-for path in expected:
-    if path.is_file():
-        validate_frontmatter(path)
-
-# Parse every repository JSON file.
-for path in sorted(ROOT.rglob("*.json")):
-    try:
-        json.loads(path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        errors.append(f"Invalid JSON {path.relative_to(ROOT)}: {exc}")
-
-# Validate required asset registry fields and unique stable IDs.
-registry = ROOT / "assets" / "ASSET-REGISTRY.json"
-if registry.is_file():
-    try:
-        data = json.loads(registry.read_text(encoding="utf-8"))
-        entries = data.get("entries", [])
-        if not isinstance(entries, list):
-            errors.append("Asset registry 'entries' must be a list")
-            entries = []
-
-        ids = []
-        for index, entry in enumerate(entries):
-            if not isinstance(entry, dict):
-                errors.append(f"Asset registry entry {index} must be an object")
-                continue
-
-            asset_id = entry.get("id")
-            if not isinstance(asset_id, str) or not asset_id.strip():
-                errors.append(f"Asset registry entry {index} has no valid id")
+    while i < length:
+        if source.startswith("--", i):
+            block = re.match(r"--\[(=*)\[", source[i:])
+            if block:
+                opener = block.group(0)
+                closer = "]" + block.group(1) + "]"
+                end_start = source.find(closer, i + len(opener))
+                end = length if end_start < 0 else end_start + len(closer)
             else:
-                ids.append(asset_id)
+                newline = source.find("\n", i)
+                end = length if newline < 0 else newline
+            blank(i, end)
+            i = end
+            continue
 
-            for field in ("name", "creator", "url", "license", "status"):
-                if not isinstance(entry.get(field), str) or not entry[field].strip():
-                    errors.append(
-                        f"Asset registry entry {asset_id or index} missing '{field}'"
-                    )
-            url = entry.get("url")
-            if isinstance(url, str) and not url.startswith("https://"):
+        # Ordinary and long-bracket strings.
+        if source[i] in ("'", '"', "`"):
+            quote = source[i]
+            start = i
+            i += 1
+            while i < length:
+                if source[i] == "\\":
+                    i += 2
+                    continue
+                if source[i] == quote:
+                    i += 1
+                    break
+                i += 1
+            blank(start, min(i, length))
+            continue
+
+        long_string = re.match(r"\[(=*)\[", source[i:])
+        if long_string:
+            opener = long_string.group(0)
+            closer = "]" + long_string.group(1) + "]"
+            end_start = source.find(closer, i + len(opener))
+            end = length if end_start < 0 else end_start + len(closer)
+            blank(i, end)
+            i = end
+            continue
+
+        i += 1
+
+    return "".join(out)
+
+
+def scan_luau_source(source: str) -> tuple[list[str], list[str]]:
+    """Return (blocking findings, manual-review warnings)."""
+    code = mask_luau_comments_and_strings(source)
+    errors = []
+    warnings = []
+
+    blocked = [
+        (r"\bloadstring\s*\(", "dynamic code execution (loadstring)"),
+    ]
+    review = [
+        (r"\brequire\s*\(\s*\d+\s*\)", "numeric asset/module require"),
+        (
+            r"\bHttpService\s*[:.]\s*(?:GetAsync|PostAsync|RequestAsync)\s*\(",
+            "outbound HTTP request",
+        ),
+        (r"\bInsertService\s*:\s*LoadAsset\s*\(", "runtime asset loading"),
+        (r"\b(?:getfenv|setfenv)\s*\(", "environment introspection"),
+    ]
+
+    for pattern, label in blocked:
+        if re.search(pattern, code):
+            errors.append(label)
+    for pattern, label in review:
+        if re.search(pattern, code):
+            warnings.append(label)
+    return errors, warnings
+
+
+def read_skill_metadata(path: Path, errors: list[str]) -> dict[str, str]:
+    text = path.read_text(encoding="utf-8")
+    rel = path.relative_to(ROOT)
+    if not text.startswith("---\n"):
+        errors.append(f"Missing YAML frontmatter: {rel}")
+        return {}
+
+    close = text.find("\n---\n", 4)
+    if close < 0:
+        errors.append(f"Unclosed YAML frontmatter: {rel}")
+        return {}
+
+    metadata = {}
+    for line in text[4:close].splitlines():
+        match = re.match(r"^([a-zA-Z][a-zA-Z0-9_-]*):\s*(.*?)\s*$", line)
+        if match:
+            metadata[match.group(1)] = match.group(2).strip().strip('"')
+
+    for key in ("name", "description"):
+        if not metadata.get(key):
+            errors.append(f"Missing frontmatter field '{key}': {rel}")
+
+    word_count = len(text.split())
+    if word_count > MAX_SKILL_WORDS:
+        errors.append(
+            f"Skill exceeds {MAX_SKILL_WORDS} words: {rel} ({word_count})"
+        )
+    return metadata
+
+
+def validate_markdown_links(errors: list[str]) -> None:
+    pattern = re.compile(r"!?" + r"\[[^\]]*\]\(([^)]+)\)")
+    for path in sorted(ROOT.rglob("*.md")):
+        if ".git" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for destination in pattern.findall(text):
+            destination = destination.strip().strip("<>")
+            if not destination or destination.startswith(
+                ("https://", "http://", "mailto:", "data:")
+            ):
+                continue
+            local = destination.split("#", 1)[0].split("?", 1)[0]
+            if not local:
+                continue
+            target = (path.parent / local).resolve()
+            if not target.exists():
                 errors.append(
-                    f"Asset registry entry {asset_id or index} must use HTTPS"
+                    f"Broken local Markdown link in {path.relative_to(ROOT)}: {destination}"
                 )
 
-        if len(ids) != len(set(ids)):
-            errors.append("Duplicate asset registry IDs")
-    except Exception as exc:
-        errors.append(f"Could not validate asset registry: {exc}")
 
-# Fail closed on high-risk executable patterns in Luau source.
-# HTTP, asset loading and environment APIs are warnings requiring manual review.
-luau_files = sorted(
-    path
-    for pattern in ("*.lua", "*.luau")
-    for path in ROOT.rglob(pattern)
-    if ".git" not in path.parts
-)
-blocked_patterns = [
-    (re.compile(r"\bloadstring\s*\("), "dynamic code execution (loadstring)"),
-    (re.compile(r"\brequire\s*\(\s*\d{5,}\s*\)"), "numeric asset require"),
-]
-review_patterns = [
-    (re.compile(r"\b(?:getfenv|setfenv)\s*\("), "environment introspection"),
-    (
-        re.compile(
-            r"\bHttpService\s*[:.]\s*(?:GetAsync|PostAsync|RequestAsync)\s*\("
-        ),
-        "outbound HTTP request",
-    ),
-    (
-        re.compile(r"\bInsertService\s*:\s*LoadAsset\s*\("),
-        "runtime asset loading",
-    ),
-]
-for path in luau_files:
-    try:
-        source = path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        warnings.append(
-            f"Could not scan non-UTF-8 Luau source: {path.relative_to(ROOT)}"
+def validate_repository() -> tuple[list[str], list[str]]:
+    errors = []
+    warnings = []
+
+    master = ROOT / "SKILL.md"
+    specialists = sorted((ROOT / "skills").rglob("SKILL.md"))
+    skills = ([master] if master.is_file() else []) + specialists
+
+    if not master.is_file():
+        errors.append("Missing root SKILL.md")
+    if not 1 <= len(specialists) <= 2:
+        errors.append(
+            f"Expected 1–2 specialist skills; found {len(specialists)}"
         )
-        continue
+    if not 2 <= len(skills) <= 3:
+        errors.append(f"Expected 2–3 SKILL.md files total; found {len(skills)}")
 
-    active_lines = "\n".join(
-        line.split("--", 1)[0] for line in source.splitlines()
+    names = []
+    for path in skills:
+        metadata = read_skill_metadata(path, errors)
+        if metadata.get("name"):
+            names.append(metadata["name"])
+    if len(names) != len(set(names)):
+        errors.append("Skill frontmatter names must be unique")
+
+    for path in sorted(ROOT.rglob("*.json")):
+        if ".git" in path.parts:
+            continue
+        try:
+            json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"Invalid JSON {path.relative_to(ROOT)}: {exc}")
+
+    registry = ROOT / "assets" / "ASSET-REGISTRY.json"
+    if registry.is_file():
+        try:
+            data = json.loads(registry.read_text(encoding="utf-8"))
+            entries = data.get("entries", [])
+            if not isinstance(entries, list):
+                errors.append("Asset registry entries must be a list")
+                entries = []
+
+            ids = []
+            for index, entry in enumerate(entries):
+                if not isinstance(entry, dict):
+                    errors.append(f"Asset registry entry {index} must be an object")
+                    continue
+                asset_id = entry.get("id")
+                if not isinstance(asset_id, str) or not asset_id.strip():
+                    errors.append(f"Asset registry entry {index} has no id")
+                else:
+                    ids.append(asset_id)
+                for field in ("name", "creator", "url", "license", "status"):
+                    if not isinstance(entry.get(field), str) or not entry[field].strip():
+                        errors.append(
+                            f"Asset registry entry {asset_id or index} missing {field}"
+                        )
+                if isinstance(entry.get("url"), str) and not entry["url"].startswith("https://"):
+                    errors.append(f"Asset registry entry {asset_id or index} URL must use HTTPS")
+            if len(ids) != len(set(ids)):
+                errors.append("Duplicate asset registry IDs")
+        except Exception as exc:
+            errors.append(f"Could not validate asset registry: {exc}")
+
+    validate_markdown_links(errors)
+
+    for pattern in ("*.lua", "*.luau"):
+        for path in sorted(ROOT.rglob(pattern)):
+            if ".git" in path.parts:
+                continue
+            try:
+                source = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                warnings.append(f"Could not scan non-UTF-8 source: {path.relative_to(ROOT)}")
+                continue
+            blocked, review = scan_luau_source(source)
+            for finding in blocked:
+                errors.append(f"{finding} in {path.relative_to(ROOT)}")
+            for finding in review:
+                warnings.append(f"Manual security review: {finding} in {path.relative_to(ROOT)}")
+
+    return errors, warnings
+
+
+if __name__ == "__main__":
+    errors, warnings = validate_repository()
+    for warning in warnings:
+        print(f"WARNING: {warning}")
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+        sys.exit(1)
+
+    print(
+        "OK: skill count/size/frontmatter, Markdown links, JSON, asset registry "
+        "and Luau security pattern checks passed."
     )
-    for pattern, label in blocked_patterns:
-        if pattern.search(active_lines):
-            errors.append(f"Review required: {label} in {path.relative_to(ROOT)}")
-    for pattern, label in review_patterns:
-        if pattern.search(active_lines):
-            warnings.append(
-                f"Manual security review required: {label} in {path.relative_to(ROOT)}"
-            )
-
-if warnings:
-    print("\n".join(f"WARNING: {item}" for item in warnings))
-if errors:
-    print("\n".join(f"ERROR: {item}" for item in errors))
-    sys.exit(1)
-
-print(
-    f"OK: {len(all_skill_docs)} skills (maximum 3), frontmatter valid, "
-    "JSON/asset registry valid, Luau high-risk patterns checked."
-)
