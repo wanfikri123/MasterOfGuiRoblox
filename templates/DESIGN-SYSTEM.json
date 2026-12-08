@@ -1,48 +1,157 @@
 {
+  "schemaVersion": 2,
   "name": "Project UI System",
-  "version": "1.0.0",
   "metadata": {
-    "game": "REPLACE_ME",
-    "genre": "REPLACE_ME",
-    "platforms": ["mobile", "tablet", "desktop", "console"],
-    "artDirection": ["REPLACE_ME"],
-    "owner": "REPLACE_ME"
+    "game": "Project name",
+    "genre": "Project genre",
+    "platforms": [
+      "mobile",
+      "tablet",
+      "desktop",
+      "console"
+    ],
+    "visualThesis": "Describe the game's UI identity in one sentence",
+    "owner": "UI design system owner",
+    "revision": "1.0.0"
   },
-  "breakpoints": {
-    "compact": "Define using viewport and composition constraints, not device brand",
-    "regular": "Define after target-device inspection",
-    "expanded": "Define after target-device inspection"
+  "responsive": {
+    "strategy": "Composition-based, parent-relative and content-aware",
+    "profiles": [
+      {
+        "name": "compact",
+        "trigger": "Narrow parent/viewport constraint",
+        "behaviour": "Collapse secondary regions and prioritise the primary task"
+      },
+      {
+        "name": "regular",
+        "trigger": "Normal content area",
+        "behaviour": "Use the intended primary composition"
+      },
+      {
+        "name": "expanded",
+        "trigger": "Wide parent/viewport constraint",
+        "behaviour": "Use space for useful secondary information, not decoration"
+      }
+    ],
+    "orientations": [
+      "landscape",
+      "portrait-when-supported"
+    ]
   },
   "tokens": {
-    "color": {
-      "surface": "#171A21",
-      "surfaceRaised": "#222733",
+    "colour": {
+      "canvas": "#171A21",
+      "surface": "#222733",
+      "surfaceElevated": "#2B3240",
       "textPrimary": "#F5F7FA",
       "textSecondary": "#B7C0CC",
       "accent": "#77A9FF",
+      "focus": "#F2BE62",
       "success": "#5CCB91",
       "warning": "#F2BE62",
-      "danger": "#F07878"
+      "danger": "#F07878",
+      "disabled": "#78818D",
+      "overlay": "#090B10"
     },
-    "spacing": { "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32 },
-    "radius": { "sm": 4, "md": 8, "lg": 12 },
-    "motionMs": { "instant": 80, "fast": 140, "normal": 220, "slow": 320 }
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 12,
+      "lg": 16,
+      "xl": 24,
+      "xxl": 32
+    },
+    "radius": {
+      "sm": 4,
+      "md": 8,
+      "lg": 12,
+      "pill": 999
+    },
+    "stroke": {
+      "hairline": 1,
+      "standard": 1.5,
+      "emphasis": 2
+    },
+    "elevation": {
+      "base": 0,
+      "raised": 1,
+      "overlay": 2,
+      "modal": 3
+    },
+    "typography": {
+      "family": "Project-approved Roblox font family",
+      "sizes": {
+        "caption": 12,
+        "body": 16,
+        "bodyStrong": 16,
+        "subheading": 20,
+        "heading": 28,
+        "display": 36
+      },
+      "lineHeight": {
+        "compact": 1.15,
+        "normal": 1.35,
+        "reading": 1.5
+      },
+      "rules": [
+        "Test actual rendered size",
+        "Support text scaling",
+        "Do not rely on size alone for hierarchy"
+      ]
+    },
+    "motionMs": {
+      "press": 100,
+      "focus": 120,
+      "micro": 160,
+      "panel": 220,
+      "page": 280,
+      "major": 450
+    }
   },
-  "typography": {
-    "fontFamily": "REPLACE_ME",
-    "scale": { "caption": 12, "body": 16, "subheading": 20, "heading": 28, "display": 36 },
-    "rules": ["Test long strings and localisation", "Respect player text scale", "Do not use font size as the only hierarchy signal"]
-  },
-  "components": [],
+  "layers": [
+    {
+      "name": "gameplay",
+      "displayOrder": 0
+    },
+    {
+      "name": "hud",
+      "displayOrder": 10
+    },
+    {
+      "name": "transient-feedback",
+      "displayOrder": 20
+    },
+    {
+      "name": "menus",
+      "displayOrder": 30
+    },
+    {
+      "name": "modal",
+      "displayOrder": 40
+    },
+    {
+      "name": "critical-system",
+      "displayOrder": 50
+    }
+  ],
   "accessibility": {
-    "reducedMotion": true,
-    "nonColorStatus": true,
-    "keyboardGamepadFocus": true,
-    "touchTargets": "Set and validate target size for actual devices"
+    "nonColourStatus": true,
+    "visibleKeyboardGamepadFocus": true,
+    "textScaling": true,
+    "reducedMotionAlternative": true,
+    "safeAreaReview": true,
+    "inputParity": [
+      "touch",
+      "mouse-keyboard",
+      "gamepad"
+    ]
   },
   "assetPolicy": {
-    "requireProvenance": true,
-    "requireLicenceEvidence": true,
-    "noUnverifiedRedistribution": true
-  }
+    "provenanceRequired": true,
+    "exactLicenceEvidenceRequired": true,
+    "assetPermissionReviewRequired": true,
+    "noUnverifiedRedistribution": true,
+    "fallbackRequired": true
+  },
+  "components": []
 }

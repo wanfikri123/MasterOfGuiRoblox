@@ -1,62 +1,74 @@
 # Roblox UI Engineering Field Guide
 
-Use this for implementation decisions, not as a framework mandate. Preserve project conventions. Verify unfamiliar or changed APIs in current Creator documentation before use.
+Implementation reference, not a framework mandate. Preserve project conventions. Verify current Creator documentation when API behaviour or properties matter.
 
-## Surfaces and layout
+## Surfaces
 
-| Surface | Use |
-|---|---|
-| ScreenGui | Player HUD, menus, overlays and prompts |
-| SurfaceGui | UI attached to a 3D surface |
-| BillboardGui | World-facing label/prompt |
-| ViewportFrame | 3D item, avatar or object preview |
+| Surface | Use | Concern |
+|---|---|---|
+| ScreenGui | HUD, menus, overlays | PlayerGui lifecycle, insets, DisplayOrder |
+| SurfaceGui | UI on 3D geometry | Face, sizing, world input, replication |
+| BillboardGui | World-facing indicators | Distance, occlusion, density |
+| ViewportFrame | Item/avatar preview | Camera, WorldModel, bounds, cleanup |
 
-Keep screen-space UI separate from world-space interaction. Manage DisplayOrder, ZIndex, ZIndexBehavior, clipping and modal input capture intentionally.
+Use the simplest correct surface. Keep world-space and screen-space interaction distinct.
 
-Layout decisions:
-1. Let parent layouts own position/order; do not fight them with manual writes.
-2. Use scale for adaptable structure and offsets/constraints for readable bounds.
-3. Use AutomaticSize for content-driven dimensions; verify wrapping.
-4. Use UIAspectRatioConstraint only when the content requires a fixed ratio.
-5. Use UISizeConstraint/UITextSizeConstraint for bounded readability.
-6. Recompose on narrow screens; do not shrink every desktop control.
+## ScreenGui and layering
 
-Use AnchorPoint for intended pivots. Avoid deeply nested layouts that duplicate spacing. Define shared spacing, radius and type tokens.
+Choose ScreenInsets/safe-area behaviour deliberately. Respect Core UI and device cutouts. Full-screen backgrounds may extend behind safe areas; interactive controls generally may not. Avoid blindly setting IgnoreGuiInset or ScreenInsets=None.
 
-## Component and code contracts
+Define layers for gameplay, persistent HUD, transient feedback, menus, modals and critical alerts. Manage DisplayOrder, ZIndex/ZIndexBehavior and clipping intentionally. Transparent overlays can block input; test modal capture and release.
 
-Each reusable component defines purpose, API, state inputs, events, variants, ownership, layout, accessibility, motion, cleanup and tests. Separate presentation from authoritative data; assign one owner per state transition.
+## Layout ownership
 
-Use Luau type annotations for public module APIs, state payloads, callbacks and nontrivial data. Prefer strict type analysis for new/substantially rewritten modules where practical; do not mass-convert a legacy project just for the label. Fix newly introduced type/Script Analysis warnings. Do not suppress problems with `--!nocheck`, broad `any` or empty `pcall` handlers.
+- Parent layouts own child order/position. Do not fight them with manual writes.
+- Use scale for parent-relative structure and offsets/constraints for bounded readable dimensions.
+- Use AnchorPoint for the intended pivot.
+- Use UIListLayout/UIGridLayout for regular collections; UIPageLayout only for true page navigation.
+- Use UIPadding for component spacing, not repeated nested margins.
+- Use AutomaticSize for content-driven dimensions with bounded constraints and verified wrapping.
+- Use UIAspectRatioConstraint only when content needs a fixed ratio.
+- Use UISizeConstraint/UITextSizeConstraint when bounds protect readability.
+- Use UIScale for intentional group scaling, not as a substitute for responsive composition.
 
-Handle nil/destroyed instances, stale asynchronous results, repeated activation and failure paths. Use protected calls only at real boundaries (platform/network/plugin/user data), with an explicit error and recovery path. Do not hide errors. Avoid arbitrary waits, polling, unbounded loops, duplicate requests and abstractions without reuse value.
+Avoid combining auto-size, aspect constraints and scale rules without testing their interaction.
 
-## Responsive input and accessibility
+## Component architecture
 
-Support intended touch, mouse, keyboard and gamepad paths. Make focus/selection visible; configure selection order deliberately. Adapt hints to active input. Respect topbar/safe-area insets, touch-control zones and reachable target areas. Test long text, localisation, UI scaling, narrow/wide aspect ratios and intended orientation. Use non-colour status cues and reduced-motion alternatives.
+Each reusable component defines purpose, API, typed state, events, visual states, owner, layout contract, accessibility, motion, cleanup and tests. Separate presentation from authoritative data. Give each state transition one owner.
 
-## Lifecycle, layering and performance
+Prefer cohesive modules and explicit dependencies. Avoid a monolithic LocalScript and avoid needless frameworks. Name roots/instances predictably. Use shared semantic components (button, modal, toast, item tile) with explicit variants and regression coverage.
 
-Establish layers for gameplay, HUD, transient feedback, menus, modals and system alerts. Verify modal input capture and focus restoration; avoid transparent overlays that block controls.
+## Input and navigation
 
-Disconnect events, cancel tweens, invalidate async callbacks and destroy replaced instances on close/respawn/destroy. Do not tween properties owned by layouts. Pause decorative work when hidden. Avoid per-frame tree rebuilds, layout thrashing, huge transparent CanvasGroups and unnecessary high-resolution assets.
+Use TextButton/ImageButton Activated for cross-input activation where suitable. Mouse-specific events are not complete touch/gamepad support. Use UserInputService.PreferredInput or the project's input abstraction to adapt prompts. Use the Input Action System if adopted by the project.
 
-Measure before optimizing. Use Studio runtime and performance tools to identify CPU, memory, frame pacing or join-time regressions; do not claim improvements from intuition alone.
+Configure gamepad navigation, selection order, initial focus, visible focus state, modal capture and focus restoration. Do not globally sink input or interfere with Roblox controls. Test keyboard, touch and gamepad separately.
 
-## Regression test matrix
+## Luau, state and async work
 
-Test relevant Test/Test Here/Run paths, client and server views, and multi-client behaviour when shared state/remotes require it. Verify:
-- Core path, cancel/back, return and re-entry.
-- Invalid, empty, loading, error, retry and server rejection.
-- Rapid/double input and stale response after close/respawn.
-- Target input modes, aspect ratios, safe areas and text expansion.
-- Event/tween cleanup, logs and measured performance where relevant.
+Use typed public APIs, data shapes, callbacks and remote payloads. Prefer --!strict for new/substantially rewritten modules where practical; resolve new Script Analysis warnings. Do not hide defects with --!nocheck, broad any or empty pcall handlers.
 
-## Official references
+Model complex flows explicitly (Closed → Opening → Open → Pending → Success/Failed → Closing). Define legal transitions and invalidation. Avoid contradictory booleans and duplicated stores.
 
-- UI: https://create.roblox.com/docs/ui
-- Adaptive design: https://create.roblox.com/docs/production/publishing/adaptive-design
-- UI animation: https://create.roblox.com/docs/ui/animation
-- Studio testing modes: https://create.roblox.com/docs/studio/testing-modes
-- Luau type checking: https://create.roblox.com/docs/luau/type-checking
-- Performance optimization: https://create.roblox.com/docs/performance-optimization
+Every async operation needs an owner, failure path, stale-response guard and cancellation/invalidation strategy. Check the target still exists and the view is current before applying results. Avoid arbitrary wait() ordering hacks and unbounded polling. Disconnect RBXScriptConnections and cancel owned tweens on close, respawn, rebind or destroy.
+
+Use pcall at expected external/yielding failure boundaries and handle/report errors. Do not swallow programmer errors.
+
+## Client/server contract
+
+A click requests an action; it does not authorise it. Define each remote's operation, typed payload, max size, rate, idempotency, server preconditions and response/error contract. Server validates structure, bounds, finite numbers, permission, ownership, distance, player/game state, cooldown, replay and rate. Never accept arbitrary DataModel paths or unrestricted mutation commands.
+
+Only platform/server confirmation reports purchase success. Server owns currency, inventory, rewards, progression and permissions. Keep secrets/private endpoints out of replicated code.
+
+## Performance and asset hygiene
+
+Avoid per-frame full-tree rebuilds, layout thrashing, unbounded connections, duplicate remotes, unnecessary high-resolution textures and permanently active off-screen loops. Reuse when it reduces cost and complexity; destroy when ownership ends. Measure with Studio performance tools/MicroProfiler.
+
+Review imported descendants. Check asset privacy, permissions, creator, exact licence, attribution, moderation/availability and owner. Keep source/fallback records. Creator Store listing does not imply external redistribution rights.
+
+## Test matrix
+
+Use Test/Test Here/Run for player/lifecycle; Client and Server views for trust boundaries; Server & Clients for shared state/remotes; Device Emulator for target profiles. Physical hardware is separate evidence.
+
+Test core task, cancel/back/return, invalid/empty/loading/error, retry, pending/success/rejection, double/rapid input, stale response, respawn/re-entry and server rejection. Check Output, Script Analysis, saved hierarchy/source and neighbouring screens. Regex scans are not Luau analysis or Studio runtime tests.
