@@ -1,78 +1,86 @@
 # Production Quality Gates
 
-Use this as a release gate, not an aesthetic template. Score evidence, not confidence or visual flash. **A high score never overrides a failed hard gate.**
+This is the single acceptance authority. Use it as a release gate, not a design template. A score cannot override a failed hard gate.
 
-## Baseline and no-regression gate
+## Baseline and scope
 
-Before changing an existing screen/system, record its revision, source/hierarchy, working journeys, visual baseline, relevant Output/Script Analysis messages and available performance measures. Mark pre-existing failures separately. Choose the exact same viewport, state, input and test data for the after-check.
+Before modifying an existing screen/system, record place revision, exact UI paths, working journeys, relevant source/data contracts, baseline render, viewport/input/text scale/test data, existing Output/Script Analysis messages and available performance measures. Separate pre-existing defects from new defects. For new features, map untouched neighbours and integration boundaries.
 
-A change must improve a stated player outcome without breaking preserved behaviour. Keep a known-good screen when it already serves its task. Do not perform a full redesign or architecture rewrite for style preference alone. Prefer small, reversible diffs.
+After changes, repeat baseline conditions. Different viewport, state or data means the comparison is inconclusive.
 
-**Stop and repair/rollback** if a previously passing core flow fails, a feature/state disappears, data contracts change unintentionally, layout/legibility worsens, new runtime errors appear, or performance materially regresses. Do not continue layering changes over an unresolved regression. If baseline or after-testing is unavailable, label the result **NOT VERIFIED**; do not issue PASS.
+## Hard gates
 
-## Hard acceptance gates
+Every applicable gate must pass. Missing required evidence means NOT VERIFIED, not PASS.
 
-All applicable gates must pass:
+1. **Player outcome:** solves the requested task and fits the game's identity.
+2. **Functional truth:** every visible control performs its action; pending, success, rejection, cancel, retry, purchase and progress reflect authoritative state. No fake progress, fabricated data or placeholder flows.
+3. **No regression:** passing journeys, feature parity, contracts, save formats, shared components and input routes remain intact.
+4. **Code integrity:** changed Luau has no introduced syntax/type/Script Analysis errors; APIs are valid; async work is guarded; events/tweens are cleaned; errors handled at real boundaries.
+5. **Security/data:** server validates client requests; purchases, currency, inventory, rewards, progression and permissions are authoritative. No unexplained loaders, backdoors, credential collection or data export.
+6. **Visual usability:** no critical clipping, overlap, unreadable text, blocked targets, lost focus, safe-area collision or deceptive hierarchy.
+7. **Responsive/input:** intended device classes and input modes remain usable; text expansion and supported orientations are tested.
+8. **Accessibility:** focus, labels, non-colour status and reduced-motion behaviour are considered within platform capabilities.
+9. **Asset rights:** shipped assets have verified source, creator, exact usage licence/permission, attribution and valid Roblox IDs.
+10. **Runtime/performance:** no new relevant errors, leaks, runaway loops or material performance regression. Measure where tools permit.
 
-1. **Functional correctness:** every visible control has a real action; state/feedback reflects the result; pending, success, rejection, cancellation and retry are truthful. No mock values, fake progress or placeholder flows.
-2. **Code integrity:** changed Luau has no introduced syntax/type/Script Analysis errors; valid APIs/properties; clear state ownership; guarded async work; no leaked events/tweens or duplicate actions. Static regex checks alone do not satisfy this gate.
-3. **Regression:** all affected previously passing core paths still pass. Unrelated screens, shared components, data contracts and input paths remain intact.
-4. **Security/data:** server validates client requests; purchases, currency, inventory, rewards and permissions are server/platform-authoritative. No unexplained loader, backdoor or data export.
-5. **Visual usability:** no critical clipping, overlap, unreadable text, blocked hit targets, lost focus, safe-area collision or deceptive hierarchy.
-6. **Responsive/accessibility:** intended device/input modes remain usable; status is not colour-only; text expansion and reduced-motion needs are considered.
-7. **Assets:** shipped assets have verified source, creator, exact usage licence, attribution and valid IDs. An asset catalogue is not permission to ship.
-8. **Runtime/performance:** no new relevant Output errors/warnings, leaks, runaway loops or material performance regression. Measure with supported tools; do not guess.
+Any P0/P1 or failed hard gate means BLOCK regardless of score. Missing essential evidence means NOT VERIFIED. Repository CI is not a Studio runtime test.
 
-P0/P1, any failed hard gate or a regression means **BLOCK**. Missing tools/evidence means **NOT VERIFIED**, not PASS. A repository validator is not a Studio test.
+## Anti-template and anti-slop review
 
-## Coverage inventory
+Judge observable craft, not presumed authorship. Reject genre-blind repeated templates; identical cards for unrelated data; random icon families; inconsistent type/spacing/stroke; fabricated stats/prices/loot/odds/timers; filler copy; placeholder assets; dead controls; meaningless effects; unreadable contrast; and interfaces that only look interactive.
 
-List every project-owned ScreenGui, SurfaceGui, BillboardGui and relevant runtime state: source/template, trigger, owner, dependencies, navigation, target device/input and conditional variants. Cover HUD, menus, navigation, shop, inventory, progression, rewards, dialogue, onboarding, settings, notifications, prompts, loading/empty/error and gameplay overlays. Exclude Roblox-owned CoreGui. Find duplicate, orphaned, unreachable, permanently hidden and device-specific screens.
-
-## Anti-template / anti-slop review
-
-Judge outcomes, not presumed AI authorship. Reject defects with evidence: genre-blind repeated layouts, copy-pasted cards, random/mismatched icons, fabricated stats/prices/loot, filler copy, decorative effects without purpose, inconsistent type/spacing, placeholder assets or controls that only look interactive. Generated assets are not automatically defective, but they must fit art direction and pass quality, provenance and usage-rights checks. Never invent player data or game status.
+Generated assets/code are not automatically defective. Judge fit, clarity, rights, correctness and player impact. Do not redesign only to demonstrate originality.
 
 ## Visual and UX criteria
 
-**Art direction:** coherent visual thesis; purposeful palette, shape, depth, typography, icon family and motion.
+**Identity:** visual thesis fits genre, world and established style.
 
-**Hierarchy:** obvious primary task, dominant focal point, scannable secondary information, consistent grid and no critical occlusion.
+**Hierarchy:** player goal and primary action are clear; secondary data is scannable; critical information is not obscured.
 
-**Content:** native-size readability; robust wrapping/localisation; truthful units, prices, odds and limits; useful empty/error/recovery copy.
+**Composition:** grid, spacing, alignment, grouping, focal point and negative space are deliberate.
 
-**Cross-device/accessibility:** responsive re-composition, safe areas/topbar, reachable touch targets, keyboard/gamepad focus, non-colour status, text scaling and reduced motion.
+**Content:** native-size readability; long/localised values wrap safely; units, prices, odds and limits are truthful.
 
-**Interaction:** open → action → result/failure → close/back → return; applicable idle/hover/pressed/focused/selected/disabled/loading/success/error states; no dead controls, fake progress, focus traps, deceptive purchases or stale async overwrite.
+**Colour/icons:** contrast survives gameplay backgrounds; status has non-colour cues; icon family is coherent.
 
-**Motion/audio:** purposeful motion with deterministic interruption/cleanup and reduced-motion alternative; frequent actions remain immediate. Audio is balanced and non-fatiguing; heard claims require actual playback.
+**Responsive design:** layout recomposes; safe areas, topbar, control zones, aspect ratios and text scaling are tested.
 
-## Score /100
+**Interaction:** applicable idle/hover/pressed/focused/selected/disabled/loading/empty/locked/success/error states; real action, cancel, retry and return work.
+
+**Navigation/input:** back/close and focus restoration work; intended touch, mouse/keyboard and gamepad routes work.
+
+**Motion/audio:** purposeful motion, interruption, reduced-motion fallback and cleanup; audio balanced and non-fatiguing. Listening claims require actual playback.
+
+## Canonical score /100
 
 | Category | Points |
 |---|---:|
-| Identity/cohesion | 10 |
-| Hierarchy/composition | 12 |
-| Responsive layout | 12 |
-| Typography/content | 8 |
-| Colour/assets/contrast | 8 |
-| Interaction/states | 12 |
-| Navigation/input/flow | 10 |
-| Motion/feedback | 8 |
-| Accessibility/localisation | 8 |
-| Performance/reliability | 6 |
-| Security/data integrity | 6 |
+| Visual identity and consistency | 8 |
+| Composition and hierarchy | 10 |
+| Typography and content | 7 |
+| Colour, contrast and iconography | 7 |
+| Responsive/device behaviour | 9 |
+| Functional interaction and states | 12 |
+| Navigation, focus and input | 8 |
+| Accessibility and localisation | 8 |
+| Motion and feedback | 6 |
+| Asset quality and provenance | 5 |
+| Code integrity and reliability | 8 |
+| Runtime performance | 5 |
+| Security and data integrity | 7 |
 | **Total** | **100** |
 
-Score only categories with evidence. Show assessed/possible points, unverified categories and confidence; missing evidence is not zero. 90–100 polished candidate; 80–89 strong; 70–79 revise; below 70 major repair. Bands do not override hard gates or blockers.
+Score only categories with evidence. Report earned/possible, unverified categories and confidence. Missing evidence is not zero. Bands: 90–100 production candidate; 80–89 strong; 70–79 revise; below 70 major repair. Bands never override gates.
 
 ## Defects and verdict
 
-- **P0 Critical:** exploit/backdoor, data loss, purchase/security flaw, unrecoverable UI or experience-wide blocker.
-- **P1 Major:** primary flow blocked, core screen unusable, major regression or intended-device inaccessibility.
-- **P2 Moderate:** confusing/common failure, broken secondary flow or meaningful responsiveness/accessibility gap.
-- **P3 Polish:** minor spacing, alignment, timing or consistency defect.
+- **P0 Critical:** exploit/backdoor, data loss, purchase/security flaw or experience-wide blocker.
+- **P1 Major:** primary journey blocked, core screen unusable, major regression or intended-device inaccessibility.
+- **P2 Moderate:** common confusion, broken secondary path or meaningful accessibility/responsive failure.
+- **P3 Polish:** minor spacing, alignment, copy, timing or consistency.
 
-Prioritise severity × frequency × player impact × exposure. Record stable ID/path, severity, matched evidence, player impact, confirmed cause or labelled hypothesis, fix, snapshot ID, retest and result.
+Prioritise severity × frequency × player impact × exposure. Record stable ID, exact path, severity, matched evidence, player consequence, confirmed cause or labelled hypothesis, fix, snapshot ID, retest and result.
 
-Final report: coverage, preserved baseline, changes, E0–E4 visual evidence, A0/A1 audio evidence, score/denominator, hard-gate results, P0–P3, regression results and unknowns.
+**BLOCK:** P0/P1, failed hard gate or regression. **REVISE:** issues prevent acceptance. **PASS:** all applicable gates pass with sufficient evidence. **NOT VERIFIED:** evidence/tools insufficient.
+
+Final report: scope/omissions, baseline, changes, tests/modes, evidence, score/denominator, gate results, defects, regressions, rollback status and unknowns.
