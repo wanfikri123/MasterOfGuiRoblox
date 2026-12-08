@@ -20,6 +20,16 @@ Use official sources for engine/API facts. Check live docs before production wor
 ScreenGui, GuiObject, GuiButton, TextLabel, TextButton, TextBox, CanvasGroup, UIListLayout, UIGridLayout, UIPageLayout, UIPadding, UICorner, UIStroke, UIGradient, UIScale, UISizeConstraint, UITextSizeConstraint, UIAspectRatioConstraint, TweenService, GuiService, UserInputService, ContextActionService and TextService.
 API reference: https://create.roblox.com/docs/reference/engine
 
+## Audio and sound
+- Sound: https://create.roblox.com/docs/reference/engine/classes/Sound
+- SoundService: https://create.roblox.com/docs/reference/engine/classes/SoundService
+- Audio overview: https://create.roblox.com/docs/audio
+
+## Security and networking
+- Securing the client-server boundary: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- Security and cheat mitigation tactics: https://create.roblox.com/docs/scripting/security/security-tactics
+- Remote events and callbacks: https://create.roblox.com/docs/scripting/events/remote
+
 ## Accessibility
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
 - Contrast: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
