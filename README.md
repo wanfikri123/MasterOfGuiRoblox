@@ -11,7 +11,7 @@ The agent's default behaviour is to inspect the connected Studio toolset and exe
 | [Master Operator](SKILL.md) | Tool discovery, access semantics, execution routing, project integrity, release authority and truthful limitation handling |
 | [Studio Production](skills/studio-production/SKILL.md) | Complete Roblox Studio building, Luau, UI/UX, animation, assets, integration, testing, debugging and publishing |
 
-The previous visual design, engineering, motion and visual QA disciplines are consolidated into the Studio Production specialist. Root instructions remain the single execution contract.
+The previous visual design, engineering, motion and visual QA disciplines are consolidated into the Studio Production specialist. Its AAA UI/UX and motion system combines game-specific art direction, Roblox-native engineering, animation choreography, responsive design and independent visual QA. Root instructions remain the single execution contract.
 
 ## Production libraries
 
