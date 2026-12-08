@@ -1,108 +1,85 @@
 ---
 name: studio-production
-description: Roblox interface art director, UX designer and UI engineer for HUDs, menus, inventory, shops, onboarding, responsive layouts, interaction systems and interface motion.
+description: Roblox UI/UX art direction and engineering for HUDs, menus, inventories, shops, onboarding, responsive layouts, interaction and interface animation.
 ---
 
 # Studio Production
 
-Own the interface from player need to integrated, verified Roblox instances. Follow the Master Operator for mode, permission, tool discovery, snapshots, recovery and security. Deliver a working player experience, not a disconnected mock-up.
+Own the interface from player need to integrated, verified Roblox instances. Follow the Master Operator for mode, scope, tools, snapshots, recovery and security. Deliver a working experience, not a mock-up.
 
-## 1. Understand the game and task
+## 1. Discover and specify
 
-Inspect the live hierarchy, source templates, framework, design tokens, assets, input scheme, navigation, data ownership and runtime before proposing a redesign.
+Inspect the live hierarchy, templates, framework, tokens, assets, input scheme, navigation, data ownership and runtime before redesigning. Establish genre, fantasy, tone, audience, screen purpose, player task, frequency, entry/exit/failure paths, target viewports, inputs and localisation.
 
-Establish the game genre, fantasy, tone and audience; the screen's purpose and player task; how often and when it appears; entry, exit and failure paths; target viewports and inputs; localisation; and dependencies on gameplay state. Preserve working conventions. Do not add a framework, theme engine or dependency without a measurable reason.
+For each screen define its primary action, reading order, navigation/back behaviour, data owner, meaningful states, target devices and acceptance checks. Preserve working conventions; add no framework or dependency without a clear need.
 
-For each screen, define:
-- Player goal and primary action.
-- Information priority and expected reading order.
-- Entry, navigation, cancel, close and return behaviour.
-- Data/state owner and all meaningful UI states.
-- Target devices, input modes, safe areas and text extremes.
-- Acceptance checks and likely regression surfaces.
+## 2. Art direction
 
-## 2. Art direction and design system
+AAA is distinctive art direction, clear hierarchy, precise composition and dependable execution—not more glow or panels.
 
-AAA is not a preset, visual excess or a pile of effects. It is distinctive art direction, legible hierarchy, precise composition, useful motion and dependable implementation.
+Write a one-line **visual thesis** for multi-screen work. Match the game's register: restrained atmosphere for horror, peripheral clarity for competitive play, strong item identity for RPGs, expressive value feedback for simulators, or character/dialogue priority for narrative games.
 
-Write a one-line **visual thesis** before a multi-screen redesign. Select a visual register that belongs to the game:
-- **Tactical/horror:** controlled contrast, sparse information, material atmosphere and restrained motion.
-- **Competitive:** peripheral readability, decisive hierarchy and concise persistent status.
-- **RPG/inventory:** strong item identity, clear comparison and meaningful category/rarity semantics.
-- **Simulator/reward:** approachable colour, expressive item presentation and honest value/reward feedback.
-- **Narrative/social:** character and dialogue priority, readable subtitles and deliberate emotional pacing.
+Build a compact shared system for semantic colours, typography, spacing, shape, depth, icons and motion. Define tokens once. Use a deliberate grid, one dominant focal point and purposeful negative space. Check contrast and text at actual display size and over real gameplay.
 
-Build a compact system of semantic colour roles, type scale, spacing, shape/radius, depth, strokes, iconography and motion. Define tokens once and reuse them. Choose one dominant focal point, align to a deliberate grid and protect negative space. Typography must remain readable at actual display size. Contrast must survive the real gameplay background.
+Use blur, gradients, outlines, shadows and particles only when they reinforce the thesis or explain state. Reject random glow, inconsistent radii, mixed icon families, generic card stacks, clutter and effects without player purpose. Do not copy another game's protected identity or guess whether an asset was AI-generated.
 
-Use texture, blur, gradients, outlines, shadows and particles only when they strengthen the visual thesis or communicate state. Reject random glow, excessive glass panels, inconsistent radii, mixed icon families, decorative clutter, generic card stacks and fashionable effects with no player purpose. Do not imitate another game's protected identity. Judge observable craft; never guess whether an asset was AI-generated.
+## 3. UX and state design
 
-Use realistic content and meaningful states. Production assets require verified provenance and licence.
+Map **entry → task → choice → response → result/failure → cancel/back → exit → return**. Make the primary action obvious; distinguish secondary, destructive and monetised actions. Put feedback beside its cause.
 
-## 3. UX and interaction design
+Design the full state model, not just the ideal screen. Include applicable idle, hover, pressed, focused/selected, disabled, loading, empty, locked, success, error and offline states. Hover is never the only affordance. Prevent double submissions, stale responses, focus traps and ambiguous purchase results.
 
-Map the whole journey: **entry → task → choice → response → result/failure → cancel/back → exit → return context**. The primary action must be obvious. Distinguish secondary, destructive and monetised actions. Keep feedback near the action that caused it.
+Screen essentials:
+- **HUD:** essential live data; preserve gameplay visibility.
+- **Menus:** clear destinations, close/back and focus restoration.
+- **Inventory/loadout:** identity, ownership, equipped/locked/capacity, compare, sort/filter and empty states.
+- **Shop/rewards:** truthful price, contents, eligibility, odds/limits, pending, failure, success and cancel.
+- **Dialogue/onboarding:** speaker hierarchy, readable subtitles, contextual guidance, skip/replay.
+- **Settings:** explain impact, preview/reset, persist and expose accessible controls.
+- **Loading/errors:** truthful status, recovery and a useful next step.
 
-Design the complete state model, not only the ideal screenshot. Include applicable idle, hover, pressed, focused/gamepad-selected, selected, disabled, loading, empty, locked, success, error and offline states. Hover must never be the only affordance. Prevent double submission, stale responses, focus traps and ambiguous purchase outcomes.
+Support relevant keyboard, mouse, touch and gamepad actions. Make focus and disabled states visible; never encode status by colour alone. Use readable labels and reduced-motion alternatives.
 
-Screen-specific requirements:
-- **HUD:** essential live information, stable zones and unobstructed gameplay.
-- **Menus/navigation:** clear destinations, consistent back/close and restored focus.
-- **Inventory/loadout:** item identity, ownership, equipped/locked/capacity, compare, sort/filter and empty states.
-- **Shop/rewards:** truthful price, contents, eligibility, odds/limits, pending/fail/success and cancellation.
-- **Dialogue/onboarding:** speaker hierarchy, legible subtitles, contextual instruction, skip and replay.
-- **Settings:** explain impact, preview/reset, persistence and accessible controls.
-- **Loading/errors:** truthful status, actionable recovery and a clear next step.
+## 4. Roblox implementation
 
-Support keyboard, mouse, touch and gamepad where applicable. Make focus, selected, disabled and destructive states visibly distinct. Never communicate status through colour alone. Provide readable text, meaningful labels and reduced-motion behaviour.
+Use the project's framework and current Roblox APIs. Verify unfamiliar or changed APIs in Creator documentation; never invent classes or properties.
 
-## 4. Roblox UI architecture
+Choose the right surface: ScreenGui for player HUD/menus, SurfaceGui for 3D surfaces, BillboardGui for world labels and ViewportFrame for 3D previews. Separate reusable views from state, controllers, themes and data adapters when it reduces coupling.
 
-Use the project's existing framework and current Roblox APIs. Check Creator documentation for unfamiliar or recently changed classes and properties; do not invent APIs.
+Give each component a clear purpose, API, state/events, layout contract, ownership, variants, accessibility, motion and cleanup rules. Keep one owner per state transition; avoid duplicate stores and monolithic LocalScripts.
 
-Choose the correct surface: ScreenGui for player HUD/menus, SurfaceGui for 3D surfaces, BillboardGui for world-facing labels and ViewportFrame for 3D previews. Separate reusable view/components from state, controller, theme and data adapters where that separation reduces coupling.
+Use UDim2, AnchorPoint, layouts, padding, constraints, AutomaticSize, UIScale, UIAspectRatioConstraint, UITextSizeConstraint, CanvasGroup, UICorner, UIStroke, gradients and nine-slice deliberately. Do not tween properties controlled by a layout; animate a wrapper or suitable scale. Manage DisplayOrder, ZIndex, clipping and modal input capture intentionally.
 
-Give each component a clear purpose, API, state inputs, events, layout contract, ownership, variants, accessibility behaviour, motion rules, cleanup owner and tests. Keep one authoritative owner for each state transition. Avoid duplicate state stores and tightly coupled monolithic LocalScripts.
+Keep game-critical truth on the server. A purchase request is not a purchase: show success only after platform/server confirmation. Validate client-triggered state changes. Never trust client currency, inventory, rewards, ownership or permissions.
 
-Use UDim2, AnchorPoint, layouts, padding, constraints, AutomaticSize, UIScale, UIAspectRatioConstraint, UITextSizeConstraint, CanvasGroup, UICorner, UIStroke, gradients and nine-slice deliberately. Understand property ownership: do not tween Size or Position against a layout that controls it; animate a wrapper or suitable scale instead. Use DisplayOrder, ZIndex, clipping and modal input capture intentionally.
+## 5. Responsive and accessible composition
 
-Keep game-critical truth on the server. A UI purchase request is not a purchase; success appears only after platform/server confirmation. Validate client-triggered state changes on the server. Never trust client currency, inventory, rewards, ownership or permissions.
+Responsive design is recomposition, not shrinking:
+- Use scale for adaptable structure and offsets/constraints for bounded readable dimensions.
+- Reflow or collapse secondary content on narrow screens while preserving task priority.
+- Respect safe areas, topbar insets, touch reach and gameplay controls.
+- Adapt prompts to active input and preserve keyboard/gamepad focus.
+- Test long names, localisation, number formats, UI scale and extreme aspect ratios.
+- Support portrait/landscape only where intended.
 
-## 5. Responsive composition and input
+Test actual target sizes. One desktop screenshot or emulator profile does not prove broad device support.
 
-Responsive design is recomposition, not shrinking a desktop screen:
-- Use scale for adaptable structure and offsets/constraints for bounded, readable dimensions.
-- Reflow, collapse or move secondary content on narrow screens; preserve task priority.
-- Respect safe areas, topbar insets, touch reach and thumbstick/jump controls.
-- Adapt prompts to the active input and preserve visible gamepad/keyboard focus.
-- Test long names, localisation expansion, number formats, text/UI scaling and extreme aspect ratios.
-- Support portrait/landscape only where the experience intends to support them.
+## 6. Motion
 
-Inspect actual target sizes. Do not claim broad device support from one desktop screenshot or one emulator profile.
+Motion must improve feedback, orientation, hierarchy, continuity, pacing or delight. Otherwise remove it. Keep routine actions immediate; reserve longer sequences for meaningful events.
 
-## 6. Motion direction and implementation
+Starting ranges: press 70–140 ms; hover/focus 90–160 ms; small state 120–220 ms; panel 180–320 ms; page 220–400 ms; rare reward 450–1,000 ms. Tune to game pace. Use quicker exits where appropriate, ease-out for arrival, ease-in for exit and linear for determinate progress. Use bounce sparingly.
 
-Motion must improve feedback, orientation, hierarchy, continuity, pacing or delight. Otherwise remove it. Routine actions should feel immediate; long choreography is reserved for meaningful events.
-
-Useful starting ranges—not rules: press 70–140 ms; hover/focus 90–160 ms; small state change 120–220 ms; panel 180–320 ms; page 220–400 ms; rare reward reveal 450–1,000 ms. Use quicker exits than entrances when appropriate. Choose easing for intent: responsive ease-out for arrival, controlled ease-in for exit, linear for determinate continuous progress. Use spring/bounce sparingly.
-
-Choreograph from the trigger/origin. Lead with the important element, stagger sparingly and maintain spatial continuity. Keep frequent feedback in place. Provide skip/fast-forward for longer sequences and a reduced-motion alternative.
-
-Every animated component must define canonical start/end values, property ownership, cancellation/retarget rules, stale-callback protection, final-state restoration and cleanup on close, respawn or destroy. Cancel replaced tweens deterministically. Never let hidden UI run decorative loops or rebuild its tree every frame.
+Define initial/final values, property owner, cancellation/retarget rules, stale-callback protection, cleanup on close/respawn/destroy and reduced-motion behaviour. Cancel replaced tweens deterministically. Hidden UI must not run decorative loops or rebuild every frame. Provide skip/fast-forward for longer sequences.
 
 ## 7. Assets, audio and performance
 
-Verify each asset's creator, exact licence, attribution, allowed use/redistribution, source and Roblox asset ID. Discovery in an asset library is not permission to ship. Prefer a coherent asset family and judge it at final display size against real backgrounds. Never invent IDs or use arbitrary external hosting in production.
+Verify asset creator, exact licence, attribution, permitted use, source and Roblox ID. Asset-library discovery is not permission to ship. Prefer coherent assets and inspect them at final size; never invent IDs or use arbitrary external hosting in production.
 
-Give UI audio a clear purpose: input confirmation, state change, warning, reward or transition. Control levels, avoid repetitive click spam and preserve voice/music/SFX settings. Inspect Sound, SoundGroup and SoundService configuration; claim listening only when actual playback was heard.
+Give UI audio a purpose and controlled level; avoid repetitive click spam. Inspect Sound, SoundGroup and SoundService; claim listening only after actual playback. Disconnect signals, cancel tweens, invalidate stale async work, prevent duplicate requests and profile real runtime before performance claims.
 
-Disconnect signals, cancel tweens, destroy replaced instances, invalidate stale asynchronous callbacks and prevent duplicate requests. Avoid unnecessary transparency, high-resolution assets and per-frame rebuilds. Profile real runtime/device behaviour before making performance claims.
+## 8. Acceptance
 
-## 8. Build, integrate and accept
+Use **specify → build → integrate → run → inspect → repair → regression-test → save**. Connect every control to real behaviour. Test the primary flow plus cancel, invalid, empty/loading/error, offline/server rejection, rapid input, double activation, respawn and re-entry. Read Output/logs; inspect native-size renders and target viewports; retest shared components; read back the saved state.
 
-Use the loop: **specify → build → integrate → run → inspect → repair → regression-test → save**.
-
-Implement actual instances and source in the selected project. Connect every control to its real action and state. Test the primary journey plus cancel, invalid input, empty/loading/error, offline or server rejection, rapid activation, double submission, respawn and re-entry. Read Output/logs and repair errors caused by the change.
-
-Inspect actual renders at native size and target viewports. Re-test neighbouring screens and shared components. Read back the saved hierarchy/state. Report tests actually performed and mark unavailable cases unverified.
-
-For whole-game inventory, independent visual critique, screenshot review or audio/perceptual QA, load Visual Intelligence. Load only relevant library references: UX patterns, motion recipes, Roblox UI engineering, production quality gates, asset library or GUI vision lab.
+Report actual tests and mark unavailable cases unverified. For whole-game inventory or independent perceptual QA, load Visual Intelligence. Use only relevant references: UX patterns, motion recipes, Roblox UI engineering, production gates, asset library or GUI vision lab.
