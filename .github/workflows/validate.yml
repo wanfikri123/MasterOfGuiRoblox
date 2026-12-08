@@ -5,22 +5,35 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Check out triggering branch
-        uses: actions/checkout@v4
+      # This repository uses SHA-256 Git objects. Initialise the checkout with
+      # the same object format or Git reports "client sha1; server sha256".
+      - name: Configure repository Git object format
+        run: |
+          git config --global init.defaultObjectFormat sha256
+          test "$(git config --global init.defaultObjectFormat)" = "sha256"
+
+      - name: Check out triggering revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # actions/checkout v4
         with:
-          # Fetch the branch/ref, not the raw event SHA. This avoids failures
-          # when a newly-created commit SHA is not directly fetchable by hash.
-          ref: ${{ github.ref }}
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-      - name: Validate skill count, frontmatter and JSON
-        run: python scripts/validate_repo.py
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate skills, libraries and security patterns
+        run: |
+          python3 --version
+          python3 scripts/validate_repo.py
