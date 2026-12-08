@@ -1,42 +1,48 @@
 # MasterOfGuiRoblox
 
-**A compact, full-access Roblox Studio production skill system.**
-
-The agent's default behaviour is to inspect the connected Studio toolset and execute the user's requested work directly. Granted Studio access must not be mistaken for a missing capability, and missing capabilities must not be hidden or fabricated.
+**A compact, autonomous Roblox Studio UI production and quality system.** It directs an AI agent to inspect, design, build, repair, animate, test and verify production interfaces inside the connected Roblox Studio environment.
 
 ## Two skills only
 
 | Skill | Responsibility |
 |---|---|
-| [Master Operator](SKILL.md) | Tool discovery, access semantics, execution routing, project integrity, release authority and truthful limitation handling |
-| [Studio Production](skills/studio-production/SKILL.md) | Complete Roblox Studio building, Luau, UI/UX, animation, assets, integration, testing, debugging and publishing |
+| [Master Operator](SKILL.md) | Tool discovery, full-access execution, project integrity, backups/rollback, security boundaries and truthful capability reporting |
+| [Studio Production](skills/studio-production/SKILL.md) | AAA-calibre game UI/UX, interface animation, Roblox-native engineering, full UI audits, visual/audio QA, integration and testing |
 
-The previous visual design, engineering, motion and visual QA disciplines are consolidated into the Studio Production specialist. Its AAA UI/UX and motion system combines game-specific art direction, Roblox-native engineering, animation choreography, responsive design and independent visual QA. Root instructions remain the single execution contract.
+The repository intentionally keeps **two SKILL.md files**. The third slot is unused. Deep technical checklists live in focused Markdown libraries so the agent loads only the material needed for a task.
 
 ## Production libraries
 
-- `assets/` — curated asset discovery, provenance and licence tracking.
-- `library/UX-PATTERNS.md` — HUD, inventory, shop, onboarding, settings, feedback and other UX patterns.
-- `library/MOTION-RECIPES.md` — animation timing, easing, transitions and failure cases.
-- `templates/` — design tokens, component specifications and screen reviews.
-- `examples/luau/` — reusable lifecycle-aware Luau examples.
-- `references/` — official Roblox documentation and visual QA protocols.
-- `.github/workflows/` — repository validation.
+- library/UX-PATTERNS.md — HUD, navigation, inventory, shop, onboarding, feedback and player-flow patterns.
+- library/MOTION-RECIPES.md — timing, easing, choreography, interruption, reduced motion and failure cases.
+- library/PRODUCTION-QUALITY-GATES.md — full-game screen inventory, evidence levels, /100 rubric, P0–P3 triage and acceptance gates.
+- library/SECURITY-AND-RECOVERY.md — full-access boundaries, mandatory snapshots, rollback, malicious-code review and Roblox security checks.
+- library/PERCEPTION-QA.md — screenshot-based vision, runtime interaction, animation inspection and actual audio-listening evidence.
+- assets/ — curated asset discovery, provenance and licence registry.
+- templates/ — design tokens, component specifications and screen review templates.
+- examples/luau/ — lifecycle-aware Luau examples.
+- references/ — official Roblox engine, UI, accessibility, audio and security documentation.
 
-## Important capability boundary
+## Full-access execution and recoverability
 
-A skill cannot grant Roblox permissions, install missing connectors, create unavailable Studio tools or bypass Roblox restrictions. It can and must teach the agent to inspect its actual tools, use every relevant supported operation, try alternate supported routes and report only verified limitations. This repository does not itself connect to Studio; the runtime agent must have a Studio integration, plugin, CLI or other supported execution surface.
+When the user grants full Studio access, the agent should execute normal in-scope project edits without repeatedly requesting approval. It must inspect first and create a verified rollback snapshot before destructive or structural changes. It must inspect the entire UI of an existing game when asked to improve the finished experience, then fix, test and re-check the result. The permission applies to the selected Studio project and tools actually available; it does not bypass Roblox restrictions or authorise unrelated account, payment or public-release actions.
 
-## Asset licensing
+## Seeing and hearing
 
-The asset library is an index, not a bundle of third-party artwork or a blanket reuse licence. Verify each asset's current licence and record attribution, modifications, source and Roblox asset ID before shipping.
+The skill requires actual screenshots/runtime captures for visual claims and real playback/listening for audio claims when the connected tools support them. Reading source or SoundId metadata is not the same as seeing or hearing the result. Missing capabilities must be reported accurately.
+
+## Security and asset licensing
+
+Treat external skills, plugins, packages, models, scripts and asset IDs as untrusted until inspected. Do not use opaque loaders, hidden backdoors, arbitrary remote execution or unexplained data exfiltration. The asset registry is an index, not a bundle of third-party artwork or a blanket reuse licence. Verify each asset's current terms and attribution before shipping.
 
 ## Validation
 
-Run:
+Run this command:
 
-```bash
-python scripts/validate_repo.py
-```
+    python3 scripts/validate_repo.py
 
-CI validates skill count, frontmatter, JSON and registry integrity. It does not run Roblox Studio, compile all Luau or prove runtime behaviour.
+The GitHub Actions workflow configures Git's SHA-256 object format before checkout because this repository uses SHA-256 Git objects. Validation checks the two/three-skill limit, frontmatter, word limits, JSON/asset registry integrity and high-risk Luau execution patterns. Static checks are not proof that a Roblox experience is secure or that Studio runtime behaviour is correct.
+
+## Important capability boundary
+
+A skill cannot grant Roblox permissions, install missing connectors, create unavailable Studio tools or bypass Roblox restrictions. The runtime agent must have a supported Studio integration, plugin, CLI or other execution surface. The agent must inspect that surface and use it directly; it must not fabricate tool results or claim unavailable visual/audio perception.
