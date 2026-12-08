@@ -31,7 +31,7 @@ Use UDim2, AnchorPoint, UIListLayout/UIGridLayout, UIPadding, UIAspectRatioConst
 
 Build responsive composition using parent-relative scale plus bounded offsets/constraints. Reflow or collapse low-priority content on compact viewports. Test text expansion, long values, images, empty states and UI scaling. Do not set every property to scale or every property to offsets as a universal rule.
 
-Use TextButton/ImageButton and Activated for cross-input activation where suitable. Avoid mouse-only events for core actions. Use UserInputService.PreferredInput or the project's input abstraction where appropriate; use the Input Action System if the project adopts it. Do not globally capture input or break Roblox controls. Make gamepad GuiObject navigation, selection order and focus restoration deliberate.
+Use TextButton/ImageButton and Activated for cross-input activation where suitable. Avoid mouse-only events for core actions. Use UserInputService.PreferredInput or the project's input abstraction where appropriate; use the Input Action System if adopted. Observe GuiService.PreferredTextSize, PreferredTransparency and ReducedMotionEnabled where supported; respond to property changes without overriding player preferences. Do not defeat text scaling with fixed constraints or counter-scaling. Do not globally capture input or break Roblox controls. Make gamepad GuiObject navigation, selection order and focus restoration deliberate.
 
 ## 4. Luau architecture and contracts
 
