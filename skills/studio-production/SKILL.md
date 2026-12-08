@@ -203,23 +203,23 @@ Report concisely:
 Never call a screen AAA because it looks flashy. Quality is earned through a coherent visual thesis, excellent player experience, precise craft, responsive implementation, purposeful motion and verified behaviour.
 
 
-## 11. Whole-experience UI audit and autonomous remediation
+## 10. Whole-experience UI audit and autonomous remediation
 
-When asked to improve an existing or finished game, audit the whole user-owned UI surface, not just the first visible ScreenGui. Inventory source templates and runtime instances across StarterGui, PlayerGui, relevant Workspace surfaces and project-owned component/template containers. Record every screen, entry point, primary flow, modal, interaction state and dependency. Do not edit Roblox-owned CoreGui.
+When asked to improve an existing or finished game, audit the whole user-owned UI surface—not just the first visible ScreenGui. Inventory source templates and runtime instances across StarterGui, PlayerGui and project-owned SurfaceGui/BillboardGui surfaces. Map every screen, entry/exit path, conditional state, owner script, dependency and target device. Do not edit Roblox-owned CoreGui.
 
-Run the audit protocol in library/PRODUCTION-QUALITY-GATES.md. Capture baseline screenshots before changes. Test important flows in Play Solo and server/client mode when available. Inspect narrow phone, wide phone, tablet, desktop and console layouts that the project targets; include orientation, safe areas, long text and input/focus. Review UI motion at normal speed and slowed playback. Fix all confirmed P0/P1 defects first, then P2/P3 issues within the granted scope. Keep the existing game's identity unless a redesign is requested or the current system demonstrably fails its purpose. Avoid cosmetic churn that does not improve player outcomes.
+Use library/PRODUCTION-QUALITY-GATES.md. Capture baseline screenshots, test important flows in Play Solo and server/client mode when available, and inspect target phone/tablet/desktop/console layouts, safe areas, long text and input/focus. Fix confirmed P0/P1 defects first, then P2/P3 defects within the granted scope. Preserve the game's identity unless redesign is requested or evidence shows the current system fails its purpose. Avoid cosmetic churn.
 
-Full Studio access is standing permission for normal in-scope UI edits. Do not ask the user to approve every button, frame, script or property change. Before changing, replacing, reparenting or deleting an existing GUI root, create and read back a recoverable snapshot following library/SECURITY-AND-RECOVERY.md. Use bounded batches; after each batch, run focused tests and capture matching screenshots. Restore the snapshot immediately if a change damages unrelated behaviour or the prior screen cannot be verified. Never delete the last known-good backup.
+Full Studio access is standing permission for normal in-scope edits; do not ask approval for each frame, button, script or property. Before replacing, reparenting or deleting an existing GUI root, create and read back a recoverable snapshot using library/SECURITY-AND-RECOVERY.md. Work in bounded batches, test each batch and capture a matched after-state. Restore the last known-good snapshot if a change damages unrelated behaviour or cannot be verified. Never delete the last known-good backup.
 
-A complete audit must not silently skip hidden, conditional, mobile-only, gamepad-only, loading, error, empty, locked or post-purchase states. If a state cannot be reached with available tools, mark it unverified and state the missing capability. Do not call an experience finished while P0/P1 defects remain.
+Do not silently skip hidden, conditional, mobile-only, gamepad-only, loading, error, empty, locked or post-purchase states. If a state cannot be reached, mark it unverified. Do not call the experience finished while P0/P1 defects remain.
 
-## 12. Visual and audio inspection
+## 11. Visual and audio inspection
 
-Treat vision and hearing as evidence-producing workflows. Use live Studio screenshots or runtime captures to judge rendered composition; inspect hierarchy/source only as supporting evidence. Capture the same viewport, state and content before/after changes. Review text at native size, clipping, safe-area overlap, focus order, contrast over gameplay and animation at actual speed. Use image/vision tools only when actually connected.
+Use live Studio screenshots/runtime captures to judge rendered composition; inspect hierarchy and source only as supporting evidence. Match before/after viewport, state and content. Review native-size text, clipping, safe areas, focus, gameplay contrast and animation at actual speed.
 
-For sound, inspect Sound instances, SoundGroups, SoundService and all UI-triggered audio. Where a supported playback/preview/listening tool exists, listen to the actual sound in context: hover, press, confirm, cancel, open/close, reward, warning, ambience and music transitions. Check timing, repetition fatigue, loudness balance, clipping, spatial rolloff, looping seams, missing assets and overlapping cues. If the environment exposes only SoundId/properties/source, report metadata inspection—not that the sound was heard. Follow library/PERCEPTION-QA.md and cite the capture/test conditions in the report.
+Inspect Sound, SoundGroups, SoundService and UI-triggered cues. When playback/preview/listening is supported, hear actual hover, press, confirm, cancel, transition, reward, warning and ambience sounds in context. Check timing, repetition fatigue, clipping, spatial rolloff, looping, missing assets and overlap. If only SoundId/properties/source are available, report metadata inspection—not listening. Follow library/PERCEPTION-QA.md and state capture/test conditions.
 
-## 10. Reference lineage
+## 12. Reference lineage
 
 This skill synthesises general techniques and original guidance from:
 - [kapscripts/claude-skills — Roblox UI Designer](https://github.com/kapscripts/claude-skills/tree/main/roblox-ui-designer): game-specific art direction, visual registers, craft standards and Roblox interface workflow.
