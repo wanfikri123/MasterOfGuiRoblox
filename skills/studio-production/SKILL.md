@@ -202,7 +202,24 @@ Report concisely:
 
 Never call a screen AAA because it looks flashy. Quality is earned through a coherent visual thesis, excellent player experience, precise craft, responsive implementation, purposeful motion and verified behaviour.
 
-## 10. Reference lineage
+
+## 10. Whole-experience UI audit and autonomous remediation
+
+When asked to improve an existing or finished game, audit the whole user-owned UI surface—not just the first visible ScreenGui. Inventory source templates and runtime instances across StarterGui, PlayerGui and project-owned SurfaceGui/BillboardGui surfaces. Map every screen, entry/exit path, conditional state, owner script, dependency and target device. Do not edit Roblox-owned CoreGui.
+
+Use library/PRODUCTION-QUALITY-GATES.md. Capture baseline screenshots, test important flows in Play Solo and server/client mode when available, and inspect target phone/tablet/desktop/console layouts, safe areas, long text and input/focus. Fix confirmed P0/P1 defects first, then P2/P3 defects within the granted scope. Preserve the game's identity unless redesign is requested or evidence shows the current system fails its purpose. Avoid cosmetic churn.
+
+Full Studio access is standing permission for normal in-scope edits; do not ask approval for each frame, button, script or property. Before any edit to an existing GUI root—including styling or source changes—or before replacing, reparenting or deleting it, create and read back a recoverable snapshot using library/SECURITY-AND-RECOVERY.md. Work in bounded batches, test each batch and capture a matched after-state. Restore the last known-good snapshot if a change damages unrelated behaviour or cannot be verified. Never delete the last known-good backup.
+
+Do not silently skip hidden, conditional, mobile-only, gamepad-only, loading, error, empty, locked or post-purchase states. If a state cannot be reached, mark it unverified. Do not call the experience finished while P0/P1 defects remain.
+
+## 11. Visual and audio inspection
+
+Use live Studio screenshots/runtime captures to judge rendered composition; inspect hierarchy and source only as supporting evidence. Match before/after viewport, state and content. Review native-size text, clipping, safe areas, focus, gameplay contrast and animation at actual speed.
+
+Inspect Sound, SoundGroups, SoundService and UI-triggered cues. When playback/preview/listening is supported, hear actual hover, press, confirm, cancel, transition, reward, warning and ambience sounds in context. Check timing, repetition fatigue, clipping, spatial rolloff, looping, missing assets and overlap. If only SoundId/properties/source are available, report metadata inspection—not listening. Follow library/PERCEPTION-QA.md and state capture/test conditions.
+
+## 12. Reference lineage
 
 This skill synthesises general techniques and original guidance from:
 - [kapscripts/claude-skills — Roblox UI Designer](https://github.com/kapscripts/claude-skills/tree/main/roblox-ui-designer): game-specific art direction, visual registers, craft standards and Roblox interface workflow.
@@ -214,4 +231,4 @@ These repositories are references, not runtime dependencies. Their framework-spe
 
 ## Token-efficient routing
 
-Load this specialist for any Roblox UI/UX, HUD, menu, interface animation, motion polish or visual audit task. For non-UI game work, load only the relevant parts. Read one relevant library page at a time: `library/UX-PATTERNS.md`, `library/MOTION-RECIPES.md`, `assets/ASSET-LIBRARY.md`, `references/GUI-VISION-LAB.md` or `references/REFERENCES.md`. Do not dump the entire library into the task context.
+Load this specialist for any Roblox UI/UX, HUD, menu, interface animation, motion polish or visual audit task. For non-UI game work, load only the relevant parts. Read one relevant library page at a time: `library/UX-PATTERNS.md`, `library/MOTION-RECIPES.md`, `library/PRODUCTION-QUALITY-GATES.md`, `library/SECURITY-AND-RECOVERY.md`, `library/PERCEPTION-QA.md`, `assets/ASSET-LIBRARY.md` or `references/GUI-VISION-LAB.md`. Do not dump the entire library into the task context.
