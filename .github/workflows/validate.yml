@@ -13,7 +13,12 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out triggering branch
+        uses: actions/checkout@v4
+        with:
+          # Fetch the branch/ref, not the raw event SHA. This avoids failures
+          # when a newly-created commit SHA is not directly fetchable by hash.
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
