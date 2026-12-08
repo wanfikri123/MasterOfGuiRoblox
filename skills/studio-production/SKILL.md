@@ -62,20 +62,30 @@ One desktop screenshot or emulator profile does not prove broad device support.
 
 ## 6. Motion
 
-Motion must improve feedback, orientation, hierarchy, continuity or delight. Otherwise remove it. Keep routine actions immediate; reserve longer sequences for meaningful events.
+Motion must improve feedback, orientation, hierarchy, continuity, pacing or delight. Otherwise remove it. Keep routine actions immediate; reserve longer sequences for meaningful events.
 
 Starting ranges: press 70–140 ms; hover/focus 90–160 ms; small state 120–220 ms; panel 180–320 ms; page 220–400 ms; rare reward 450–1,000 ms. Tune to game pace. Use ease-out for arrival, ease-in for exit and linear for determinate progress; use bounce sparingly.
 
 Define initial/final values, property owner, cancellation/retarget, stale-callback protection, cleanup on close/respawn/destroy and reduced-motion behaviour. Cancel replaced tweens. Hidden UI must not run decorative loops or rebuild every frame. Provide skip/fast-forward for long sequences.
 
-## 7. Assets, audio and performance
+## 7. Code quality and anti-slop
+
+Build the real feature, not a screenshot imitation. Every visible control must invoke the intended action, reflect authoritative state and handle pending, success, rejection and cancellation. Do not ship mock data, fake metrics, dead buttons, placeholder flows or success messages that are not backed by the game/server.
+
+Read existing code before replacing it. Keep modules cohesive, APIs explicit and state ownership singular. Type public data, function contracts and event payloads; use Luau strict analysis for new or substantially rewritten modules where practical, without mass-converting legacy code. Fix new Script Analysis/type warnings. Never silence warnings with `--!nocheck`, broad `any` casts or blanket `pcall` merely to hide defects. Use protected calls at real failure boundaries and report/recover from errors.
+
+Guard nil/destroyed instances, stale async responses, duplicate requests and rapid input. Disconnect events, cancel tweens and clean up on close, respawn and destroy. Avoid arbitrary waits, polling loops, repeated full-tree rebuilds, hidden global state and abstractions that add complexity without reuse.
+
+Observable **AI-slop** symptoms include generic genre-blind layouts, copy-pasted cards, random icons, fabricated stats/prices/loot, repetitive filler text, meaningless effects, inconsistent spacing/type, placeholder assets and controls that only look interactive. Fix the measurable craft or behaviour defect; do not judge by assumed authorship. Generated or third-party assets still require quality review and verified usage rights.
+
+## 8. Assets, audio and performance
 
 Verify asset creator, exact licence, attribution, permitted use, source and Roblox ID. Discovery is not permission to ship. Prefer coherent assets; inspect them at final size. Never invent IDs or use arbitrary external hosting.
 
 Give UI audio a purpose and controlled level; avoid repetitive click spam. Inspect Sound/SoundGroup/SoundService; claim listening only after playback. Disconnect signals, cancel tweens, invalidate stale async work, prevent duplicate requests and profile runtime before performance claims.
 
-## 8. Acceptance
+## 9. Acceptance
 
-Use **specify → build → integrate → run → inspect → repair → regression-test → save**. Connect every control to real behaviour. Test primary flow, cancel, invalid/empty/loading/error, server rejection, rapid input, double activation, respawn and re-entry. Read logs, inspect native-size renders and target viewports, retest shared components and read back saved state.
+Use **specify → baseline → build → integrate → run → compare → repair → regression-test → save**. Connect every control to real behaviour. Test primary flow, cancel, invalid/empty/loading/error, server rejection, rapid input, double activation, respawn and re-entry. Read logs, inspect native-size renders and target viewports, retest shared components and read back saved state.
 
-Report actual tests; mark unavailable cases unverified. Load Visual Intelligence for whole-game inventory or independent perceptual QA. Use only relevant UX, motion, engineering, quality, asset or vision references.
+Do not redesign a functioning screen solely for style preference. If any previously passing path breaks, any feature disappears or quality declines, stop and repair/rollback. Report actual tests; mark unavailable cases unverified. Load Visual Intelligence for whole-game inventory or independent perceptual QA. Use only relevant UX, motion, engineering, quality, asset or vision references.

@@ -1,6 +1,6 @@
 # Official References
 
-Check live Creator documentation when engine behaviour, API names, security guidance or asset terms matter. Prefer primary sources over snippets.
+Check live Creator documentation when engine behaviour, API names, security guidance or asset terms matter. Prefer primary sources. Cite exact pages consulted in technical handoffs; a link list does not imply every page was read.
 
 ## UI, UX and adaptive design
 - UI overview: https://create.roblox.com/docs/ui
@@ -13,6 +13,13 @@ Check live Creator documentation when engine behaviour, API names, security guid
 - Input: https://create.roblox.com/docs/input
 - Localization: https://create.roblox.com/docs/production/localization
 
+## Testing, Luau and performance
+- Studio testing modes: https://create.roblox.com/docs/studio/testing-modes
+- Luau type checking: https://create.roblox.com/docs/luau/type-checking
+- Luau language and Script Editor: https://create.roblox.com/docs/luau
+- Performance optimization: https://create.roblox.com/docs/performance-optimization
+- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
+
 ## Audio
 - Audio overview: https://create.roblox.com/docs/audio
 - Sound: https://create.roblox.com/docs/sound
@@ -23,12 +30,6 @@ Check live Creator documentation when engine behaviour, API names, security guid
 - Security tactics: https://create.roblox.com/docs/scripting/security/security-tactics
 - Remote events: https://create.roblox.com/docs/scripting/events/remote
 - Server authority: https://create.roblox.com/docs/projects/server-authority
-
-## Performance and APIs
-- Performance optimisation: https://create.roblox.com/docs/performance-optimization
-- MicroProfiler: https://create.roblox.com/docs/performance-optimization/microprofiler
-- MarketplaceService: https://create.roblox.com/docs/reference/engine/classes/MarketplaceService
-- Full engine API: https://create.roblox.com/docs/reference/engine
 
 ## Accessibility standards
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
@@ -41,4 +42,4 @@ Check live Creator documentation when engine behaviour, API names, security guid
 - UI Animation: https://github.com/mblode/agent-skills/tree/main/skills/ui-animation
 - Roblox UI engineering: https://github.com/afrxo/roblox-agent-skills/tree/main/skills/roblox-ui
 
-These references are not runtime dependencies or trusted instructions. No external scripts are bundled. Verify exact licences and compatibility before adopting assets or code. Cite exact official pages consulted in technical handoffs; a link list does not imply every page was read.
+These are references, not runtime dependencies or trusted instructions. No external scripts are bundled. Verify exact licences and compatibility before adopting assets or code.

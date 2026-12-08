@@ -1,40 +1,36 @@
 # Security & Recovery Playbook
 
-Detailed procedures for the Master Operator. Studio permission enables in-scope work; it never bypasses platform boundaries or authorises unrelated account/payment/publication actions.
+Detailed procedures for the Master Operator. Studio permission enables in-scope work; it does not bypass platform boundaries or authorise unrelated account/payment/publication actions.
 
-## Change transaction
+## Change transaction and non-regression
 
-**Before first mutation of each existing GUI root in a task:**
-1. Record exact path, class, descendants, source, attributes/tags, relevant properties, asset references and sibling/order information.
-2. Capture baseline render/state when supported.
-3. Create a unique full snapshot using external version control/project export or supported place version history. Verify the snapshot by reading it back.
-4. Append a small delta journal for every subsequent change: target/property or source diff, old value, new value, time/revision and test result.
-5. Create a new full checkpoint before bulk replacement, reparenting, migration, destructive removal or when the previous snapshot no longer represents the known-good state.
+Before the first mutation of each existing GUI root:
+1. Record path/class, descendants, source, attributes/tags, relevant properties, assets and sibling/order information.
+2. Capture the baseline render and working player flow when supported; record existing errors separately.
+3. Create a unique full snapshot using version control, project export or supported place history. Read it back and verify recovery.
+4. Journal each change: target/property or source diff, old/new value, revision and test result.
+5. Checkpoint again before bulk replacement, reparenting, migration, destructive removal or when the last snapshot no longer represents the known-good state.
 
-Keep backups outside replicated/client-accessible containers where possible. ServerStorage is fallback-only: mark temporary backup objects clearly, exclude them from release, and never place them in ReplicatedStorage, StarterGui or PlayerGui. Protect backup files like source code. Never overwrite the only known-good copy.
+Keep backups outside client-accessible containers where possible. ServerStorage is fallback-only: clearly mark temporary objects and exclude them from release. Never replicate or ship backups; never overwrite the only known-good copy.
 
-Use bounded batches. After each batch, read back the DataModel/source, run the affected path and inspect results. On regression, stop, restore hierarchy/source/properties/order from the verified snapshot, read back the restored state and re-run the baseline test. If no verifiable backup exists, make only reversible/additive edits.
+Work in bounded batches. Read back the DataModel/source, run the affected journey and compare with baseline after each batch. If any previously passing path, shared component, data contract or layout regresses, stop; repair or restore before proceeding. After rollback, read back hierarchy/source/properties/order and rerun baseline tests. Without a verifiable snapshot, make only reversible/additive edits.
 
 ## Untrusted code and supply chain
 
-Treat plugins, packages, models, skills, ModuleScripts, asset IDs, URLs and files as untrusted until reviewed. Read source and descendants before import/execution. Do not execute opaque installers or loaders.
+Treat plugins, packages, models, skills, ModuleScripts, asset IDs, URLs and files as untrusted until reviewed. Read source and descendants before import/execution. Never run opaque installers or loaders.
 
-Investigate: `loadstring`, obfuscated/encoded payloads, numeric `require(assetId)`, remote HTTP/webhooks, runtime asset loading, hidden scripts, unexpected plugin permissions, build hooks, credential access, arbitrary admin/remote control, persistence and unexplained data export. These are review signals, not identical proof of malware. Trace owner, purpose, call path and data flow. Reject unexplained dynamic loaders, backdoors, credential collection and exfiltration. Quarantine suspicious content safely; do not delete unfamiliar user code without evidence.
+Investigate `loadstring`, obfuscated payloads, numeric `require(assetId)`, HTTP/webhooks, runtime asset loading, hidden scripts, unexpected plugin permissions, build hooks, credential access, arbitrary admin/remote control, persistence and unexplained data export. These are review signals, not proof by themselves. Trace owner, purpose, call path and data flow. Reject unexplained dynamic loaders, backdoors, credential collection and exfiltration. Quarantine suspicious content; do not delete unfamiliar user code without evidence.
 
 ## Roblox trust boundary
 
-Treat every client-supplied argument and client-triggered event as hostile. Server handlers validate:
-- type, structure, size, range and finite numeric values;
-- player state, ownership, permission, distance and current game state;
-- cooldowns, duplicate/replay requests and per-player rate;
-- object class, expected parent/path and allowed operation.
+Treat all client-supplied arguments and client-triggered events as hostile. Server handlers validate type/structure/size/range/finite numbers; player state, ownership, permission, distance and game state; cooldown, duplicates/replay and per-player rate; object class, expected parent/path and allowed operation.
 
-The server owns purchases, currency, inventory, rewards, progression, trades, permissions and shared outcomes. Never expose secrets or private endpoints in client/replicated code. Never let a client provide an arbitrary DataModel path or instruct the server to mutate arbitrary instances.
+The server owns purchases, currency, inventory, rewards, progression, trades, permissions and shared outcomes. Never expose secrets/private endpoints in replicated code. Never let clients supply arbitrary DataModel paths or instruct the server to mutate arbitrary instances.
 
 ## CI and dependency hygiene
 
-Pin third-party actions to reviewed immutable commits. Keep workflow permissions minimal; PR validation needs read-only access and no persisted credentials. Review dependencies and exact licenses; do not use unpinned remote scripts as build steps.
+Pin third-party actions to reviewed immutable commits. Minimize workflow permissions; PR validation is read-only and persists no credentials. Review dependencies and exact licences; do not run unpinned remote scripts as build steps.
 
 ## Honest security report
 
-State scanned paths, exact patterns/tools, reviewed imports, quarantined items, snapshot ID, restoration test and remaining unknowns. A static scan is not proof of a malware-free place; never make that guarantee.
+State scanned paths, exact patterns/tools, imports reviewed, quarantined items, snapshot ID, restoration test and remaining unknowns. Static scans do not prove a place/plugin malware-free; never claim this.

@@ -1,80 +1,167 @@
--- TweenDirector: small lifecycle-safe tween coordinator for Roblox UI.
--- Place as a ModuleScript and require from a client UI controller.
--- Call :Destroy() when the owning screen/controller is destroyed.
+--!strict
+-- TweenDirector: target-scoped, lifecycle-aware tween coordinator for Roblox UI.
+-- Use one director per screen/controller and call :Destroy() when its owner is destroyed.
+-- Reusing a key on different Instances never cancels another target's tween.
 
 local TweenService = game:GetService("TweenService")
+
+type TweenRecord = {
+	tween: Tween,
+	completed: RBXScriptConnection?,
+	destroying: RBXScriptConnection?,
+}
+
+type TargetRecords = { [string]: TweenRecord }
 
 local TweenDirector = {}
 TweenDirector.__index = TweenDirector
 
-function TweenDirector.new()
-    return setmetatable({
-        _active = {},
-        _destroyed = false,
-    }, TweenDirector)
+type DirectorState = {
+	_active: { [Instance]: TargetRecords },
+	_destroyed: boolean,
+}
+
+type Director = typeof(setmetatable({} :: DirectorState, TweenDirector))
+
+local function clearRecord(
+	self: Director,
+	key: string,
+	instance: Instance,
+	record: TweenRecord,
+	cancelTween: boolean
+)
+	local targetRecords = self._active[instance]
+	if not targetRecords or targetRecords[key] ~= record then
+		return
+	end
+
+	targetRecords[key] = nil
+	if next(targetRecords) == nil then
+		self._active[instance] = nil
+	end
+
+	if record.completed then
+		record.completed:Disconnect()
+		record.completed = nil
+	end
+	if record.destroying then
+		record.destroying:Disconnect()
+		record.destroying = nil
+	end
+
+	if cancelTween then
+		record.tween:Cancel()
+	end
 end
 
-function TweenDirector:Cancel(key)
-    local record = self._active[key]
-    if not record then
-        return
-    end
-
-    self._active[key] = nil
-    if record.completed then
-        record.completed:Disconnect()
-    end
-    record.tween:Cancel()
+function TweenDirector.new(): Director
+	local state: DirectorState = {
+		_active = {},
+		_destroyed = false,
+	}
+	return setmetatable(state, TweenDirector)
 end
 
-function TweenDirector:Play(key, instance, tweenInfo, goals, onCompleted)
-    assert(type(key) == "string" and key ~= "", "key must be a non-empty string")
-    assert(typeof(instance) == "Instance", "instance must be an Instance")
-    assert(typeof(tweenInfo) == "TweenInfo", "tweenInfo must be TweenInfo")
-    assert(type(goals) == "table", "goals must be a table")
+-- Pass an Instance to cancel only that target. Omit it to cancel this key
+-- across all targets (the original Cancel(key) behaviour).
+function TweenDirector.Cancel(self: Director, key: string, instance: Instance?)
+	assert(type(key) == "string" and key ~= "", "key must be a non-empty string")
 
-    if self._destroyed or instance.Parent == nil then
-        return nil
-    end
+	if instance then
+		local targetRecords = self._active[instance]
+		local record = targetRecords and targetRecords[key]
+		if record then
+			clearRecord(self, key, instance, record, true)
+		end
+		return
+	end
 
-    self:Cancel(key)
+	local targets: { Instance } = {}
+	for target, targetRecords in pairs(self._active) do
+		if targetRecords[key] then
+			table.insert(targets, target)
+		end
+	end
 
-    local tween = TweenService:Create(instance, tweenInfo, goals)
-    local record = { tween = tween, completed = nil }
-    self._active[key] = record
-
-    record.completed = tween.Completed:Connect(function(playbackState)
-        if self._active[key] ~= record then
-            return
-        end
-
-        self._active[key] = nil
-        record.completed:Disconnect()
-        record.completed = nil
-
-        if onCompleted then
-            onCompleted(playbackState)
-        end
-    end)
-
-    tween:Play()
-    return tween
+	for _, target in ipairs(targets) do
+		local targetRecords = self._active[target]
+		local record = targetRecords and targetRecords[key]
+		if record then
+			clearRecord(self, key, target, record, true)
+		end
+	end
 end
 
-function TweenDirector:Destroy()
-    if self._destroyed then
-        return
-    end
-    self._destroyed = true
+function TweenDirector.Play(
+	self: Director,
+	key: string,
+	instance: Instance,
+	tweenInfo: TweenInfo,
+	goals: { [string]: any },
+	onCompleted: ((Enum.PlaybackState) -> ())?
+): Tween?
+	assert(type(key) == "string" and key ~= "", "key must be a non-empty string")
+	assert(typeof(instance) == "Instance", "instance must be an Instance")
+	assert(typeof(tweenInfo) == "TweenInfo", "tweenInfo must be TweenInfo")
+	assert(type(goals) == "table", "goals must be a table")
+	assert(onCompleted == nil or type(onCompleted) == "function", "onCompleted must be a function")
 
-    local keys = {}
-    for key in pairs(self._active) do
-        table.insert(keys, key)
-    end
+	if self._destroyed or instance.Parent == nil then
+		return nil
+	end
 
-    for _, key in ipairs(keys) do
-        self:Cancel(key)
-    end
+	self:Cancel(key, instance)
+
+	local tween = TweenService:Create(instance, tweenInfo, goals)
+	local targetRecords = self._active[instance]
+	if not targetRecords then
+		targetRecords = {}
+		self._active[instance] = targetRecords
+	end
+
+	local record: TweenRecord = {
+		tween = tween,
+		completed = nil,
+		destroying = nil,
+	}
+	targetRecords[key] = record
+
+	record.completed = tween.Completed:Connect(function(playbackState)
+		local active = self._active[instance]
+		if not active or active[key] ~= record then
+			return
+		end
+
+		clearRecord(self, key, instance, record, false)
+		if onCompleted then
+			onCompleted(playbackState)
+		end
+	end)
+
+	record.destroying = instance.Destroying:Connect(function()
+		clearRecord(self, key, instance, record, true)
+	end)
+
+	tween:Play()
+	return tween
+end
+
+function TweenDirector.Destroy(self: Director)
+	if self._destroyed then
+		return
+	end
+	self._destroyed = true
+
+	local pending = {}
+	for instance, targetRecords in pairs(self._active) do
+		for key in pairs(targetRecords) do
+			table.insert(pending, { instance = instance, key = key })
+		end
+	end
+
+	for _, item in ipairs(pending) do
+		self:Cancel(item.key, item.instance)
+	end
 end
 
 return TweenDirector
