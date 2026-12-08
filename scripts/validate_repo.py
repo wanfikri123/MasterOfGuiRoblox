@@ -26,37 +26,37 @@ REQUIRED_QUALITY_GATES = [
 
 
 def mask_luau_comments_and_strings(source: str) -> str:
-    """Blank Luau comments/strings while preserving newlines for static scans."""
+    """Blank comments/strings while preserving newlines for safer static scans."""
     out = list(source)
     length = len(source)
     i = 0
 
     def blank(start: int, end: int) -> None:
         for index in range(start, end):
-            if out[index] != "\\n":
+            if out[index] != "\n":
                 out[index] = " "
 
     while i < length:
         if source.startswith("--", i):
-            block = re.match(r"--\\[(=*)\\[", source[i:])
+            block = re.match(r"--\[(=*)\[", source[i:])
             if block:
                 opener = block.group(0)
                 closer = "]" + block.group(1) + "]"
                 end_start = source.find(closer, i + len(opener))
                 end = length if end_start < 0 else end_start + len(closer)
             else:
-                newline = source.find("\\n", i)
+                newline = source.find("\n", i)
                 end = length if newline < 0 else newline
             blank(i, end)
             i = end
             continue
 
-        if source[i] in ("'", '"', "`"):
+        if source[i] in ("'", '"'):
             quote = source[i]
             start = i
             i += 1
             while i < length:
-                if source[i] == "\\\\":
+                if source[i] == "\\":
                     i += 2
                     continue
                 if source[i] == quote:
@@ -66,7 +66,7 @@ def mask_luau_comments_and_strings(source: str) -> str:
             blank(start, min(i, length))
             continue
 
-        long_string = re.match(r"\\[(=*)\\[", source[i:])
+        long_string = re.match(r"\[(=*)\[", source[i:])
         if long_string:
             opener = long_string.group(0)
             closer = "]" + long_string.group(1) + "]"
@@ -88,16 +88,16 @@ def scan_luau_source(source: str) -> tuple[list[str], list[str]]:
     warnings = []
 
     blocked = [
-        (r"\\bloadstring\\s*\\(", "dynamic code execution (loadstring)"),
+        (r"\bloadstring\s*\(", "dynamic code execution (loadstring)"),
     ]
     review = [
-        (r"\\brequire\\s*\\(\\s*\\d+\\s*\\)", "numeric asset/module require"),
+        (r"\brequire\s*\(\s*\d+\s*\)", "numeric asset/module require"),
         (
-            r"\\bHttpService\\s*[:.]\\s*(?:GetAsync|PostAsync|RequestAsync)\\s*\\(",
+            r"\bHttpService\s*[:.]\s*(?:GetAsync|PostAsync|RequestAsync)\s*\(",
             "outbound HTTP request",
         ),
-        (r"\\bInsertService\\s*:\\s*LoadAsset\\s*\\(", "runtime asset loading"),
-        (r"\\b(?:getfenv|setfenv)\\s*\\(", "environment introspection"),
+        (r"\bInsertService\s*:\s*LoadAsset\s*\(", "runtime asset loading"),
+        (r"\b(?:getfenv|setfenv)\s*\(", "environment introspection"),
     ]
 
     for pattern, label in blocked:
@@ -112,18 +112,18 @@ def scan_luau_source(source: str) -> tuple[list[str], list[str]]:
 def read_skill_metadata(path: Path, errors: list[str]) -> dict[str, str]:
     text = path.read_text(encoding="utf-8")
     rel = path.relative_to(ROOT).as_posix()
-    if not text.startswith("---\\n"):
+    if not text.startswith("---\n"):
         errors.append(f"Missing YAML frontmatter: {rel}")
         return {}
 
-    close = text.find("\\n---\\n", 4)
+    close = text.find("\n---\n", 4)
     if close < 0:
         errors.append(f"Unclosed YAML frontmatter: {rel}")
         return {}
 
     metadata = {}
     for line in text[4:close].splitlines():
-        match = re.match(r"^([a-zA-Z][a-zA-Z0-9_-]*):\\s*(.*?)\\s*$", line)
+        match = re.match(r"^([a-zA-Z][a-zA-Z0-9_-]*):\s*(.*?)\s*$", line)
         if match:
             metadata[match.group(1)] = match.group(2).strip().strip('"')
 
@@ -181,7 +181,7 @@ def validate_quality_rubric(errors: list[str]) -> None:
         return
 
     score_section = content.split("## Score /100", 1)[1].split("## Defects and verdict", 1)[0]
-    rows = re.findall(r"^\\|\\s*([^|]+?)\\s*\\|\\s*(\\d+)\\s*\\|\\s*$", score_section, re.M)
+    rows = re.findall(r"^\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|\s*$", score_section, re.M)
     categories = [(name.strip(), int(points)) for name, points in rows if name.strip() != "**Total**"]
     total = sum(points for _, points in categories)
     if not categories or total != 100:
@@ -211,12 +211,12 @@ def validate_tween_director_contract(errors: list[str]) -> None:
 
 
 def validate_markdown_links(errors: list[str]) -> None:
-    pattern = re.compile(r"!?\\[[^\\]]*\\]\\(([^)]+)\\)")
+    pattern = re.compile(r"!?\\[([^\\]]*)\\]\\(([^)]+)\\)")
     for path in sorted(ROOT.rglob("*.md")):
         if ".git" in path.parts:
             continue
         text = path.read_text(encoding="utf-8")
-        for destination in pattern.findall(text):
+        for _, destination in pattern.findall(text):
             destination = destination.strip().strip("<>")
             if not destination or destination.startswith(
                 ("https://", "http://", "mailto:", "data:")
