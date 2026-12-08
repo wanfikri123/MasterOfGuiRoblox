@@ -1,0 +1,59 @@
+name: Publish MasterOfGuiRoblox V2.0.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "releases/v2.0.0.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-masterofgui-v2.0.0
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Match Git object format
+        run: |
+          git config --global init.defaultObjectFormat sha256
+          test "$(git config --global init.defaultObjectFormat)" = "sha256"
+
+      - name: Checkout release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Validate release contents
+        run: |
+          test -f SKILL.md
+          test -f skills/studio-production/SKILL.md
+          test -f skills/visual-intelligence/SKILL.md
+          test -f releases/v2.0.0.md
+          python3 -m unittest discover -s tests -v
+          python3 scripts/validate_repo.py
+
+      - name: Publish immutable V2.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v2.0.0
+          RELEASE_TITLE: MasterOfGuiRoblox v2.0.0 — Three-Skill Autonomous Roblox UI System
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; leaving the published release unchanged."
+            exit 0
+          fi
+
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$RELEASE_TITLE" \
+            --notes-file releases/v2.0.0.md \
+            --target "$GITHUB_SHA"
