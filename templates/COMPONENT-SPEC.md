@@ -1,45 +1,58 @@
-# Component Specification
+# Component Contract
 
-## Identity
-- Name / purpose / player task:
-- Owner / module / related screens:
-- Existing behaviour to preserve:
+Complete this before building a reusable or high-impact component. Do not add fields that do not apply; explain why they do not apply.
 
-## Contract
-- Public API and state inputs:
+## Identity and preservation
+- Component name / purpose / player task:
+- Owner module / related screens:
+- Existing behaviour and API to preserve:
+- Why a shared component is justified:
+
+## Public contract
+- Props/configuration and typed data shape:
 - Events/callbacks and payload types:
-- Authoritative data source:
-- Navigation/focus ownership:
-- Dependencies and lifecycle owner:
+- State owner and authoritative source:
+- Dependencies and failure boundaries:
+- Navigation and focus ownership:
 
 ## Anatomy and variants
 - Container/content/icon/label/feedback:
-- Size/emphasis/theme/device variants:
-- Layout, safe-area and ZIndex rules:
+- Semantic variants:
+- Layout and ZIndex contract:
+- Responsive behaviour:
+- Safe-area/control-zone requirements:
 
-## States and behaviour
-- Idle/hover/focus/pressed/selected/disabled:
-- Loading/empty/locked/success/error/offline:
-- Real action and expected result:
-- Pending/reject/cancel/retry:
-- Debounce/idempotency/race handling:
-- Cleanup on close/respawn/destroy:
+## States
+- Idle / hover / focus / pressed / selected:
+- Disabled / loading / empty / locked:
+- Pending / success / warning / error / offline:
+- State transition rules and invalid transitions:
 
-## Quality
-- Responsive/reflow and text/localisation:
-- Accessibility/non-colour cue/reduced motion:
-- Assets, source, creator, exact licence, attribution:
-- Failure handling and logs:
+## Behaviour
+- Supported input modes:
+- Real action and expected authoritative result:
+- Debounce/idempotency/rate:
+- Cancel/back/retry/recovery:
+- Async request owner and stale-response invalidation:
+- Purchase/server confirmation where relevant:
+
+## Accessibility and motion
+- Labels and non-colour cues:
+- Keyboard/gamepad selection:
+- Text scaling/localisation:
+- Reduced-motion fallback:
+- Tween owner/cancel/cleanup:
+
+## Assets and rights
+- Roblox asset IDs and owner/group:
+- Original source and creator:
+- Exact licence/version and evidence URL:
+- Attribution and modifications:
+- Fallback asset:
+
+## Lifecycle and tests
+- Creation/destruction/respawn owner:
+- Event/tween/resource cleanup:
+- Baseline and expected invariants:
+- Core/edge/device/server tests:
 - Performance expectations and measurement:
-
-## Acceptance and regression tests
-- [ ] Baseline captured; existing behaviour listed
-- [ ] Core path and actual action
-- [ ] Invalid/empty/loading/error/retry/cancel
-- [ ] Double/rapid input and stale response
-- [ ] Touch, mouse/keyboard and gamepad as applicable
-- [ ] Compact/expanded viewports and text expansion
-- [ ] Respawn/re-entry/cleanup
-- [ ] Client/server validation where relevant
-- [ ] No new errors/warnings; saved state read back
-- [ ] Previously passing behaviours still pass
