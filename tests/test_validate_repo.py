@@ -8,6 +8,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.validate_repo import (
     scan_luau_source,
+    validate_accessibility_api_guidance,
     validate_asset_registry,
     validate_design_system,
     validate_quality_rubric,
@@ -77,6 +78,11 @@ class ProductionContractTests(unittest.TestCase):
         validate_asset_registry(ROOT, errors)
         self.assertEqual(errors, [])
 
+    def test_current_accessibility_preferences_and_haptics_are_documented(self):
+        errors = []
+        validate_accessibility_api_guidance(ROOT, errors)
+        self.assertEqual(errors, [])
+
     def test_tween_example_exposes_lifecycle_contract(self):
         errors = []
         validate_tween_example(ROOT, errors)
@@ -89,11 +95,12 @@ class ProductionContractTests(unittest.TestCase):
 
     def test_local_links_cannot_escape_repository(self):
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            outside = root.parent / "outside.tmp"
-            outside.write_text("x", encoding="utf-8")
+            temp_root = Path(temp)
+            root = temp_root / "repo"
             docs = root / "docs"
-            docs.mkdir()
+            docs.mkdir(parents=True)
+            outside = temp_root / "outside.tmp"
+            outside.write_text("x", encoding="utf-8")
             (docs / "guide.md").write_text(
                 "[escape](../../outside.tmp)", encoding="utf-8"
             )
@@ -101,7 +108,6 @@ class ProductionContractTests(unittest.TestCase):
             errors = []
             validate_markdown_links(root, errors)
             self.assertTrue(any("escapes repository" in e for e in errors))
-            outside.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":
