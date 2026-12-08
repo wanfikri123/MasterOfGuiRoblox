@@ -2,7 +2,7 @@
 
 **Autonomous Roblox Studio interface production, perception and QA.**
 
-**Latest release: [v2.0.0](releases/v2.0.0.md)** — three-specialist architecture, visual intelligence, audited recovery and tested validation. Design, implement, inspect, repair and verify real Roblox UI with strict project safety and compact, task-routed instructions.
+**Release line: [V2.0.0](releases/v2.0.0.md)** — three-specialist architecture, independent visual intelligence, non-regression gates and tested validation. The maintained V2.0.0 source is on the `main` branch; the published `v2.0.0` tag remains the original immutable release snapshot.
 
 ## Three skills maximum
 
