@@ -231,4 +231,4 @@ These repositories are references, not runtime dependencies. Their framework-spe
 
 ## Token-efficient routing
 
-Load this specialist for any Roblox UI/UX, HUD, menu, interface animation, motion polish or visual audit task. For non-UI game work, load only the relevant parts. Read one relevant library page at a time: `library/UX-PATTERNS.md`, `library/MOTION-RECIPES.md`, `assets/ASSET-LIBRARY.md`, `references/GUI-VISION-LAB.md` or `references/REFERENCES.md`. Do not dump the entire library into the task context.
+Load this specialist for any Roblox UI/UX, HUD, menu, interface animation, motion polish or visual audit task. For non-UI game work, load only the relevant parts. Read one relevant library page at a time: `library/UX-PATTERNS.md`, `library/MOTION-RECIPES.md`, `library/PRODUCTION-QUALITY-GATES.md`, `library/SECURITY-AND-RECOVERY.md`, `library/PERCEPTION-QA.md`, `assets/ASSET-LIBRARY.md` or `references/GUI-VISION-LAB.md`. Do not dump the entire library into the task context.
