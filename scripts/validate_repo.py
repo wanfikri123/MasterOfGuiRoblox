@@ -410,6 +410,35 @@ def validate_universal_installer(root: Path, errors: list[str]) -> None:
                 add_error(errors, f"README missing universal install instruction: {marker}")
 
 
+
+def validate_installer_security(root: Path, errors: list[str]) -> None:
+    path = root / "references/INSTALLER-SECURITY.md"
+    if not path.is_file():
+        add_error(errors, "Missing references/INSTALLER-SECURITY.md")
+        return
+    content = path.read_text(encoding="utf-8")
+    for marker in (
+        "## Threat model",
+        "## Enforced controls",
+        "Source containment",
+        "Destination containment",
+        "Unique backups",
+        "Atomic file replacement",
+        "Exception rollback",
+        "## Adversarial test coverage",
+        "## Explicit limitations",
+        "Power loss / process termination",
+        "Same-user TOCTOU",
+    ):
+        if marker not in content:
+            add_error(errors, f"Installer security model missing: {marker}")
+    installer = root / "scripts/install_skills.py"
+    if installer.is_file():
+        source = installer.read_text(encoding="utf-8")
+        for marker in ("def _assert_no_symlink_components", "def _atomic_write", "def _make_backup", "journal: list", "all modified files were rolled back"):
+            if marker not in source:
+                add_error(errors, f"Installer security implementation missing: {marker}")
+
 def validate_release_metadata(root: Path, errors: list[str]) -> None:
     version_file = root / "VERSION"
     if not version_file.is_file():
@@ -454,6 +483,7 @@ def validate_repository(root: Path = ROOT) -> tuple[list[str], list[str]]:
     validate_tween_example(root, errors)
     validate_linter_example(root, errors, warnings)
     validate_universal_installer(root, errors)
+    validate_installer_security(root, errors)
     validate_one_hop_skill_references(root, errors)
     validate_markdown_links(root, errors)
     validate_json_files(root, errors)
