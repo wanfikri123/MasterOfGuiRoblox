@@ -1,8 +1,8 @@
-# MasterOfGuiRoblox V3.2.0
+# MasterOfGuiRoblox V3.5.0
 
 **A production-oriented Roblox GUI skill system with universal Agent Skills installation.**
 
-MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.2.0 adds a complete 292-name Roblox Studio MCP tool registry and task-to-tool routing while preserving universal Agent Skills installation across compatible hosts.
+MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.5.0 adds a complete 292-name Roblox Studio MCP tool registry and task-to-tool routing while preserving universal Agent Skills installation across compatible hosts.
 
 ## What it installs
 
@@ -16,7 +16,15 @@ The package has exactly five role files:
 | **motion-feedback** | TweenService motion, tactile feedback, interruption, reduced-motion and cleanup |
 | **visual-intelligence** | Five-persona adversarial review, evidence, defects, regressions and acceptance gates |
 
-The master skill is the universal entry point. The four specialist files are bundled internal playbooks loaded by the master when needed. This prevents the universal installer from exposing duplicate top-level skills while keeping their full source and shared resources inside the package. The built-in Python installer can also install all five role folders as separate skills.
+The master skill is the universal entry point. The four specialist files are bundled internal playbooks loaded by the master when needed. The `metadata.internal: true` flag hides them as separate discoverable skills; it does not make their files optional. The root skill package must retain all four specialist files and every referenced resource. A package validator and a real Vercel Skills CLI installation test verify this. The built-in Python installer can also install all five role folders as separate skills, with a separate resource-resolution test.
+
+## V3.5.0 quality and safety upgrade
+
+- **Complete-load gate:** the master must read the selected specialist and required one-hop references. Missing/truncated resources stop all mutation.
+- **Safe UI mutation:** exact instance/property allowlists, baseline capture, verified restore route, patch-in-place default and explicit stop conditions for destructive root operations.
+- **Game-specific art direction:** visual thesis, inspected game references and three meaningful identity/task decisions before restyling.
+- **Anti-slop acceptance:** generic interchangeable templates, fabricated content and decorative noise fail visual QA; E2 render is required for visual approval.
+- **Package verification:** the universal CLI package and Python five-skill layout are tested for missing or broken resources.
 
 ## Install on 70+ supported AI agents
 
@@ -132,7 +140,7 @@ For LOBBY, JAPAN DIMENSION and NETHER DIMENSION, the agent must enumerate live S
 
 ## Roblox Studio MCP tool registry
 
-V3.2.0 includes a complete catalog of **292 exact tool identifiers** supplied for the Roblox Studio integration. It groups the tools into Studio discovery, DataModel/instances, Luau scripts, UI, animation, assets, Blender/build, environment/lighting/physics, terrain, audio/VFX, runtime/playtest/debug, profiling, project/source-control and Open Cloud/text-chat domains.
+V3.5.0 includes a complete catalog of **292 exact tool identifiers** supplied for the Roblox Studio integration. It groups the tools into Studio discovery, DataModel/instances, Luau scripts, UI, animation, assets, Blender/build, environment/lighting/physics, terrain, audio/VFX, runtime/playtest/debug, profiling, project/source-control and Open Cloud/text-chat domains.
 
 - Human-readable routing guide: references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md
 - Machine-readable registry: references/roblox-studio-tool-registry.json
@@ -142,6 +150,12 @@ The Master Operator reads the registry and maps each task to a suitable tool cha
 **Important:** the registry records the exact names provided for this project; it does not itself connect an MCP server, grant permissions, or prove that every name is currently exposed. Every AI agent must enumerate its live connected tools and inspect the provider's actual description and argument schema. Missing tools are reported as unavailable instead of being simulated. Extended and camelCase names remain distinct until the provider verifies that their behavior is equivalent.
 
 Before using the skill, connect the Roblox Studio MCP/plugin integration in the target AI agent and make sure the tools appear in that agent's tool list. Installation of the skill alone cannot create that connection.
+
+## Safe UI changes and visual quality
+
+Before changing an existing interface, the agent reads [Safe UI Change Protocol](references/SAFE-UI-CHANGE-PROTOCOL.md). The default is an in-place, allowlisted patch—not deletion and recreation. Structural changes require a verified snapshot and restore route. The agent must preserve working journeys and roll back unexpected regressions.
+
+Visual work must be based on the actual game's screens, world, typography, assets and player journey. A generic dashboard/card layout with a palette swap is not considered original. Visual approval requires a native-size rendered result (E2); interaction approval requires an executed player journey (E3). Missing evidence is NOT VERIFIED.
 
 ## How the agent works
 
@@ -176,6 +190,7 @@ Each judge reports evidence, defects/severity, binary gate verdict, remediation 
 - references/STUDIO-TOOL-CATALOG.md — Studio panes, services and test modes.
 - references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md and references/roblox-studio-tool-registry.json — 292 exact MCP tool identifiers, task routing and live-schema safety contract.
 - templates/SCREEN-REVIEW.md — exact five-persona report contract.
+- references/SAFE-UI-CHANGE-PROTOCOL.md — non-destructive edits, scope allowlists, rollback, visual originality and evidence gates.
 
 The asset database is an index, not an asset bundle or blanket licence grant. Every individual asset and Roblox permission still needs verification.
 
@@ -200,6 +215,7 @@ From repository root, Python 3.11+:
 python3 -m compileall -q scripts tests
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_repo.py
+python3 scripts/validate_skill_package.py .
 python3 scripts/lint_roblox_ui.py examples/luau/TweenDirector.luau
 ~~~
 
@@ -213,11 +229,12 @@ CI also verifies and compiles bundled Luau examples with a pinned official Luau 
 - Static regex checks can miss complex syntax and can flag legitimate contextual code.
 - Asset listings and CC0/MIT/ISC labels do not replace verification of the exact item, source revision, attribution and Roblox usage permissions.
 - The system cannot guarantee error-free output, universal device support or an AAA result on every game. It makes scope, decisions, evidence, regression and recovery explicit.
+- Universal CLI installation is tested against the installed package contents; other hosts may still implement discovery/loading differently.
 
 ## Links
 
 - Repository: https://github.com/wanfikri123/MasterOfGuiRoblox
-- Latest release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.2.0
+- Latest release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.5.0
 - Vercel Skills CLI: https://github.com/vercel-labs/skills
 - Supported agent paths: https://github.com/vercel-labs/skills/blob/main/docs/agents.md
 - Agent Skills specification: https://agentskills.io/specification
