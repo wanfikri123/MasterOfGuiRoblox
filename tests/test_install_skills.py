@@ -61,6 +61,12 @@ class SkillInstallerTests(unittest.TestCase):
         text = "Read ../../library/DECISION-ENGINE.md."
         self.assertEqual(portable_skill_text(text), text)
 
+    def test_master_skill_points_to_sibling_specialist_install_dirs(self):
+        text = "Load skills/ui-art-direction/SKILL.md and skills/visual-intelligence/SKILL.md."
+        converted = portable_skill_text(text, "master-of-gui-roblox")
+        self.assertIn("../ui-art-direction/SKILL.md", converted)
+        self.assertIn("../visual-intelligence/SKILL.md", converted)
+
     def test_project_install_contains_all_five_skill_folders_and_resources(self):
         with tempfile.TemporaryDirectory() as temp:
             project = Path(temp)
@@ -71,6 +77,7 @@ class SkillInstallerTests(unittest.TestCase):
             self.assertEqual(ids, sorted(SKILLS))
             installed_root = (skill_root / "master-of-gui-roblox" / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn("../../references/STUDIO-TOOL-CATALOG.md", installed_root)
+            self.assertIn("../visual-intelligence/SKILL.md", installed_root)
             self.assertTrue((base / "library/DECISION-ENGINE.md").is_file())
             self.assertTrue((base / "assets/ASSET-DATABASE.json").is_file())
             self.assertGreater(len(planned), 5)
