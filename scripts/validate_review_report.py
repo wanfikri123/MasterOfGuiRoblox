@@ -8,6 +8,20 @@ PERSONAS={"ux":("E3",),"layout":("E2",),"motion":("E3",),"engineering":("E1","TE
 SCORES={"Visual identity and consistency":8,"Composition and hierarchy":10,"Typography and content":7,"Colour, contrast and iconography":7,"Responsive/device behaviour":9,"Functional interaction and states":12,"Navigation, focus and input":8,"Accessibility and localisation":8,"Motion and feedback":6,"Asset quality and provenance":5,"Code integrity and reliability":8,"Runtime performance":5,"Security and data integrity":7}
 GATES={"G01-player-outcome","G02-functional-truth","G03-regression","G04-luau-lifecycle","G05-server-authority","G06-layout-safe-area","G07-device-input","G08-accessibility","G09-asset-provenance","G10-runtime-performance","G11-safe-mutation","G12-game-identity"}
 VERDICTS={"PASS","FAIL","NOT_VERIFIED"}
+GATE_REQUIREMENTS={
+ "G01-player-outcome":(("E3",),()),
+ "G02-functional-truth":(("E3",),()),
+ "G03-regression":(("E2","E3"),()),
+ "G04-luau-lifecycle":(("E1",),("test","compiler","playtest","automated-test")),
+ "G05-server-authority":(("E1",),("test","playtest","automated-test")),
+ "G06-layout-safe-area":(("E2",),()),
+ "G07-device-input":(("E4",),()),
+ "G08-accessibility":(("E2",),()),
+ "G09-asset-provenance":(("E1",),()),
+ "G10-runtime-performance":(("E3",),("test","compiler","playtest","automated-test")),
+ "G11-safe-mutation":(("E1",),()),
+ "G12-game-identity":(("E2",),()),
+}
 
 def validate_report(report,evidence_root:Path):
  errors=[]
@@ -53,7 +67,7 @@ def validate_report(report,evidence_root:Path):
  if mode not in {"independent-subagents","sequential-not-independent"}: err("reviewMode must state reviewer isolation.")
  reviewers=report.get("reviewers")
  if not isinstance(reviewers,list): err("reviewers must be an array."); reviewers=[]
- rmap={}
+ rmap={}; reviewer_findings=[]
  for r in reviewers:
   if not isinstance(r,dict): err("Reviewer must be an object."); continue
   who=r.get("persona")
@@ -89,9 +103,15 @@ def validate_report(report,evidence_root:Path):
   if not isinstance(gid,str) or gid in gate_ids: err(f"Duplicate/missing gate id: {gid!r}.")
   else: gate_ids.add(gid)
   gate_states.append(g["status"])
-  if g["status"]=="PASS": refs(f"gate {gid}",g.get("evidenceIds"))
+  if g["status"]=="PASS":
+   gate_ev=refs(f"gate {gid}",g.get("evidenceIds"))
+   required_levels,required_kinds=GATE_REQUIREMENTS.get(gid,((),()))
+   levels={x.get("level") for x in gate_ev}; kinds={str(x.get("kind","")).lower() for x in gate_ev}
+   for level in required_levels:
+    if level not in levels: err(f"{gid}: PASS requires {level} evidence.")
+   if required_kinds and not kinds.intersection(required_kinds): err(f"{gid}: PASS requires executed test/profiler evidence.")
  if gate_ids!=GATES: err("Hard-gate set must contain exactly the 12 canonical gate IDs.")
- if report.get("target",{}).get("existingUi") is True and not any(x.get("level")=="E2" and x.get("baseline") is True for x in by_id.values()): err("Existing UI review requires matched E2 baseline evidence.")
+ if isinstance(report.get("target"),dict) and report["target"].get("existingUi") is True and not any(x.get("level")=="E2" and x.get("baseline") is True for x in by_id.values()): err("Existing UI review requires matched E2 baseline evidence.")
  findings=report.get("findings",[])
  if not isinstance(findings,list): err("Top-level findings must be an array."); findings=[]
  for f in findings:
@@ -114,7 +134,7 @@ def validate_report(report,evidence_root:Path):
  verdict=report.get("overallVerdict")
  if verdict not in VERDICTS: err("overallVerdict must be PASS, FAIL or NOT_VERIFIED.")
  else:
-  p01=any(isinstance(f,dict) and f.get("severity") in {"P0","P1"} for f in findings); rv=[r.get("verdict") for r in rmap.values()]
+  p01=any(isinstance(f,dict) and f.get("severity") in {"P0","P1"} for f in list(findings)+reviewer_findings); rv=[r.get("verdict") for r in rmap.values()]
   if verdict=="PASS":
    if p01 or any(x!="PASS" for x in rv) or any(x!="PASS" for x in gate_states): err("Overall PASS conflicts with findings, reviewer verdicts or hard gates.")
    if mode!="independent-subagents" or len(rmap)!=5: err("PASS requires five independent reviewers.")
