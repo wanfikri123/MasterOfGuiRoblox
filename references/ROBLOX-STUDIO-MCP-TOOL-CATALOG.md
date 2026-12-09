@@ -203,6 +203,8 @@ The names are preserved exactly from the integration inventory supplied with thi
 
 ### Runtime Testing Debug Performance
 
+- **screen_capture**
+
 - **capture_screenshot**
 - **capture_script_profiler**
 - **clear_log_breakpoints**
@@ -248,6 +250,8 @@ The names are preserved exactly from the integration inventory supplied with thi
 - **extended_run_tests**
 
 ### General Or Unclassified
+
+- **submit_feedback**
 
 - **character_navigation**
 - **explore**
@@ -344,6 +348,8 @@ The names are preserved exactly from the integration inventory supplied with thi
 - **ui_type**
 
 ### Project Files Source Control
+
+- **place_publish**
 
 - **get_file_tree**
 - **get_project_structure**
