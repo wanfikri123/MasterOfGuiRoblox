@@ -83,6 +83,7 @@ def validate_report(report,evidence_root:Path):
     elif req!="TEST" and req not in levels: err(f"{who}: PASS requires {req} evidence.")
   findings=r.get("findings",[])
   if not isinstance(findings,list): err(f"{who}: findings must be an array."); continue
+  reviewer_findings.extend(findings)
   for f in findings:
    if not isinstance(f,dict): err(f"{who}: finding must be an object."); continue
    if f.get("severity") not in {"P0","P1","P2","P3"}: err(f"{who}: invalid finding severity.")
