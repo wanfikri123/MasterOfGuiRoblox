@@ -164,7 +164,7 @@ def _assert_no_symlink_components(path: Path, anchor: Path, *, include_leaf: boo
         current = current / part
         if current.is_symlink():
             raise ValueError(f"Symlinked install path component is not allowed: {current}")
-        if current.exists() and not current.is_dir() and current != path:
+        if current.exists() and current != path and not current.is_dir():
             raise NotADirectoryError(f"Install path component is not a directory: {current}")
 
 
@@ -272,6 +272,8 @@ def install(
         anchor = project_root if scope == "project" else Path.home().resolve()
         trusted_roots[base] = anchor
         _assert_no_symlink_components(base, anchor)
+        if base.exists() and not base.is_dir():
+            raise NotADirectoryError(f"Install root is not a directory: {base}")
 
     # Complete preflight: validate every source and destination before creating anything.
     conflicts: list[Path] = []
