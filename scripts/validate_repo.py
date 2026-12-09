@@ -327,6 +327,40 @@ def validate_json_files(root: Path, errors: list[str]) -> None:
             add_error(errors, f"Invalid JSON {path.relative_to(root)}: {exc}")
 
 
+def validate_universal_installer(root: Path, errors: list[str]) -> None:
+    path = root / "scripts/install_skills.py"
+    if not path.is_file():
+        add_error(errors, "Missing scripts/install_skills.py")
+        return
+    content = path.read_text(encoding="utf-8")
+    for marker in ("def target_bases", '"all"', '"--list-targets"', "timestamped backup"):
+        if marker not in content:
+            add_error(errors, f"Universal installer missing contract marker: {marker}")
+    try:
+        root_string = str(root.resolve())
+        if root_string not in sys.path:
+            sys.path.insert(0, root_string)
+        from scripts.install_skills import TARGETS
+        if len(TARGETS) < 60:
+            add_error(errors, f"Built-in installer must cover at least 60 target IDs; found {len(TARGETS)}")
+        for required in ("claude-code", "codex", "cursor", "windsurf", "opencode", "gemini-cli", "github-copilot", "cline", "roo", "kiro-cli"):
+            if required not in TARGETS:
+                add_error(errors, f"Built-in installer missing target ID: {required}")
+    except Exception as exc:
+        add_error(errors, f"Cannot inspect installer target registry: {exc}")
+
+    readme = root / "README.md"
+    if readme.is_file():
+        readme_text = readme.read_text(encoding="utf-8")
+        for marker in (
+            "npx skills add wanfikri123/MasterOfGuiRoblox --all",
+            "--target all",
+            "Vercel Skills supported-agent registry",
+        ):
+            if marker not in readme_text:
+                add_error(errors, f"README missing universal install instruction: {marker}")
+
+
 def validate_release_metadata(root: Path, errors: list[str]) -> None:
     version_file = root / "VERSION"
     if not version_file.is_file():
