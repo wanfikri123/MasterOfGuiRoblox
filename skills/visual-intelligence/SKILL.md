@@ -19,7 +19,7 @@ Record PlaceId, UniverseId, build/commit, exact GUI path, viewport, orientation,
 - E2: actual rendered Roblox screen capture.
 - E3: executed player interaction with observable result.
 - E4: emulator/device execution; name the environment and do not claim physical hardware from emulator.
-A mock-up is not E2; screenshot is not E3; test name is not result. Hash artifacts and validate with `scripts/validate_review_report.py`.
+A mock-up is not E2; screenshot is not E3; test name is not result. Hash artifacts and validate with `../../scripts/validate_review_report.py`.
 
 ## 3. Five non-overlapping domains
 1. UX/cognitive load/multi-input — task clarity, scan order, recovery, truthful status, touch/mouse/keyboard/gamepad and focus. PASS requires E3.
@@ -41,7 +41,7 @@ Report evidence → findings → binary domain gate → remediation → score. P
 Maximum three bounded iterations: baseline/review; patch confirmed defects and full retest; final high-impact correction and retest. Stop earlier if runtime evidence is unavailable or a patch is speculative. No cosmetic churn to inflate score.
 
 ## 8. Final report
-Use `../../templates/SCREEN-REVIEW.md` and `scripts/validate_review_report.py`. Report target/build, evidence manifest, reviewer mode, five gates, defects, score/denominator, hard gates, tests, unverified areas, snapshot, rollback and saved-state readback. Validator checks structure/hashes; it cannot prove truthful observations or reviewer isolation.
+Use `../../templates/SCREEN-REVIEW.md` and `../../scripts/validate_review_report.py`. Report target/build, evidence manifest, reviewer mode, five gates, defects, score/denominator, hard gates, tests, unverified areas, snapshot, rollback and saved-state readback. Validator checks structure/hashes; it cannot prove truthful observations or reviewer isolation.
 
 ## 9. Design database
 Query `../../assets/DESIGN-KNOWLEDGE-BASE.json` by domain, tags, task and context. Cite matching IDs. Do not load all records or infer defects from pattern similarity alone.

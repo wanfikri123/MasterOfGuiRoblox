@@ -88,3 +88,7 @@ Use `library/DECISION-ENGINE.md`, `library/GOOD-BAD-PATTERN-DATABASE.md` and `li
 - Saved state was read back; report separates implemented, tested, saved, published and unverified.
 
 Never claim perfection or complete coverage without evidence.
+
+## Mandatory skill-resource loading gate
+
+Read the complete selected specialist and required one-hop references from the installed package before acting. If a resource is missing, unreadable or truncated, stop mutations: this is a fail-closed package error. Do not destroy/recreate a live ScreenGui; patch in place by default and preserve a verified snapshot/rollback route.
