@@ -85,7 +85,7 @@ def validate_skill_set(root: Path, errors: list[str]) -> None:
             add_error(errors, f"Wrong skill name in {rel}: expected {expected_name}, found {metadata.get('name')}")
         if metadata.get("name"):
             names.append(metadata["name"])
-        if rel != "SKILL.md" and metadata.get("internal") != "true":
+        if rel != "SKILL.md" and not re.search(r"(?m)^  internal:\s*true\s*$", path.read_text(encoding="utf-8")):
             add_error(errors, f"Specialist playbook must be marked internal for universal skill packaging: {rel}")
         lines = path.read_text(encoding="utf-8").splitlines()
         limit = MAX_ROOT_LINES if rel == "SKILL.md" else MAX_SPECIALIST_LINES
