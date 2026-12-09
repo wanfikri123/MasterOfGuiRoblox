@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.1.0] - 2026-12-09
+
+### Added
+- Universal installation through the Vercel Skills CLI, using its maintained registry of 70+ Agent Skills hosts and native discovery paths.
+- Built-in Python installer target registry expanded to 70+ IDs, with a deduplicated --target all mode for project and global scopes.
+- Installer target listing through --list-targets and multi-directory preflight before any writes.
+- Four specialist playbooks marked internal for universal package installation; the master skill remains the single top-level entry point while retaining the complete specialist source and shared references in its package.
+- Expanded installer tests for major hosts, shared target paths, install-all behavior, conflict preflight and dry-run safety.
+
+### Changed
+- Reworked installation documentation around the universal Agent Skills CLI, while retaining the standard-library-only Python fallback.
+- Updated repository validation to enforce the universal installer contract and dynamically validate the active version's release metadata.
+- Updated the CI validation workflow branding to V3.1.0.
+
+### Preserved
+- Exactly five role files and the V3.0.0 five-role architecture.
+- The existing 100-point production rubric, UI linter, Studio catalog, asset provenance database and five-persona QA protocol.
+- V3.0.0 and V2.5.0 releases remain immutable.
+
 ## [3.0.0] - 2026-12-09
 
 ### Added

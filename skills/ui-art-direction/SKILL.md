@@ -1,6 +1,8 @@
 ---
 name: ui-art-direction
 description: "Designs and critiques player-centred Roblox GUI, HUDs, menus, shops, inventories, onboarding, navigation, responsive composition, visual identity, UI assets and UX flows for new screens, redesigns, polish and audits."
+metadata:
+  internal: true
 ---
 
 # UI Art Director

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository contract validator for MasterOfGuiRoblox V3.0.0."""
+"""Repository contract validator for MasterOfGuiRoblox V3.1.0."""
 from __future__ import annotations
 
 import json
@@ -85,6 +85,8 @@ def validate_skill_set(root: Path, errors: list[str]) -> None:
             add_error(errors, f"Wrong skill name in {rel}: expected {expected_name}, found {metadata.get('name')}")
         if metadata.get("name"):
             names.append(metadata["name"])
+        if rel != "SKILL.md" and not re.search(r"(?m)^  internal:\s*true\s*$", path.read_text(encoding="utf-8")):
+            add_error(errors, f"Specialist playbook must be marked internal for universal skill packaging: {rel}")
         lines = path.read_text(encoding="utf-8").splitlines()
         limit = MAX_ROOT_LINES if rel == "SKILL.md" else MAX_SPECIALIST_LINES
         if len(lines) > limit:
@@ -325,26 +327,69 @@ def validate_json_files(root: Path, errors: list[str]) -> None:
             add_error(errors, f"Invalid JSON {path.relative_to(root)}: {exc}")
 
 
+def validate_universal_installer(root: Path, errors: list[str]) -> None:
+    path = root / "scripts/install_skills.py"
+    if not path.is_file():
+        add_error(errors, "Missing scripts/install_skills.py")
+        return
+    content = path.read_text(encoding="utf-8")
+    for marker in ("def target_bases", '"all"', '"--list-targets"', "timestamped backup"):
+        if marker not in content:
+            add_error(errors, f"Universal installer missing contract marker: {marker}")
+    try:
+        root_string = str(root.resolve())
+        if root_string not in sys.path:
+            sys.path.insert(0, root_string)
+        from scripts.install_skills import TARGETS
+        if len(TARGETS) < 60:
+            add_error(errors, f"Built-in installer must cover at least 60 target IDs; found {len(TARGETS)}")
+        for required in ("claude-code", "codex", "cursor", "windsurf", "opencode", "gemini-cli", "github-copilot", "cline", "roo", "kiro-cli"):
+            if required not in TARGETS:
+                add_error(errors, f"Built-in installer missing target ID: {required}")
+    except Exception as exc:
+        add_error(errors, f"Cannot inspect installer target registry: {exc}")
+
+    readme = root / "README.md"
+    if readme.is_file():
+        readme_text = readme.read_text(encoding="utf-8")
+        for marker in (
+            "npx skills add wanfikri123/MasterOfGuiRoblox --all",
+            "--target all",
+            "Vercel Skills supported-agent registry",
+        ):
+            if marker not in readme_text:
+                add_error(errors, f"README missing universal install instruction: {marker}")
+
+
 def validate_release_metadata(root: Path, errors: list[str]) -> None:
-    version = root / "VERSION"
-    if not version.is_file() or version.read_text(encoding="utf-8").strip() != "3.0.0":
-        add_error(errors, "VERSION must contain 3.0.0")
-    notes = root / "releases/v3.0.0.md"
+    version_file = root / "VERSION"
+    if not version_file.is_file():
+        add_error(errors, "Missing VERSION file")
+        return
+    version_value = version_file.read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version_value):
+        add_error(errors, f"Invalid semantic version in VERSION: {version_value}")
+        return
+
+    version_label = "V" + version_value
+    tag = "v" + version_value
+    notes = root / f"releases/{tag}.md"
     if not notes.is_file():
-        add_error(errors, "Missing releases/v3.0.0.md")
+        add_error(errors, f"Missing {notes.relative_to(root)}")
     else:
         content = notes.read_text(encoding="utf-8")
-        for marker in ("V3.0.0", "five-persona", "asset database", "static linter"):
+        for marker in (version_label, "universal Agent Skills installation", "native-path installation", "built-in Python installer"):
             if marker.lower() not in content.lower():
-                add_error(errors, f"V3.0.0 release notes missing: {marker}")
-    workflow = root / ".github/workflows/publish-v3.0.0.yml"
+                add_error(errors, f"{tag} release notes missing: {marker}")
+
+    workflow = root / f".github/workflows/publish-{tag}.yml"
     if not workflow.is_file():
-        add_error(errors, "Missing V3.0.0 publish workflow")
+        add_error(errors, f"Missing {workflow.relative_to(root)}")
     else:
         content = workflow.read_text(encoding="utf-8")
-        for marker in ("v3.0.0", "contents: write", "persist-credentials: false"):
+        for marker in (tag, "contents: write", "persist-credentials: false"):
             if marker not in content:
-                add_error(errors, f"V3.0.0 publish workflow missing: {marker}")
+                add_error(errors, f"{tag} publish workflow missing: {marker}")
 
 
 def validate_repository(root: Path = ROOT) -> tuple[list[str], list[str]]:
@@ -358,6 +403,7 @@ def validate_repository(root: Path = ROOT) -> tuple[list[str], list[str]]:
     validate_review_template(root, errors)
     validate_tween_example(root, errors)
     validate_linter_example(root, errors, warnings)
+    validate_universal_installer(root, errors)
     validate_one_hop_skill_references(root, errors)
     validate_markdown_links(root, errors)
     validate_json_files(root, errors)
@@ -373,4 +419,4 @@ if __name__ == "__main__":
         for error in errors:
             print(f"ERROR: {error}")
         sys.exit(1)
-    print("OK: V3.0.0 exact five-skill architecture, frontmatter/line budgets, five-persona review, 100-point rubric, Studio catalog, asset/pattern databases, TweenDirector lifecycle, UI linter, Markdown links, JSON and release metadata passed.")
+    print(f"OK: V{(ROOT / 'VERSION').read_text(encoding='utf-8').strip()} five-role architecture, universal multi-agent installer, frontmatter/line budgets, five-persona review, 100-point rubric, Studio catalog, asset/pattern databases, TweenDirector lifecycle, UI linter, Markdown links, JSON and release metadata passed.")

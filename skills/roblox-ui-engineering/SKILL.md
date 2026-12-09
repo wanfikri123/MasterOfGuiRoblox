@@ -1,6 +1,8 @@
 ---
 name: roblox-ui-engineering
 description: "Implements, repairs and audits Roblox 2D GUI in Luau and Studio: ScreenGui, SurfaceGui, BillboardGui, ViewportFrame, layouts, UIFlexItem, input/focus, async state, strict typing, lifecycle, remotes and performance."
+metadata:
+  internal: true
 ---
 
 # Roblox UI Engineer
