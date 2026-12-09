@@ -1,38 +1,33 @@
 # Changelog
 
-## [3.6.0] - 2026-12-09
-### Fixed
-- Five reviewer headings or sequential LLM passes no longer count as five independent judges.
-- Sequential/non-isolated reviews are capped at NOT VERIFIED; their scores are provisional.
-- Reviewer verdicts, hard-gate PASS results, findings and score entries require evidence IDs.
-- UX/motion require E3; layout/anti-slop require E2; engineering requires E1 plus executed tests/compiler evidence.
-- Unsupported PASS, duplicate reviewer identities, missing artifacts, hash mismatches, score overages and inconsistent score totals are rejected.
+## [3.9.0] - 2026-12-09
+
 ### Added
-- Standard-library evidence-locked report validator, SHA-256 artifact checks and adversarial unit tests.
-- Fact/hypothesis/not-reproduced distinctions and 12 canonical hard-gate IDs.
+- Professional Roblox UI/UX/GUI/2D motion design playbook.
+- Searchable Design Knowledge Base with 88 contextual records across eight domains.
+- Compact design decision records and token-efficient retrieval.
+- Professional briefs, journey/state maps, visual thesis, composition, responsive layout, component contracts, motion specs and evidence criteria.
+- Primary Creator Hub, W3C WCAG 2.2 and Apple HIG Motion research index.
+- Automated database schema/domain/uniqueness/count checks.
+- Full versioned ZIP and SHA-256 checksum release asset.
+
+### Improved
+- Art direction, hierarchy, typography, iconography, responsive layout, accessibility and asset provenance.
+- Tween ownership, cancellation, choreography, reduced motion and UI rendering performance.
+- Root and four specialist playbooks rewritten for concise task routing and production clarity.
+
+### Preserved
+- Five-role architecture, 292 exact Studio MCP tool identifiers, 77 Python installer targets, safe mutation protocol, evidence-locked QA, 12 hard gates and prior immutable releases.
+
 ### Verification
-- Review-report adversarial tests, full Python tests, compile checks, package validation and Luau example compilation.
-- No live Roblox Studio runtime verification is claimed by repository CI.
+- Database schema/domain/unique-ID tests, repository and package checks, Python tests, Luau linter/compiler and cross-platform installer tests.
+- No live target-game Studio render/interaction is claimed by repository CI.
+
+## [3.6.0] - 2026-12-09
+- Evidence-locked reviewer isolation, artifact hashes, canonical score and 12 hard gates.
 
 ## [3.5.0] - 2026-12-09
-### Fixed
-- Fail-closed specialist/reference loading; missing resources stop edits.
-- Non-destructive UI change protocol with allowlists, snapshots, rollback and stop-loss.
-- Game-specific visual direction and anti-slop gates; E2 required for visual approval and E3 for functional approval.
-### Added
-- Safe UI Change Protocol, installed-package validator, universal CLI installation test and Python resource-resolution tests.
-- Hard gates for preservation, rollback, game identity and originality.
-### Changed
-- Preserved five-role architecture, 292 exact tool identifiers, 77 Python installer targets and universal Skills CLI entry point.
-- Internal specialists remain mandatory bundled resources.
-### Verification
-- Python tests, resource/package validation, Vercel Skills CLI installation, cross-platform installer tests and pinned Luau compiler.
-- No live Roblox Studio runtime verification is claimed.
+- Fail-closed specialist loading, safe UI mutation, anti-slop and package completeness.
 
 ## [3.2.0] - 2026-12-09
-### Added
-- Complete Roblox Studio MCP inventory of 292 exact tool names, task routing and machine-readable registry.
-- Master Operator execution contract for live tool discovery, Studio identity, snapshots, read-back and runtime evidence.
-### Preserved
-- Five-role architecture, five-persona QA system, Luau linter and production rubric.
-- Earlier releases remain immutable.
+- Complete 292-name Roblox Studio MCP inventory and task routing.

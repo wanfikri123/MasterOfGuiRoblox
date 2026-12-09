@@ -1,4 +1,4 @@
-name: Validate MasterOfGuiRoblox V3.6.0
+name: Validate MasterOfGuiRoblox V3.9.0
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-v3.6-${{ github.workflow }}-${{ github.ref }}
+  group: validate-v3.9-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -56,7 +56,7 @@ jobs:
       - name: Run repository unit tests
         run: python3 -m unittest discover -s tests -v
 
-      - name: Validate repository structure and release contracts
+      - name: Validate design knowledge base and repository contracts
         run: python3 scripts/validate_repo.py
 
       - name: Lint bundled TweenDirector Luau example
