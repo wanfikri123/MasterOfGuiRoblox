@@ -27,7 +27,7 @@ All judges inspect the same candidate and evidence package. Prefer five isolated
 2. **Roblox Layout / Safe Area / Device Resilience** — ScreenInsets/Core UI, topbar/cutouts, aspect ratio, clipping, layout ownership, flex/constraints, PreferredTextSize, PreferredTransparency, long text, lifecycle and CanvasGroup cost.
 3. **2D Motion / Tactile Feedback / Interruption Safety** — motion purpose, timing, direction, property ownership, retarget/cancel, reduced motion, hitbox/focus synchrony, audio/haptics and final state.
 4. **Luau Architecture / Performance / Server Authority** — strict types, real API use, state/data owner, remotes, security, async races, cleanup, memory/performance and project conventions.
-5. **Anti-Slop / Regression / Evidence Integrity** — genre fit, composition, ../../assets/copy provenance, fake data, dead controls, baseline parity, scope drift, tool honesty and missing evidence.
+5. **Anti-Slop / Regression / Evidence Integrity** — genre fit, composition, asset and copy provenance, fake data, dead controls, baseline parity, scope drift, tool honesty and missing evidence.
 
 A judge may report cross-domain risk but must show its own evidence and name the owner for remediation. No judge approves a domain it did not inspect.
 

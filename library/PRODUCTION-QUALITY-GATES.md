@@ -16,7 +16,7 @@ This is the sole acceptance authority. A score never overrules a failed gate, P0
 
 Any P0/P1, failed gate or regression means BLOCK. Missing essential evidence means NOT VERIFIED. Repository CI is not Studio runtime evidence.
 
-## Five-persona review
+## Five-persona review requirement
 Before scoring, five reviewers report evidence, defects, binary verdict and remediation: UX/cognitive load/multi-input; layout/safe area/device; motion/interruption; Luau/performance/server authority; anti-slop/regression/evidence. P0/P1 forces FAIL. Prefer isolated reviewers; sequential passes must be labelled non-independent.
 
 ## Canonical score /100

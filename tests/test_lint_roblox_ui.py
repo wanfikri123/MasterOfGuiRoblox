@@ -81,8 +81,11 @@ local label: TextLabel
         self.assertNotIn("UI005", codes)
 
     def test_masking_preserves_newlines(self):
-        source = 'local a = "one\\ntwo"\\n-- comment\\nlocal b = 2'
-        self.assertEqual(mask_comments_and_strings(source).count("\\n"), source.count("\\n"))
+        source = """local a = "one
+two"
+-- comment
+local b = 2"""
+        self.assertEqual(mask_comments_and_strings(source).count("\n"), source.count("\n"))
 
     def test_tween_director_has_no_blocking_findings(self):
         source = (ROOT / "examples/luau/TweenDirector.luau").read_text(encoding="utf-8")

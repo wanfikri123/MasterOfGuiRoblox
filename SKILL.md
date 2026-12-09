@@ -59,7 +59,7 @@ A combined task uses these routes in sequence. Load only selected specialists an
 ## Execution protocol
 
 1. **Contract:** identify player outcome, affected screens, in-scope places, deliverables, platforms/input modes, constraints, preserve list, forbidden changes and binary acceptance criteria. Resolve vague “make it better” into evidence-backed defects or an agreed objective; do not assume unlimited redesign permission.
-2. **Reconnaissance:** verify the target place, build revision, GUI roots, source templates/runtime clones, controllers, shared components, dependencies, data authority, assets and end-to-end journeys. Read relevant source and callsites before replacement.
+2. **Reconnaissance:** verify the target place, build revision, GUI roots, source templates and runtime clones, controllers, shared components, dependencies, data authority, assets and end-to-end journeys. Read relevant source and callsites before replacement.
 3. **Baseline:** reproduce the current behaviour. Capture viewport, orientation, input, UI scale, state and test data. Record pre-existing errors, warnings, defects and performance observations separately from new findings.
 4. **Decision:** consider player value, clarity, game identity, accessibility, technical fit, maintenance, performance, security, rights and reversibility. For high-impact changes compare at least one viable alternative and explain why the chosen option is safer/better.
 5. **Protect:** snapshot every affected GUI root and verify a restore route before destructive edits. Keep a known-good baseline.
