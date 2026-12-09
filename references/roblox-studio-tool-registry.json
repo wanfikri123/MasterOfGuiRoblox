@@ -1,0 +1,1179 @@
+{
+  "schemaVersion": 1,
+  "source": "Exact tool names supplied by repository owner; domains inferred from names only.",
+  "toolCount": 289,
+  "domains": {
+    "data_model_instances_properties": 49,
+    "luau_scripts": 30,
+    "animation": 15,
+    "assets_library_import": 12,
+    "audio_vfx": 9,
+    "world_building_3d": 32,
+    "runtime_testing_debug_performance": 43,
+    "general_or_unclassified": 17,
+    "terrain": 12,
+    "environment_physics": 8,
+    "studio_discovery_state_docs": 25,
+    "ui_design_review": 19,
+    "project_files_source_control": 11,
+    "open_cloud_services": 7
+  },
+  "tools": [
+    {
+      "name": "add_tag",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "analyze_scripts",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "anim_build",
+      "domain": "animation"
+    },
+    {
+      "name": "anim_filmstrip",
+      "domain": "animation"
+    },
+    {
+      "name": "anim_inspect",
+      "domain": "animation"
+    },
+    {
+      "name": "anim_rig",
+      "domain": "animation"
+    },
+    {
+      "name": "anim_sample",
+      "domain": "animation"
+    },
+    {
+      "name": "anim_trace",
+      "domain": "animation"
+    },
+    {
+      "name": "animation",
+      "domain": "animation"
+    },
+    {
+      "name": "animation_list_tracks",
+      "domain": "animation"
+    },
+    {
+      "name": "animation_load_keyframes",
+      "domain": "animation"
+    },
+    {
+      "name": "animation_play",
+      "domain": "animation"
+    },
+    {
+      "name": "animation_stop",
+      "domain": "animation"
+    },
+    {
+      "name": "assets",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "attribute_schema_validate",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "audio",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "blender_animation",
+      "domain": "animation"
+    },
+    {
+      "name": "blender_export",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "blender_material",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "blender_model",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "blender_python",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "blender_scene",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "blender_view",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "build",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "bulk_set_attributes",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "capture_screenshot",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "capture_script_profiler",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "character_navigation",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "clear_log_breakpoints",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "clear_output_logs",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "clear_terrain",
+      "domain": "terrain"
+    },
+    {
+      "name": "clone_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "clone_object",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "collision",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "collision_groups",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "compare_instances",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "create_build",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "create_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "create_instances_batch",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "create_object",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "create_object_with_properties",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "create_place_file",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "create_script",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "debug_collisions",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "debug_watch",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "delete_attribute",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "delete_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "delete_object",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "design",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "diff_subtree",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "environment",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "eval_client_runtime",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "eval_server_runtime",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "execute_luau",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "execute_luau_from_file",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "explore",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "export_build",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "find_and_replace_in_scripts",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "fill_terrain",
+      "domain": "terrain"
+    },
+    {
+      "name": "fill_terrain_sphere",
+      "domain": "terrain"
+    },
+    {
+      "name": "forge_status",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "game_selftest",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "generate",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "generate_animation",
+      "domain": "animation"
+    },
+    {
+      "name": "generate_avatar",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "generate_build",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "generate_material",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "generate_mesh",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "generate_procedural_model",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "geometry",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "get_attributes",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_build",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "get_class_info",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_connected_instances",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_connected_peers",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_console_output",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "get_descendants",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_errors",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "get_file_tree",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "get_handler_health",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_instance_children",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_instance_properties",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_instance_tree",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_output_log",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "get_output_logs",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "get_place_info",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_playtest_output",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "get_playtest_state",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "get_project_structure",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "get_roblox_docs",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_script_source",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "get_selection",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_services",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_studio_mode",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_studio_state",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_studio_status",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "get_tagged",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_tags",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "get_terrain_materials",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "grep_scripts",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "http_get",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "humanoid_description_apply",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "import_build",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "import_scene",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "insert_asset",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "insert_asset_from_file",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "insert_model",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "inspect_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "install_scaffold",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "lighting_get",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "lighting_list_presets",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "lighting_set",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "lighting_set_preset",
+      "domain": "environment_physics"
+    },
+    {
+      "name": "list_library",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "list_log_breakpoints",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "list_place_files",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "list_place_templates",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "list_roblox_studios",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "list_scaffolds",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "list_scripts",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "list_studios",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "luau_check",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "manage_animation",
+      "domain": "animation"
+    },
+    {
+      "name": "manage_scripts",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "manage_terrain",
+      "domain": "terrain"
+    },
+    {
+      "name": "map_plan",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "mass_create_objects",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "mass_create_objects_with_properties",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "mass_duplicate",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "mass_get_property",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "mass_set_properties",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "mass_set_property",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "material_create_variant",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "material_list_variants",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "material_override_base",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "model_audit",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "model_build",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "model_export",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "model_seat",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "model_shots",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "move_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "multi_edit",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "notes_search",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "open_place_file",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "opencloud_bans",
+      "domain": "open_cloud_services"
+    },
+    {
+      "name": "opencloud_datastore",
+      "domain": "open_cloud_services"
+    },
+    {
+      "name": "opencloud_message",
+      "domain": "open_cloud_services"
+    },
+    {
+      "name": "opencloud_universe",
+      "domain": "open_cloud_services"
+    },
+    {
+      "name": "parts_audit",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "parts_render",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "particle_create",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "particle_tune",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "patch_script_source",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "perf_glide",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "perf_snapshot",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "ping_studio",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "play_focus",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_goto",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_interact",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_keys",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_look",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_see",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_start",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_state",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "play_stop",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "profile_snapshot",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "profile_start",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "profile_stop",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "profile_summary",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "redo",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "remove_tag",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "rename_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "reparent_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "repo_drift",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "repo_lint",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "rojo_status",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "run_script_in_play_mode",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "run_tests",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "save_place",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "script_create",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "script_edit",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "script_grep",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "script_read",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "script_search",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "search_asset",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "search_assets",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "search_by_property",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "search_files",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "search_game_tree",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "search_instances",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "search_materials",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "search_objects",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "search_replace_scripts",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "search_script_source",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "set_active_studio",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "set_attribute",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "set_calculated_property",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "set_instance_properties",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "set_log_breakpoint",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "set_property",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "set_relative_property",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "set_script_source",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "set_selection",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "skill",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "smart_duplicate",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "sound_load_from_assetid",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "sound_play_preview",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "sound_set_eq",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "sound_set_reverb",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "sound_stop_preview",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "source_pull",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "source_push",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "source_snapshot",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "start_playtest",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "start_stop_play",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "stop_playtest",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "store_image",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "streamingenabled_audit",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "studio",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "studio_activity",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "studio_filmstrip",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "studio_identity",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "studio_status",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "sync",
+      "domain": "project_files_source_control"
+    },
+    {
+      "name": "terrain",
+      "domain": "terrain"
+    },
+    {
+      "name": "terrain_clear",
+      "domain": "terrain"
+    },
+    {
+      "name": "terrain_fill_ball",
+      "domain": "terrain"
+    },
+    {
+      "name": "terrain_fill_block",
+      "domain": "terrain"
+    },
+    {
+      "name": "terrain_fill_cylinder",
+      "domain": "terrain"
+    },
+    {
+      "name": "terrain_fill_wedge",
+      "domain": "terrain"
+    },
+    {
+      "name": "terrain_get_materials",
+      "domain": "terrain"
+    },
+    {
+      "name": "terrain_read_voxels",
+      "domain": "terrain"
+    },
+    {
+      "name": "textchat_configure",
+      "domain": "open_cloud_services"
+    },
+    {
+      "name": "textchat_create_command",
+      "domain": "open_cloud_services"
+    },
+    {
+      "name": "textchat_list_channels",
+      "domain": "open_cloud_services"
+    },
+    {
+      "name": "tween_preview",
+      "domain": "animation"
+    },
+    {
+      "name": "ui",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_at",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_audit",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_build",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_click",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_click_text",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_codegen",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_components",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_destroy",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_diff",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_export",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_preview",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_render",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_style_scan",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_template",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_theme",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_tree",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "ui_type",
+      "domain": "ui_design_review"
+    },
+    {
+      "name": "undo",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "upload_image",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "user_keyboard_input",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "user_mouse_input",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "vfx",
+      "domain": "audio_vfx"
+    },
+    {
+      "name": "wait_for",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "wait_job_finished",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "editScript",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "getChildren",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "getFunctionList",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "getModuleDependencies",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "getScript",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "insertCode",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "listBackups",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "listScripts",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "removeLines",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "replaceInScript",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "setScript",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_skill",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "extended_script_grep",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_script_search_and_read",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_write_script",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_update_script",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_insert_asset_from_file",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "extended_capture",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_watch_output",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_studio_identity",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "extended_list_studios",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "extended_execute_luau_from_file",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_wait_for",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_run_tests",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_breakpoints",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_clear_breakpoints",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "extended_manage_instance",
+      "domain": "data_model_instances_properties"
+    }
+  ]
+}
