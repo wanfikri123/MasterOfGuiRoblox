@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Searchable asset discovery and provenance index; not an asset bundle or licence grant.",
+  "searchFields": [
+    "category",
+    "styleTags",
+    "format",
+    "useCases",
+    "platform",
+    "licenceStatus",
+    "robloxPermission"
+  ],
+  "records": [
+    {
+      "id": "kenney-ui-pack",
+      "name": "Kenney UI Pack",
+      "category": "interface-pack",
+      "creator": "Kenney",
+      "sourceUrl": "https://kenney.nl/assets/ui-pack",
+      "styleTags": [
+        "clean",
+        "modular",
+        "game-ui"
+      ],
+      "format": [
+        "PNG",
+        "SVG"
+      ],
+      "useCases": [
+        "buttons",
+        "panels",
+        "icons",
+        "HUD"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "CC0-1.0",
+      "licenceEvidenceUrl": "https://kenney.nl/assets/ui-pack",
+      "attribution": "Not required under CC0; optional credit.",
+      "licenceStatus": "source-reviewed-verify-download",
+      "robloxPermission": "verify-upload-owner-and-experience-permissions",
+      "allowedUse": "Inspect exact downloaded archive and notices.",
+      "fallback": "Use native Roblox UI primitives.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "kenney-rpg-ui",
+      "name": "Kenney RPG UI Pack",
+      "category": "interface-pack",
+      "creator": "Kenney",
+      "sourceUrl": "https://kenney.nl/assets/ui-pack-rpg-expansion",
+      "styleTags": [
+        "RPG",
+        "fantasy"
+      ],
+      "format": [
+        "PNG"
+      ],
+      "useCases": [
+        "inventory",
+        "item-cards",
+        "quest-panels"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "CC0-1.0",
+      "licenceEvidenceUrl": "https://kenney.nl/assets/ui-pack-rpg-expansion",
+      "attribution": "Not required under CC0; optional credit.",
+      "licenceStatus": "source-reviewed-verify-download",
+      "robloxPermission": "verify-upload-owner-and-experience-permissions",
+      "allowedUse": "Verify exact archive and keep a coherent style.",
+      "fallback": "Create project-owned item frames.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "kenney-sci-fi-ui",
+      "name": "Kenney Sci-Fi UI Pack",
+      "category": "interface-pack",
+      "creator": "Kenney",
+      "sourceUrl": "https://kenney.nl/assets/ui-pack-sci-fi",
+      "styleTags": [
+        "sci-fi",
+        "futuristic"
+      ],
+      "format": [
+        "PNG"
+      ],
+      "useCases": [
+        "HUD",
+        "panels"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "CC0-1.0",
+      "licenceEvidenceUrl": "https://kenney.nl/assets/ui-pack-sci-fi",
+      "attribution": "Not required under CC0; optional credit.",
+      "licenceStatus": "source-reviewed-verify-download",
+      "robloxPermission": "verify-upload-owner-and-experience-permissions",
+      "allowedUse": "Inspect exact downloaded files.",
+      "fallback": "Use native frames and project icons.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "kenney-adventure-ui",
+      "name": "Kenney Adventure UI Pack",
+      "category": "interface-pack",
+      "creator": "Kenney",
+      "sourceUrl": "https://kenney.nl/assets/ui-pack-adventure",
+      "styleTags": [
+        "adventure",
+        "fantasy",
+        "parchment"
+      ],
+      "format": [
+        "PNG"
+      ],
+      "useCases": [
+        "menus",
+        "quests",
+        "inventory"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "CC0-1.0",
+      "licenceEvidenceUrl": "https://kenney.nl/assets/ui-pack-adventure",
+      "attribution": "Not required under CC0; optional credit.",
+      "licenceStatus": "source-reviewed-verify-download",
+      "robloxPermission": "verify-upload-owner-and-experience-permissions",
+      "allowedUse": "Verify pack contents.",
+      "fallback": "Create a project-owned adventure style.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "kenney-pixel-ui",
+      "name": "Kenney Pixel UI Pack",
+      "category": "interface-pack",
+      "creator": "Kenney",
+      "sourceUrl": "https://kenney.nl/assets/pixel-ui-pack",
+      "styleTags": [
+        "pixel",
+        "retro"
+      ],
+      "format": [
+        "PNG"
+      ],
+      "useCases": [
+        "buttons",
+        "panels",
+        "icons"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "CC0-1.0",
+      "licenceEvidenceUrl": "https://kenney.nl/assets/pixel-ui-pack",
+      "attribution": "Not required under CC0; optional credit.",
+      "licenceStatus": "source-reviewed-verify-download",
+      "robloxPermission": "verify-upload-owner-and-experience-permissions",
+      "allowedUse": "Preserve pixel scale.",
+      "fallback": "Create custom pixel UI assets.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "tabler-icons",
+      "name": "Tabler Icons",
+      "category": "icon",
+      "creator": "Tabler contributors",
+      "sourceUrl": "https://github.com/tabler/tabler-icons",
+      "styleTags": [
+        "outline",
+        "minimal",
+        "utility"
+      ],
+      "format": [
+        "SVG"
+      ],
+      "useCases": [
+        "navigation",
+        "settings",
+        "status"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "MIT",
+      "licenceEvidenceUrl": "https://github.com/tabler/tabler-icons/blob/main/LICENSE",
+      "attribution": "Retain copyright and permission notice.",
+      "licenceStatus": "source-reviewed",
+      "robloxPermission": "verify-converted-image-owner-and-upload",
+      "allowedUse": "Use subject to MIT terms and source revision.",
+      "fallback": "Use consistent native icons.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "lucide-icons",
+      "name": "Lucide Icons",
+      "category": "icon",
+      "creator": "Lucide contributors",
+      "sourceUrl": "https://lucide.dev/",
+      "styleTags": [
+        "outline",
+        "minimal"
+      ],
+      "format": [
+        "SVG"
+      ],
+      "useCases": [
+        "navigation",
+        "status",
+        "settings"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "ISC; some Feather-derived icons retain MIT attribution",
+      "licenceEvidenceUrl": "https://lucide.dev/license",
+      "attribution": "Check icon provenance and retain notices.",
+      "licenceStatus": "verify-per-icon-source-revision",
+      "robloxPermission": "verify-converted-image-owner-and-upload",
+      "allowedUse": "Verify exact icon and revision.",
+      "fallback": "Use labels or native icons.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "phosphor-icons",
+      "name": "Phosphor Icons",
+      "category": "icon",
+      "creator": "Phosphor contributors",
+      "sourceUrl": "https://github.com/phosphor-icons/core",
+      "styleTags": [
+        "multiple-weights",
+        "outline",
+        "filled"
+      ],
+      "format": [
+        "SVG"
+      ],
+      "useCases": [
+        "navigation",
+        "status",
+        "actions"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "Verify exact package licence",
+      "licenceEvidenceUrl": "https://github.com/phosphor-icons/core",
+      "attribution": "Follow exact package licence.",
+      "licenceStatus": "verify-per-source-revision",
+      "robloxPermission": "verify-converted-image-owner-and-upload",
+      "allowedUse": "Inspect exact package and revision.",
+      "fallback": "Use coherent native icons.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "category": "font",
+      "creator": "Individual font authors",
+      "sourceUrl": "https://fonts.google.com/",
+      "styleTags": [
+        "sans",
+        "display",
+        "serif",
+        "mono"
+      ],
+      "format": [
+        "TTF",
+        "OTF"
+      ],
+      "useCases": [
+        "display-type",
+        "body-type",
+        "numbers"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "Per family; verify exact licence, often OFL",
+      "licenceEvidenceUrl": "https://fonts.google.com/",
+      "attribution": "Per font family.",
+      "licenceStatus": "verify-per-family",
+      "robloxPermission": "verify-font-upload-and-runtime-support",
+      "allowedUse": "Verify selected font family and Roblox support.",
+      "fallback": "Use built-in Roblox font.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "opengameart",
+      "name": "OpenGameArt",
+      "category": "mixed-asset-source",
+      "creator": "Multiple creators",
+      "sourceUrl": "https://opengameart.org/",
+      "styleTags": [
+        "pixel",
+        "hand-painted",
+        "fantasy"
+      ],
+      "format": [
+        "PNG",
+        "SVG",
+        "WAV",
+        "OGG"
+      ],
+      "useCases": [
+        "icons",
+        "textures",
+        "audio"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "Varies by item",
+      "licenceEvidenceUrl": "https://opengameart.org/",
+      "attribution": "Per asset.",
+      "licenceStatus": "verify-per-asset",
+      "robloxPermission": "verify-item-owner-and-upload",
+      "allowedUse": "Inspect each item page and author terms.",
+      "fallback": "Create project-owned replacement.",
+      "lastChecked": "2026-12-09"
+    },
+    {
+      "id": "roblox-creator-store",
+      "name": "Roblox Creator Store",
+      "category": "roblox-native-asset-source",
+      "creator": "Multiple creators",
+      "sourceUrl": "https://create.roblox.com/store",
+      "styleTags": [
+        "varies-by-item"
+      ],
+      "format": [
+        "Roblox asset IDs"
+      ],
+      "useCases": [
+        "images",
+        "models",
+        "audio",
+        "plugins"
+      ],
+      "platform": [
+        "Roblox Studio"
+      ],
+      "licence": "Platform and item-specific terms",
+      "licenceEvidenceUrl": "https://create.roblox.com/docs/projects/assets/privacy",
+      "attribution": "Follow item/platform terms.",
+      "licenceStatus": "verify-per-item",
+      "robloxPermission": "must-check-owner-group-privacy-moderation-experience",
+      "allowedUse": "Check owner and descendants; listing is not external redistribution permission.",
+      "fallback": "Use built-in UI or project-owned upload.",
+      "lastChecked": "2026-12-09"
+    }
+  ]
+}

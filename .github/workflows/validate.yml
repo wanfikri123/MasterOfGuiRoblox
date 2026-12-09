@@ -1,4 +1,4 @@
-name: Validate MasterOfGuiRoblox V2.5.0
+name: Validate MasterOfGuiRoblox V3.0.0
 
 on:
   push:
@@ -11,16 +11,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.workflow }}-${{ github.ref }}
+  group: validate-v3-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
-      # The repository uses SHA-256 Git objects.
-      - name: Match Git object format
+      - name: Match repository Git object format
         run: |
           git config --global init.defaultObjectFormat sha256
           test "$(git config --global init.defaultObjectFormat)" = "sha256"
@@ -32,16 +31,24 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Compile Python validation tools
+      - name: Check Python version
+        run: |
+          python3 --version
+          python3 -c "import sys; assert sys.version_info >= (3, 11), sys.version"
+
+      - name: Compile Python scripts and tests
         run: python3 -m compileall -q scripts tests
 
-      - name: Unit-test repository contracts and Luau security scanner
+      - name: Run repository unit tests
         run: python3 -m unittest discover -s tests -v
 
-      - name: Validate repository structure and content
+      - name: Validate repository structure and release contracts
         run: python3 scripts/validate_repo.py
 
-      - name: Download pinned Luau compiler
+      - name: Lint bundled TweenDirector Luau example
+        run: python3 scripts/lint_roblox_ui.py examples/luau/TweenDirector.luau
+
+      - name: Download pinned official Luau compiler
         env:
           LUAU_VERSION: "0.749"
           LUAU_SHA256: "f568cabf32f3ab69ce164de023cc0a089027092395b03ac66ec7093570f11bc4"
@@ -57,7 +64,7 @@ jobs:
           chmod +x "$compiler"
           echo "LUAU_COMPILER=$compiler" >> "$GITHUB_ENV"
 
-      - name: Compile every bundled Luau example
+      - name: Compile all bundled Luau examples
         run: |
           mapfile -d '' files < <(find examples -type f -name '*.luau' -print0)
           test "${#files[@]}" -gt 0
