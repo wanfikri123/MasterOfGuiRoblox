@@ -378,7 +378,7 @@ def validate_release_metadata(root: Path, errors: list[str]) -> None:
         add_error(errors, f"Missing {notes.relative_to(root)}")
     else:
         content = notes.read_text(encoding="utf-8")
-        for marker in (version_label, "universal Skills CLI", "native agent", "built-in Python installer"):
+        for marker in (version_label, "universal Agent Skills installation", "native-path installation", "built-in Python installer"):
             if marker.lower() not in content.lower():
                 add_error(errors, f"{tag} release notes missing: {marker}")
 
