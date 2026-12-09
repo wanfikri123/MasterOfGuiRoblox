@@ -16,7 +16,15 @@ Find source templates and runtime clones. Inspect StarterGui, PlayerGui, Replica
 
 Consult ../../references/STUDIO-TOOL-CATALOG.md for Studio panes, test modes and safe MCP discovery. Studio tab names are not MCP function names.
 
-## 2. Select the correct surface and lifecycle
+## 2. Safe mutation and blast-radius control
+
+For existing UI, default to patching the verified instance in place. Follow ../../references/SAFE-UI-CHANGE-PROTOCOL.md before writing. Define an exact instance/property allowlist and keep all other roots and descendants protected.
+
+Never destroy/recreate a production ScreenGui, call ClearAllChildren on a live root, mass-delete/reparent descendants, replace the UI framework or bulk-rewrite shared properties as a shortcut. Require explicit redesign scope, a readable snapshot and a verified restore route before structural replacement. For a requested rebuild, stage the new root beside the original; keep the original intact until the staged version passes hierarchy, source, render, interaction and regression checks.
+
+Read source templates and callsites before changing controllers or public APIs. Preserve names, attributes, event/remote contracts, data ownership, navigation and existing working states. If a mutation affects an unapproved instance or breaks a previously passing path, stop and restore the snapshot before further edits.
+
+## 3. Select the correct surface and lifecycle
 
 - **ScreenGui:** HUD, menus and overlays. Choose ResetOnSpawn from whether UI should persist through respawn or be recreated; do not set false universally.
 - **SurfaceGui:** UI attached to a 3D surface; verify face, sizing, world interaction and replication.
@@ -25,7 +33,7 @@ Consult ../../references/STUDIO-TOOL-CATALOG.md for Studio panes, test modes and
 
 Use named roots/layers with intentional DisplayOrder, ZIndex and ZIndexBehavior. Prefer Sibling if the hierarchy expects sibling ordering or CanvasGroup flattening; preserve Global when current layering depends on it. Transparent overlays can block input; test it.
 
-## 3. Layout and rendering discipline
+## 4. Layout and rendering discipline
 
 Use UIListLayout/UIGridLayout for repeated items; UIPadding for component edges; UIAspectRatioConstraint only for genuine fixed-ratio content; UISizeConstraint/UITextSizeConstraint for safe bounds; AutomaticSize for measured content; UIScale for intentional group scaling. Use UIFlexItem only inside a supported flex container; it is not a universal replacement for constraints or grid/list layout.
 
@@ -33,7 +41,7 @@ Layout objects own child position/order. Never fight them with per-frame Positio
 
 TextScaled=true does not adapt to GuiService.PreferredTextSize. Prefer content-aware text sizing. If TextScaled is required, bound with UITextSizeConstraint and test player text preferences. Test aspect-ratio extremes, orientation, large UI scale, long/localised text, empty/large values and gameplay overlap.
 
-## 4. ScreenInsets and input
+## 5. ScreenInsets and input
 
 - **CoreUISafeInsets:** default choice for important interactive content that must avoid Roblox Core UI and device cutouts.
 - **DeviceSafeInsets:** avoids hardware cutouts but may overlap Roblox Core UI; use only when that overlap is intentional and separately handled.
@@ -43,7 +51,7 @@ TextScaled=true does not adapt to GuiService.PreferredTextSize. Prefer content-a
 - Implement visible focus, selection order, initial focus, modal capture/release and focus restoration. Hover is supplementary.
 - Treat 44–48 logical-pixel-equivalent touch areas as a heuristic; verify emulator/hardware, spacing and thumb zones.
 
-## 5. Roblox-specific rendering traps
+## 6. Roblox-specific rendering traps
 
 **CanvasGroup:** flattens descendants to a texture, clips descendants, requires Sibling ZIndexBehavior for flattened rendering and consumes extra texture memory. Client quality limits can cause poor/blank output; changing size can require a new texture. Use for bounded intentional effects; avoid many groups per row/card, per-frame resizing or creation inside loops. Profile large groups. It is not forbidden for every use.
 
@@ -55,7 +63,7 @@ TextScaled=true does not adapt to GuiService.PreferredTextSize. Prefer content-a
 
 **ScreenInsets/IgnoreGuiInset:** avoid blanket edge-to-edge settings for interactive UI. Inspect the live ScreenGui settings and topbar/cutout behaviour.
 
-## 6. Luau, async and server architecture
+## 7. Luau, async and server architecture
 
 Use --!strict for new and substantially rewritten UI modules. Give exported functions, payloads, callbacks and state models explicit types. Do not suppress diagnostics with --!nocheck, broad any or empty pcall blocks. Static lint is heuristic; Studio Script Analysis and Luau compiler/type checking are separate evidence.
 
@@ -63,11 +71,11 @@ For 2D player GUI, keep rendering and its local tweens on the client. Server-sid
 
 Model complex flows explicitly: Closed → Opening → Open → Pending → Confirmed/Rejected → Closing. Pending is not success. Every async request needs owner, timeout/failure path, current-generation token, stale-response guard and cancellation/invalidation.
 
-## 7. Tween, connection and resource lifecycle
+## 8. Tween, connection and resource lifecycle
 
 One owner per animated property group. Track active transitions by Instance plus property group/key or use a proven project controller. Cancel/retarget deterministically; distinguish Completed from Cancelled; guard stale callbacks; handle destroyed/unparented targets. Disconnect RBXScriptConnections and cancel tweens/tasks/destroy temporary instances on close, respawn, rebind and destroy. Prefer the existing Trove/Maid/Janitor pattern; do not add needless infrastructure.
 
-## 8. Good versus bad Luau
+## 9. Good versus bad Luau
 
 ~~~lua
 -- BAD: stale connections accumulate every time the panel opens.
@@ -110,7 +118,7 @@ setPurchaseState("Pending")
 
 The snippets demonstrate failure classes, not drop-in complete controllers or remote schemas. Inspect the real project contracts before implementation.
 
-## 9. Required verification
+## 10. Required verification
 
 Run ../../scripts/lint_roblox_ui.py on changed Luau files. Address blocking findings and manually resolve contextual warnings. Compile with available Luau CLI and inspect Studio Script Analysis; neither substitutes for runtime tests.
 

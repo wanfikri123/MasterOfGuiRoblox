@@ -68,7 +68,24 @@ Use ../../library/GOOD-BAD-PATTERN-DATABASE.md. Look for observable issues:
 
 Do not judge by presumed AI authorship or personal taste. A pattern is contextual; record actual player impact and why it is harmful here.
 
-## 7. Concrete evidence example
+## 7. Anti-slop visual acceptance gate
+
+The fifth judge evaluates the rendered result, not whether code or art was produced by AI. Do not infer authorship. Record observable defects and player impact.
+
+FAIL the visual gate when any of these are present in the inspected scope:
+- The screen is an interchangeable dashboard/card template that does not express the game's genre, world, player task or existing identity.
+- Decorative glow, gradients, blur, particles, badges or shadows compete with hierarchy without communicating state or improving an action.
+- Repeated generic rounded cards replace content-specific composition; all screens look like the same template despite different player tasks.
+- Icons mix unrelated visual families, use emoji as production icons, or have unclear silhouettes/meaning.
+- Placeholder/stock art, fabricated logos, fake data, filler copy, inconsistent typography or unverified assets are presented as finished.
+- The native-size render clips, overlaps, hides important information, has inconsistent spacing, or has weak contrast that is invisible in a zoomed mock-up.
+- No matched baseline/render exists for an existing-screen change.
+
+A PASS requires an E2 native-size render, a documented game-specific visual thesis, at least three meaningful identity/task decisions, no unresolved P0/P1 visual defect and a matched before/after comparison for existing UI. E1 source/hierarchy evidence alone is NOT VERIFIED for visual quality. E3 is additionally required before claiming that visible controls or journeys work.
+
+Use ../../references/SAFE-UI-CHANGE-PROTOCOL.md. Aesthetic disagreement alone is not a defect: explain the observed hierarchy, consistency, readability, identity or player-task failure.
+
+## 8. Concrete evidence example
 
 ~~~lua
 -- BAD: visually claims every operation is complete, regardless of real work.
@@ -92,7 +109,7 @@ end
 
 This example is illustrative; verify the actual loading contract and UI properties in the target game.
 
-## 8. Final acceptance and report
+## 9. Final acceptance and report
 
 Inspect changed diffs and impacted shared consumers. Retest previously passing paths, feature parity, input/navigation, data contracts, loading, back/close, server rejection, respawn, rapid input and adjacent screens where relevant. Check Output and Script Analysis before/after. P0/P1, broken core path, feature loss, security/data error, critical clipping or fake state blocks acceptance.
 
