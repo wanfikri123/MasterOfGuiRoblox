@@ -13,6 +13,8 @@ This is the sole acceptance authority. A score never overrules a failed gate, P0
 8. Focus, labels, non-colour status and player preferences are respected.
 9. Shipped assets have verified creator, licence/permission, attribution and Roblox ownership.
 10. No new errors, leaks, runaway loops or material performance regression.
+11. Existing UI changes are non-destructive by default, have a verified rollback route and introduce no out-of-scope mutations.
+12. Visual output is game-specific and task-led; interchangeable templates, fabricated content and meaningless decoration fail the anti-slop gate.
 
 Any P0/P1, failed gate or regression means BLOCK. Missing essential evidence means NOT VERIFIED. Repository CI is not Studio runtime evidence.
 

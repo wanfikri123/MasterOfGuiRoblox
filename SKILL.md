@@ -48,6 +48,22 @@ When several Studio windows are open, enumerate handles and verify window/proces
 
 A combined task uses these routes in sequence. Load only selected specialists and one-hop references. A small bug fix may skip irrelevant design artefacts but never skips baseline, backup and retest.
 
+## Mandatory skill-resource loading gate
+
+The root skill is the only public entry point for the universal Skills CLI. The four specialist files are marked internal to prevent duplicate discovery; **internal means hidden as separate skills, not disposable or optional package content**.
+
+Before executing a routed task, resolve the installed root skill directory and read the complete selected specialist file from its bundled `skills/{selected-specialist}/SKILL.md` path. Then read every one-hop reference required by that specialist, including `references/SAFE-UI-CHANGE-PROTOCOL.md` for any existing-UI mutation. Do not assume the host automatically loaded these files merely because the root skill activated.
+
+If a required specialist/reference is missing, unreadable, truncated or outside the installed skill directory, stop before making edits. Report a package-integrity/load failure and use read-only inspection only. Never silently substitute memory, a partial excerpt or invented content for a missing resource.
+
+The universal CLI package must retain the root skill, all four internal specialist files and their referenced library, reference, asset, template, example and script resources. The built-in Python installer must resolve the same resources through its sibling-skill layout. Both layouts are tested separately.
+
+## UI preservation and stop-loss
+
+Before any existing-UI write, follow `references/SAFE-UI-CHANGE-PROTOCOL.md`. Default to AUDIT or PATCH IN PLACE; "make it better" is not permission to rebuild. Define an exact instance/property allowlist, capture a matched baseline and verify a restore route. Do not destroy/recreate a live ScreenGui, call ClearAllChildren on a production root, bulk-delete/reparent descendants or rewrite broad property sets without explicit destructive scope and a verified rollback. If a write escapes the allowlist or causes a regression, stop and restore before attempting another fix.
+
+For visual work, load the complete UI Art Director and Visual Intelligence playbooks. A visual PASS requires an actual E2 render; functional PASS requires E3 interaction evidence. Code-only output is NOT VERIFIED.
+
 
 ## Roblox Studio tool execution contract
 
@@ -105,6 +121,12 @@ When installing or updating this skill package, follow references/INSTALLER-SECU
 The client displays and requests. The server/platform owns purchases, currency, inventory, rewards, progression, permissions and shared outcomes. Never trust a UI click or client value as authority; keep secrets out of replicated code. Use the project's existing Trove/Maid/Janitor or cleanup owner where available; do not add a framework without need.
 
 ## Definition of Done — mandatory
+
+- The selected specialist playbook and every required one-hop resource were read completely from the installed package; missing files caused a fail-closed stop.
+- Existing UI changes followed references/SAFE-UI-CHANGE-PROTOCOL.md, used an exact allowlist, preserved a verified rollback route and did not replace live roots by default.
+- Visual direction is demonstrably game-specific; generic template substitution and decorative AI-slop patterns were rejected with evidence.
+- Universal CLI and Python installer layouts both passed package-resource resolution tests.
+
 
 - Correct place, scope and Studio instance were verified.
 - Relevant tools were discovered, their schemas read, and useful available capabilities used; unavailable tools are named.

@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -86,6 +87,18 @@ class SkillInstallerTests(unittest.TestCase):
             self.assertTrue((base / "assets/ASSET-DATABASE.json").is_file())
             self.assertTrue((base / "references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md").is_file())
             self.assertTrue((base / "references/roblox-studio-tool-registry.json").is_file())
+            # Every relative resource referenced by each installed role must resolve.
+            resource_pattern = re.compile(
+                r"(?<![A-Za-z0-9_./-])((?:\.\./){0,2}(?:library|references|assets|templates|examples|scripts|skills)/[A-Za-z0-9_./-]+)"
+            )
+            for skill_id in SKILLS:
+                skill_path = skill_root / skill_id / "SKILL.md"
+                content = skill_path.read_text(encoding="utf-8")
+                for match in resource_pattern.finditer(content):
+                    relative = match.group(1).rstrip(".,;:")
+                    candidate = (skill_path.parent / relative).resolve()
+                    self.assertTrue(candidate.is_relative_to(base.resolve()), f"{skill_id}: path escaped install root: {relative}")
+                    self.assertTrue(candidate.is_file(), f"{skill_id}: missing installed resource: {relative}")
             self.assertGreater(len(planned), 5)
 
     def test_install_all_covers_separate_agent_roots_without_alias_duplicates(self):

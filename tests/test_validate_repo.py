@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.lint_roblox_ui import lint_source, mask_comments_and_strings
+from scripts.validate_skill_package import validate_package
 from scripts.validate_repo import (
     validate_asset_database,
     validate_json_files,
@@ -146,6 +147,14 @@ class RepositoryContractTests(unittest.TestCase):
         errors = []
         validator(*args, errors)
         self.assertEqual(errors, [])
+
+    def test_universal_skill_package_has_all_required_resources(self):
+        self.assertEqual(validate_package(ROOT), [])
+
+    def test_package_validator_fails_closed_for_missing_package(self):
+        with tempfile.TemporaryDirectory() as temp:
+            errors = validate_package(Path(temp))
+            self.assertTrue(any("Missing required bundled resource: SKILL.md" in item for item in errors))
 
     def test_exact_five_skill_architecture_and_budgets(self):
         errors = []

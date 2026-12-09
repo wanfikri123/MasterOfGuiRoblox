@@ -1,5 +1,32 @@
 # Changelog
 
+## [3.5.0] - 2026-12-09
+
+### Fixed
+- Added a fail-closed resource-loading contract: the master operator must read selected internal specialists and required one-hop references before mutation; missing package resources stop edits.
+- Added a non-destructive UI change protocol with exact instance/property allowlists, verified snapshots, rollback requirements, staged rebuilds and stop-loss triggers.
+- Strengthened Art Direction and Visual Intelligence to reject interchangeable template UI, fabricated content and meaningless decoration using observable game-specific criteria.
+- Made E2 rendered evidence mandatory for visual approval and E3 interaction evidence mandatory for functional approval.
+
+### Added
+- Added `references/SAFE-UI-CHANGE-PROTOCOL.md` as the canonical existing-UI mutation and anti-slop workflow.
+- Added an installed-package validator for the universal CLI layout and CI integration that installs the root skill with the Vercel Skills CLI and verifies bundled specialist/reference resources.
+- Added exhaustive resource-resolution tests for the built-in Python five-skill installation layout.
+- Added hard quality gates for preservation, rollback, game identity and visual originality.
+
+### Changed
+- Preserved the five-role architecture, 292 exact tool identifiers, 77 Python installer target IDs, universal Skills CLI entry point and 100-point score weighting.
+- Kept specialist playbooks internal to discovery but mandatory as bundled resources of the root skill.
+- Preserved V3.2.0 and earlier release tags/artifacts; V3.5.0 is a new quality release.
+
+### Verification
+- Full Python compile and unit-test suite.
+- Repository/resource-link validation and installed-package validation.
+- Real Vercel Skills CLI local-source installation test for OpenCode.
+- Installer adversarial tests on Ubuntu, Windows and macOS.
+- Pinned official Luau compiler against every bundled Luau example.
+- No live Roblox Studio runtime verification is claimed by repository CI.
+
 ## [3.2.0] - 2026-12-09
 
 ### Added
@@ -26,7 +53,7 @@
 
 ### Changed
 - Reworked installation documentation around the universal Agent Skills CLI, while retaining the standard-library-only Python fallback.
-- Updated repository validation to enforce the universal installer contract and dynamically validate the active version's release metadata.
+- Updated repository validation to enforce the universal installer contract and dynamically validate the active release's metadata.
 - Updated the CI validation workflow branding to V3.1.0.
 
 ### Preserved

@@ -43,7 +43,19 @@ Write one sentence describing personality, material language, contrast, density 
 
 Genre heuristics guide, not dictate: horror can use restraint without hiding controls; RPG needs item identity and comparison; competitive HUD prioritises scanning and play space; simulator UI prioritises values and upgrade consequences. Preserve game-specific vocabulary.
 
-## 4. Inspect at multiple scales
+## 4. Originality gate — design for this game, not a template
+
+Before proposing a new visual language, inspect at least three relevant screens/states when available and the world/player journey they belong to. Extract a compact reference sheet: game genre/fantasy, environmental palette/materials, typography, icon grammar, shape language, information density, navigation conventions and existing recognisable motifs. Cite exact screen paths or captures; do not invent observations.
+
+Create one visual thesis plus at least three deliberate design decisions tied to the game or its player task. A palette swap, a new gradient or a different corner radius does not make a generic layout original. The screen must have a recognisable composition and information hierarchy that would not transfer unchanged to an unrelated game.
+
+Do not default to the same card grid, floating glass panels, pill badges, neon strokes, glow-heavy gradients, generic dashboard header, emoji icons, random decorative particles or identical rounded rectangles. These are not forbidden primitives, but each use must have a game-specific reason and a measurable player benefit. Use bespoke composition, typography, icon treatment, material cues and content layout before adding decoration.
+
+Do not fill unknown content with fake player data, fake prices, placeholder icons, stock imagery or fabricated logos. If reference evidence is unavailable, preserve the established design language or ask for a visual direction; label the visual result NOT VERIFIED rather than fabricating a match.
+
+A visual direction is not accepted until it survives the Anti-Slop judge in the actual native-size render. See ../../references/SAFE-UI-CHANGE-PROTOCOL.md.
+
+## 5. Inspect at multiple scales
 
 Review the whole journey, screen, component and every important element:
 - Bounds, anchor, alignment, padding, safe area and responsive behaviour.
@@ -58,7 +70,7 @@ Review the whole journey, screen, component and every important element:
 
 Do not turn tiny pixel differences into defects without an objective or user impact. Do not declare an entire screen successful because its hero panel is polished.
 
-## 5. Judge with every relevant perspective
+## 6. Judge with every relevant perspective
 
 - **Player/new user:** understands the task and next action quickly; cost and status are truthful; can recover.
 - **Experienced player:** repeated actions remain fast and unobtrusive.
@@ -70,25 +82,25 @@ Do not turn tiny pixel differences into defects without an objective or user imp
 
 Use ../../library/DECISION-ENGINE.md to resolve conflicts. Security, truthful state, task completion and preservation outrank decoration.
 
-## 6. Composition and content quality
+## 7. Composition and content quality
 
 Make one dominant focal point per screen/region. Use alignment, spacing and grouping before decorative separators. Negative space must look intentional and support grouping; do not fill it with generic badges or filler copy. Text hierarchy must work at native render size, not a zoomed mock-up. Test long player names, large values, localisation growth, missing images and extreme values.
 
 Use coherent icon families; label ambiguous or consequential actions. Status must not rely on colour alone. Do not solve weak composition with extra glow, blur, gradients, shadows, particles or borders. Never ship placeholder content, misspellings, fake logos or fabricated game data.
 
-## 7. Responsive and inclusive design
+## 8. Responsive and inclusive design
 
 Recompose at compact sizes instead of scaling down a desktop canvas. Decide what wraps, collapses, moves to details or changes order. Coordinate layout ownership with Engineering. Choose ScreenInsets deliberately: CoreUISafeInsets for important interactive UI; DeviceSafeInsets only when Core UI overlap is intentional and handled; None for deliberate edge-to-edge content, usually noninteractive backgrounds. Test notches, topbar, touch-control zones, gamepad focus, supported orientations and text expansion.
 
 Respect GuiService player preferences and adapt to PreferredTextSize, PreferredTransparency and ReducedMotionEnabled. TextScaled labels do not respond to PreferredTextSize; do not use TextScaled as a universal solution. Treat 44–48 logical-pixel-equivalent touch targets as an initial heuristic, not a guarantee; validate on target emulators/hardware.
 
-## 8. Asset database and good/bad examples
+## 9. Asset database and good/bad examples
 
 Search ../../assets/ASSET-DATABASE.json by category, tags, format, style and use case. This is a searchable provenance index, not a local asset bundle or licence grant. Recheck the individual source and licence before shipping. Record creator, source URL, exact licence/version, evidence URL, attribution, permission/Roblox ownership, usage restrictions and fallback. Never assume “free” means commercial use or that Creator Store visibility permits redistribution.
 
 Use ../../library/GOOD-BAD-PATTERN-DATABASE.md to diagnose GUI-01..12, UX-01..12 and MOT-01..10. For every finding provide exact screen/state, evidence, player impact, cause or labelled hypothesis, smallest repair and retest. Do not copy its examples as ready-made templates.
 
-## 9. Concrete quality examples
+## 10. Concrete quality examples
 
 **Bad direction:** “Make the island cards pop with gold borders, gradients and glow.” It has no player problem, game identity or measurable acceptance.
 
@@ -110,6 +122,6 @@ end
 
 The example illustrates semantic state, not a complete component API; Engineering owns the actual data contract and localisation.
 
-## 10. Handoff
+## 11. Handoff
 
 Give Engineering screen map, journey, visual thesis, hierarchy, tokens, content/data contracts, states, responsive behaviour, focus/input, asset provenance and binary acceptance criteria. State what must not change. Keep artefacts proportional to risk; a one-line polish does not need a large specification.

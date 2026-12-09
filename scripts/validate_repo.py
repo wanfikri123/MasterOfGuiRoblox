@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository contract validator for MasterOfGuiRoblox V3.1.0."""
+"""Repository contract validator for MasterOfGuiRoblox V3.5.0."""
 from __future__ import annotations
 
 import json
@@ -439,6 +439,19 @@ def validate_installer_security(root: Path, errors: list[str]) -> None:
             if marker not in source:
                 add_error(errors, f"Installer security implementation missing: {marker}")
 
+def validate_skill_package_contract(root: Path, errors: list[str]) -> None:
+    root_string = str(root.resolve())
+    if root_string not in sys.path:
+        sys.path.insert(0, root_string)
+    try:
+        from scripts.validate_skill_package import validate_package
+    except Exception as exc:
+        add_error(errors, f"Cannot import installed skill package validator: {exc}")
+        return
+    for error in validate_package(root):
+        add_error(errors, f"Skill package contract: {error}")
+
+
 def validate_release_metadata(root: Path, errors: list[str]) -> None:
     version_file = root / "VERSION"
     if not version_file.is_file():
@@ -456,7 +469,10 @@ def validate_release_metadata(root: Path, errors: list[str]) -> None:
         add_error(errors, f"Missing {notes.relative_to(root)}")
     else:
         content = notes.read_text(encoding="utf-8")
-        for marker in (version_label, "292 exact tool identifiers", "Roblox Studio MCP tool catalog", "built-in Python installer"):
+        markers = [version_label, "292 exact tool identifiers", "Roblox Studio MCP tool catalog", "built-in Python installer"]
+        if version_value == "3.5.0":
+            markers.extend(("Safe UI Change Protocol", "complete skill loading", "anti-slop", "Vercel Skills CLI"))
+        for marker in markers:
             if marker.lower() not in content.lower():
                 add_error(errors, f"{tag} release notes missing: {marker}")
 
@@ -474,6 +490,7 @@ def validate_repository(root: Path = ROOT) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     validate_skill_set(root, errors)
+    validate_skill_package_contract(root, errors)
     validate_quality_rubric(root, errors)
     validate_asset_database(root, errors)
     validate_pattern_database(root, errors)
