@@ -1,72 +1,73 @@
-# Adversarial Screen Review
+# Evidence-Backed Adversarial Screen Review
 
-## Overall verdict
-- Verdict: BLOCK / REVISE / PASS / NOT VERIFIED
-- Evidence mode: [VERIFIED: RUNTIME] / [VERIFIED: STATIC] / [UNVERIFIED: NO STUDIO BRIDGE]
-- Review isolation: independent subagents / sequential-not-independent
-- Place/build, screen/path, player task:
-- Baseline and matched after capture:
-- Viewport/orientation/input/UI scale/test data:
-- Snapshot and restore route:
+## Candidate identity and review execution
+- Overall disposition: BLOCK / REVISE / PASS / NOT_VERIFIED
+- Candidate commit / Studio place-build:
+- Exact GUI path and player task:
+- Reviewer execution: ISOLATED_SUBAGENTS / SEQUENTIAL_NOT_INDEPENDENT
+- Isolation proof: five distinct host-issued session IDs, or "not available"
+- Baseline/candidate conditions: viewport, orientation, input, UI scale, state, data
+- Snapshot and verified restore route:
 
-## [Evidence Inspected]
-List exact paths, hierarchy, source, captures, logs, tests, devices and E0–E4/A0–A1 tags. State unavailable evidence.
+## Evidence manifest
+| ID | Level | Relative artifact path | SHA-256 | Tool/test and exact result |
+|---|---|---|---|---|
+| | E1/E2/E3/E4/A0/A1 | | | |
 
-## Five-Persona Gate Table
-| Persona | Evidence | Defect IDs | PASS/FAIL/NOT VERIFIED | Score after gate | Owner |
-|---|---|---|---|---|---|
-| UX / Cognitive Load / Multi-Input | | | | | |
-| Layout / Safe Area / Device Resilience | | | | | |
-| Motion / Tactile Feedback / Interruption | | | | | |
-| Luau / Performance / Server Authority | | | | | |
-| Anti-Slop / Regression / Evidence | | | | | |
+E2 requires actual image artifacts. E3 requires executed journey output/trace/recording and exact reproduction steps. E4 identifies emulator or physical hardware. A claim without a verifiable artifact is NOT_VERIFIED.
 
-Every judge reports evidence, defects/severity, gate, remediation and only then score. P0/P1 forces FAIL. Missing essential evidence makes overall NOT VERIFIED.
+## Five domain reviews — evidence and findings before score
 
-## [Defects & Severity]
-| ID | Severity P0–P3 | Exact path/state/evidence | Fact or hypothesis | Impact | Cause | Owner |
-|---|---|---|---|---|---|---|
+### 1. UX / Cognitive Load / Multi-Input Ergonomics
+- Evidence IDs and exact scope:
+- Findings: stable ID, P0–P3, fact/hypothesis, path, impact, evidence IDs:
+- Applicable hard gates and verdict: PASS / FAIL / NOT_VERIFIED
+- Smallest remediation, owner, preserve constraints and exact retest:
+- Score only after above: canonical categories, earned / possible; unassessed categories:
 
-### P0/P1 blockers
-- ID / evidence / impact / repair / retest:
+### 2. Roblox Layout / Safe Area / Device Resilience
+- Evidence IDs and exact scope:
+- Findings:
+- Applicable hard gates and verdict:
+- Smallest remediation, owner, preserve constraints and exact retest:
+- Score only after above:
 
-## Remediation instructions
-| Priority | Defect IDs | Smallest patch | Specialist owner | Preserve constraints | Retest |
-|---|---|---|---|---|---|
+### 3. 2D Motion / Tactile Feedback / Interruption Safety
+- Evidence IDs and exact scope:
+- Findings:
+- Applicable hard gates and verdict:
+- Smallest remediation, owner, preserve constraints and exact retest:
+- Score only after above:
 
-## After-change and regression evidence
-- Changed instances/files and source/properties read back:
-- Studio modes and exact tests:
-- Output/Script Analysis before/after:
-- Runtime/render/interaction/device/audio evidence:
-- Shared components and adjacent screens:
-- Previously passing journeys re-tested and new regressions:
-- Saved state read back and rollback status:
+### 4. Luau Architecture / Performance / Server Authority
+- Evidence IDs and exact scope:
+- Findings:
+- Applicable hard gates and verdict:
+- Smallest remediation, owner, preserve constraints and exact retest:
+- Score only after above:
 
-## Canonical score — only after gates
-Use library/PRODUCTION-QUALITY-GATES.md. Missing evidence is not zero; report earned/possible and unverified categories.
+### 5. Anti-Slop / Regression / Evidence Integrity
+- Evidence IDs and exact scope:
+- Findings:
+- Applicable hard gates and verdict:
+- Smallest remediation, owner, preserve constraints and exact retest:
+- Score only after above:
 
-| Category | Earned | Possible |
-|---|---:|---:|
-| Visual identity and consistency | | 8 |
-| Composition and hierarchy | | 10 |
-| Typography and content | | 7 |
-| Colour, contrast and iconography | | 7 |
-| Responsive/device behaviour | | 9 |
-| Functional interaction and states | | 12 |
-| Navigation, focus and input | | 8 |
-| Accessibility and localisation | | 8 |
-| Motion and feedback | | 6 |
-| Asset quality and provenance | | 5 |
-| Code integrity and reliability | | 8 |
-| Runtime performance | | 5 |
-| Security and data integrity | | 7 |
-| Total assessed | | 100 |
+## Consolidated findings and disposition
+| ID | Severity | Exact path/state | Fact or hypothesis | Player impact | Evidence IDs | Owner | Retest/result |
+|---|---|---|---|---|---|---|---|
 
-## Final disposition
-- Unresolved defects:
-- Unverified tests/tools:
-- Iterations used (maximum three):
-- Rollback performed:
+- P0/P1 blockers:
+- Failed hard gates:
+- Confirmed regressions:
+- Unverified journeys/device classes:
+- Iterations (maximum three):
+- Saved state read back:
+- Snapshot/rollback verified:
 - Remaining risks:
-- Evidence and confidence:
+
+## Canonical score — only after five gates
+Use `library/PRODUCTION-QUALITY-GATES.md`. Do not invent categories or average persona ratings. Report assessed earned / assessed possible and list unassessed categories. Missing evidence is NOT_VERIFIED, not zero or full credit.
+
+## Machine-readable report
+Save the complete report as JSON accepted by `scripts/validate_judgement.py`. Include evidence paths and SHA-256 hashes. A validator PASS proves structure and artifact integrity only; it does not prove truthful observations or genuine reviewer independence.

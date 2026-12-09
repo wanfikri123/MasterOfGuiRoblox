@@ -1,8 +1,8 @@
-# MasterOfGuiRoblox V3.5.0
+# MasterOfGuiRoblox V3.6.0
 
 **A production-oriented Roblox GUI skill system with universal Agent Skills installation.**
 
-MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.5.0 adds a complete 292-name Roblox Studio MCP tool registry and task-to-tool routing while preserving universal Agent Skills installation across compatible hosts.
+MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.6.0 adds a complete 292-name Roblox Studio MCP tool registry and task-to-tool routing while preserving universal Agent Skills installation across compatible hosts.
 
 ## What it installs
 
@@ -18,7 +18,19 @@ The package has exactly five role files:
 
 The master skill is the universal entry point. The four specialist files are bundled internal playbooks loaded by the master when needed. The `metadata.internal: true` flag hides them as separate discoverable skills; it does not make their files optional. The root skill package must retain all four specialist files and every referenced resource. A package validator and a real Vercel Skills CLI installation test verify this. The built-in Python installer can also install all five role folders as separate skills, with a separate resource-resolution test.
 
-## V3.5.0 quality and safety upgrade
+## V3.6.0 — evidence-backed judging
+
+- Five personas are five domain responsibilities, not proof of five independent agents. Genuine isolation requires five distinct host-issued session IDs; otherwise use SEQUENTIAL_NOT_INDEPENDENT.
+- Every evidence item has an ID, relative path, evidence level and SHA-256. The validator checks existence, path containment and digest integrity.
+- E2 visual acceptance requires an actual image artifact. E3 functional acceptance requires executed journey output and reproducible steps.
+- Each judge cites evidence, reports findings and a binary gate, supplies remediation, and only then scores canonical categories.
+- P0/P1 forces BLOCK. Missing essential evidence forces NOT_VERIFIED. Score arithmetic is mechanically checked.
+- The validator cannot prove that a reviewer inspected an artifact or that written observations are truthful.
+
+Validate with `python3 scripts/validate_judgement.py report.json --evidence-root evidence/`.
+A structure/integrity PASS is not a Roblox Studio QA PASS.
+
+## V3.6.0 quality and safety upgrade
 
 - **Complete-load gate:** the master must read the selected specialist and required one-hop references. Missing/truncated resources stop all mutation.
 - **Safe UI mutation:** exact instance/property allowlists, baseline capture, verified restore route, patch-in-place default and explicit stop conditions for destructive root operations.
@@ -140,7 +152,7 @@ For LOBBY, JAPAN DIMENSION and NETHER DIMENSION, the agent must enumerate live S
 
 ## Roblox Studio MCP tool registry
 
-V3.5.0 includes a complete catalog of **292 exact tool identifiers** supplied for the Roblox Studio integration. It groups the tools into Studio discovery, DataModel/instances, Luau scripts, UI, animation, assets, Blender/build, environment/lighting/physics, terrain, audio/VFX, runtime/playtest/debug, profiling, project/source-control and Open Cloud/text-chat domains.
+V3.6.0 includes a complete catalog of **292 exact tool identifiers** supplied for the Roblox Studio integration. It groups the tools into Studio discovery, DataModel/instances, Luau scripts, UI, animation, assets, Blender/build, environment/lighting/physics, terrain, audio/VFX, runtime/playtest/debug, profiling, project/source-control and Open Cloud/text-chat domains.
 
 - Human-readable routing guide: references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md
 - Machine-readable registry: references/roblox-studio-tool-registry.json
@@ -170,7 +182,7 @@ Visual work must be based on the actual game's screens, world, typography, asset
 9. Re-test existing paths, save and read back the saved state.
 10. Report exact evidence, tests, unresolved risks and what remains unverified.
 
-### The five adversarial judges
+### The five adversarial reviewer perspectives
 
 1. UX, Cognitive Load and Multi-Input Ergonomics.
 2. Roblox Layout, Safe Area and Device Resilience.
@@ -178,7 +190,7 @@ Visual work must be based on the actual game's screens, world, typography, asset
 4. Luau Architecture, Performance and Server Authority.
 5. Anti-Slop, Regression and Evidence Integrity.
 
-Each judge reports evidence, defects/severity, binary gate verdict, remediation and only then a score. P0/P1 defects force FAIL. Missing evidence is NOT VERIFIED. context: fork is a host-specific isolation hint; if the platform cannot launch separate reviewer contexts, the skill requires separately labelled sequential passes and forbids claiming they were independent.
+Each reviewer reports evidence, defects/severity, binary gate verdict, remediation and only then an evidence-linked score. P0/P1 defects force FAIL. Missing evidence is NOT VERIFIED. Five perspectives written by one model are not five independent judges. Independent review requires five isolated contexts with distinct recorded reviewer/session identities. Sequential passes are labelled non-independent, are capped at NOT VERIFIED and produce provisional scores only. A report validator checks evidence references, SHA-256 artifact integrity, all 12 hard gates and score arithmetic; it cannot cryptographically authenticate Studio capture provenance or prove reviewer isolation.
 
 ## Databases and references
 
@@ -234,7 +246,7 @@ CI also verifies and compiles bundled Luau examples with a pinned official Luau 
 ## Links
 
 - Repository: https://github.com/wanfikri123/MasterOfGuiRoblox
-- Latest release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.5.0
+- Latest release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.6.0
 - Vercel Skills CLI: https://github.com/vercel-labs/skills
 - Supported agent paths: https://github.com/vercel-labs/skills/blob/main/docs/agents.md
 - Agent Skills specification: https://agentskills.io/specification
