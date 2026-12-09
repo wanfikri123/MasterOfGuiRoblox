@@ -22,7 +22,7 @@ Enumerate live Studio MCP/plugin, filesystem, source/property read/write, comman
 - [VERIFIED: STATIC] source, hierarchy, assets or static command inspected.
 - [UNVERIFIED: NO STUDIO BRIDGE] runtime/render/input capability unavailable.
 
-When multiple Studio windows exist, identify each by process/window handle, place name, PlaceId, UniverseId, local file and edit/play state. Never infer identity from focus or window order. The 292-name MCP catalog is a routing index, not proof that those tools are connected.
+When multiple Studio windows exist, identify each by process/window handle, place name, PlaceId, UniverseId, local file and edit/play state. Never infer identity from focus or window order. The 292-name MCP catalog is a routing index, not proof that those tools are connected. Read STUDIO-TOOL-CATALOG.md for Studio panes/tests and ROBLOX-STUDIO-MCP-TOOL-CATALOG.md plus roblox-studio-tool-registry.json for exact tool routing.
 
 ## Deterministic intent router
 | Request | Route | Mutation |
