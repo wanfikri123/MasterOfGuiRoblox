@@ -250,6 +250,11 @@ def validate_tween_example(root: Path, errors: list[str]) -> None:
 
 
 def validate_linter_example(root: Path, errors: list[str], warnings: list[str]) -> None:
+    # When executed as "python scripts/validate_repo.py", sys.path[0] is scripts/.
+    # Add the repository root so the sibling scripts namespace resolves consistently.
+    root_string = str(root.resolve())
+    if root_string not in sys.path:
+        sys.path.insert(0, root_string)
     try:
         from scripts.lint_roblox_ui import lint_source
     except Exception as exc:
