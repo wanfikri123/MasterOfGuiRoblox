@@ -80,6 +80,8 @@ class SkillInstallerTests(unittest.TestCase):
             self.assertIn("../visual-intelligence/SKILL.md", installed_root)
             self.assertTrue((base / "library/DECISION-ENGINE.md").is_file())
             self.assertTrue((base / "assets/ASSET-DATABASE.json").is_file())
+            self.assertTrue((base / "references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md").is_file())
+            self.assertTrue((base / "references/roblox-studio-tool-registry.json").is_file())
             self.assertGreater(len(planned), 5)
 
     def test_install_all_covers_separate_agent_roots_without_alias_duplicates(self):
