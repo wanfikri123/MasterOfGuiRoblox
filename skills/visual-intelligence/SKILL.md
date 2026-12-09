@@ -26,7 +26,7 @@ A mock-up is not E2; screenshot is not E3; test name is not result. Hash artifac
 2. Roblox layout/safe area/device resilience — ScreenInsets, topbar/cutouts, aspect ratio, clipping, layout ownership, constraints, text growth. PASS requires E2; E4 for device claims.
 3. 2D motion/tactile feedback/interruption — purpose, timing, easing, continuity, property ownership, cancellation, reduced motion. PASS requires E2 and E3 for interactive claims.
 4. Luau architecture/performance/server authority — API correctness, state/data owner, remotes, async races, cleanup, memory and performance. PASS requires E1 plus executed test/compiler evidence.
-5. Anti-slop/regression/evidence integrity — game identity, composition, assets/copy provenance, dead controls, baseline parity, scope and tool honesty. PASS requires E2 and matched baseline for existing UI.
+5. Anti-slop/regression/evidence integrity — game identity, composition, asset and copy provenance, dead controls, baseline parity, scope and tool honesty. PASS requires E2 and matched baseline for existing UI.
 
 ## 4. Professional visual critique
 Judge separately: art direction, composition, hierarchy, typography, iconography, colour/contrast, content truth, interaction states, responsive reflow, accessibility, motion choreography, asset quality, code/lifecycle and performance. Inspect at native player size and real gameplay backgrounds. Compare with effects removed, then with final treatment. A hero panel cannot hide broken secondary states. Do not write "AAA" or "looks bad" as a finding.
