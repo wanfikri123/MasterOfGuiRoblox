@@ -16,7 +16,7 @@ class ReviewReportTests(unittest.TestCase):
    {"persona":"motion","reviewerId":"r3","sessionRef":"s3","verdict":"PASS","evidenceIds":["INT"],"findings":[]},
    {"persona":"engineering","reviewerId":"r4","sessionRef":"s4","verdict":"PASS","evidenceIds":["SRC","TST"],"findings":[]},
    {"persona":"anti_slop","reviewerId":"r5","sessionRef":"s5","verdict":"PASS","evidenceIds":["REN"],"findings":[]}],
-   "hardGates":[{"id":g,"status":"PASS","evidenceIds":refs[g]} for g,refs in {
+   "hardGates":[{"id":g,"status":"PASS","evidenceIds":refs} for g,refs in {
     "G01-player-outcome":["INT"],"G02-functional-truth":["INT"],"G03-regression":["REN","INT"],
     "G04-luau-lifecycle":["SRC","TST"],"G05-server-authority":["SRC","TST"],"G06-layout-safe-area":["REN"],
     "G07-device-input":["DEV"],"G08-accessibility":["REN"],"G09-asset-provenance":["SRC"],
