@@ -241,12 +241,16 @@ def _make_backup(destination: Path, timestamp: str) -> Path:
     )
     # UUID collision is extraordinarily unlikely; exclusive creation makes it impossible
     # to silently overwrite a previous backup if it does occur.
-    with destination.open("rb") as source, backup.open("xb") as target:
-        shutil.copyfileobj(source, target)
-        target.flush()
-        os.fsync(target.fileno())
-    shutil.copystat(destination, backup, follow_symlinks=False)
-    return backup
+    try:
+        with destination.open("rb") as source, backup.open("xb") as target:
+            shutil.copyfileobj(source, target)
+            target.flush()
+            os.fsync(target.fileno())
+        shutil.copystat(destination, backup, follow_symlinks=False)
+        return backup
+    except Exception:
+        backup.unlink(missing_ok=True)
+        raise
 
 
 def install(
