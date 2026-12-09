@@ -20,6 +20,7 @@ from scripts.validate_repo import (
     validate_skill_set,
     validate_studio_catalog,
     validate_tween_example,
+    validate_installer_security,
 )
 
 
@@ -176,6 +177,9 @@ class RepositoryContractTests(unittest.TestCase):
         errors = []
         validate_json_files(ROOT, errors)
         self.assertEqual(errors, [])
+
+    def test_installer_security_model_matches_implementation(self):
+        self.assert_clean(validate_installer_security, ROOT)
 
     def test_full_repository_validator_passes(self):
         errors, warnings = validate_repository(ROOT)
