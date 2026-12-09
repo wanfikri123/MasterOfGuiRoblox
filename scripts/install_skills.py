@@ -128,9 +128,16 @@ def target_bases(target: str, scope: str, project_root: Path) -> tuple[list[Path
     return list(bases.values()), skipped
 
 
-def portable_skill_text(text: str) -> str:
-    """Rewrite repository-root resources to the shared directory beside skills/."""
-    return PATH_PREFIX.sub(r"../../\1/", text)
+def portable_skill_text(text: str, skill_id: str | None = None) -> str:
+    """Rewrite repository paths for the five-skill sibling install layout."""
+    converted = PATH_PREFIX.sub(r"../../\1/", text)
+    if skill_id == "master-of-gui-roblox":
+        converted = re.sub(
+            r"(?<![A-Za-z0-9_./-])skills/(ui-art-direction|roblox-ui-engineering|motion-feedback|visual-intelligence)/SKILL\.md",
+            r"../\1/SKILL.md",
+            converted,
+        )
+    return converted
 
 
 def gather_source_files(repo_root: Path) -> dict[Path, Path]:
@@ -186,7 +193,8 @@ def install(
             shutil.copy2(destination, backup)
         if source.name == "SKILL.md":
             raw = source.read_text(encoding="utf-8")
-            destination.write_text(portable_skill_text(raw), encoding="utf-8")
+            skill_id = destination.parent.name
+            destination.write_text(portable_skill_text(raw, skill_id), encoding="utf-8")
         else:
             shutil.copy2(source, destination)
 
