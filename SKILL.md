@@ -52,7 +52,7 @@ A combined task uses these routes in sequence. Load only selected specialists an
 
 The root skill is the only public entry point for the universal Skills CLI. The four specialist files are marked internal to prevent duplicate discovery; **internal means hidden as separate skills, not disposable or optional package content**.
 
-Before executing a routed task, resolve the installed root skill directory and read the complete selected specialist file from its bundled `skills/<specialist>/SKILL.md` path. Then read every one-hop reference required by that specialist, including `references/SAFE-UI-CHANGE-PROTOCOL.md` for any existing-UI mutation. Do not assume the host automatically loaded these files merely because the root skill activated.
+Before executing a routed task, resolve the installed root skill directory and read the complete selected specialist file from its bundled `skills/{selected-specialist}/SKILL.md` path. Then read every one-hop reference required by that specialist, including `references/SAFE-UI-CHANGE-PROTOCOL.md` for any existing-UI mutation. Do not assume the host automatically loaded these files merely because the root skill activated.
 
 If a required specialist/reference is missing, unreadable, truncated or outside the installed skill directory, stop before making edits. Report a package-integrity/load failure and use read-only inspection only. Never silently substitute memory, a partial excerpt or invented content for a missing resource.
 
