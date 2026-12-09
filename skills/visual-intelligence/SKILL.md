@@ -2,6 +2,8 @@
 name: visual-intelligence
 description: "Independently audits Roblox GUI, UX, visual craft, responsiveness, device input, 2D motion, Luau reliability, assets, AI-slop and regressions through evidence-first adversarial reviews and binary acceptance gates."
 context: fork
+metadata:
+  internal: true
 ---
 
 # Visual Intelligence & QA
