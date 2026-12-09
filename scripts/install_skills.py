@@ -235,6 +235,7 @@ def _atomic_write(destination: Path, data: bytes, mode: int = 0o644) -> None:
 
 
 def _make_backup(destination: Path, timestamp: str) -> Path:
+    """Create a unique timestamped backup without overwriting an earlier copy."""
     backup = destination.with_name(
         destination.name + ".backup-" + timestamp + "-" + uuid.uuid4().hex[:12]
     )
