@@ -14,6 +14,7 @@ from scripts.validate_repo import (
     validate_markdown_links,
     validate_pattern_database,
     validate_quality_rubric,
+    validate_roblox_tool_registry,
     validate_repository,
     validate_review_template,
     validate_skill_set,
@@ -133,6 +134,9 @@ class RepositoryContractTests(unittest.TestCase):
 
     def test_studio_tool_catalog_covers_key_panels_and_test_modes(self):
         self.assert_clean(validate_studio_catalog, ROOT)
+
+    def test_complete_roblox_studio_mcp_tool_registry(self):
+        self.assert_clean(validate_roblox_tool_registry, ROOT)
 
     def test_review_template_uses_five_persona_contract(self):
         self.assert_clean(validate_review_template, ROOT)
