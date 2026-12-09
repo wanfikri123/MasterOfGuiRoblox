@@ -89,7 +89,7 @@ See every built-in target ID and its install path:
 python scripts/install_skills.py --list-targets
 ~~~
 
-The installer preflights all destinations before writing. It refuses to overwrite existing files unless --force is supplied. With --force, each replaced file gets a timestamped backup.
+The installer preflights all source and destination paths, rejects symlink traversal and non-directory parents, and refuses to overwrite existing files unless --force is supplied. Forced replacements use unique timestamped backups and atomic per-file replacement; ordinary caught failures trigger rollback of all touched files. These controls do not provide crash recovery after power loss/process termination or eliminate same-user filesystem races. Read [Installer Security Model](references/INSTALLER-SECURITY.md) before using --force or installing to shared directories.
 
 ~~~powershell
 python scripts/install_skills.py --target all --scope global --force

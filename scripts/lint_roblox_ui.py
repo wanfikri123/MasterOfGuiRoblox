@@ -104,26 +104,76 @@ def is_ui_source(path: Path, source: str) -> bool:
         source))
 
 def loop_ranges(code: str) -> list[tuple[int, int, str]]:
-    ranges = []
-    tokens = re.compile(r"\b(function|if|do|repeat|end|until)\b")
-    for start_match in re.finditer(r"\b(for|while)\b", code):
-        do_match = re.search(r"\bdo\b", code[start_match.end():])
-        if not do_match:
-            continue
-        body_start = start_match.end() + do_match.end()
-        depth = 1
-        end_offset = len(code)
-        for token in tokens.finditer(code, body_start):
-            word = token.group(1)
-            if word in ("function", "if", "do", "repeat"):
-                depth += 1
-            elif word in ("end", "until"):
-                depth -= 1
-                if depth == 0:
-                    end_offset = token.start()
-                    break
-        ranges.append((start_match.start(), end_offset, start_match.group(1)))
-    return ranges
+    """Find loop bodies while respecting nested functions, conditionals and blocks."""
+    tokens = re.compile(r"\b(function|if|for|while|do|repeat|end|until)\b")
+    stack: list[dict[str, int | str]] = []
+    ranges: list[tuple[int, int, str]] = []
+    for token in tokens.finditer(code):
+        word = token.group(1)
+        if word in ("for", "while"):
+            stack.append({"kind": "pending_loop", "start": token.start(), "body": -1})
+        elif word == "function":
+            stack.append({"kind": "function", "start": token.start(), "body": token.end()})
+        elif word == "if":
+            stack.append({"kind": "if", "start": token.start(), "body": token.end()})
+        elif word == "repeat":
+            stack.append({"kind": "repeat", "start": token.start(), "body": token.end()})
+        elif word == "do":
+            if stack and stack[-1]["kind"] == "pending_loop":
+                stack[-1]["kind"] = "loop"
+                stack[-1]["body"] = token.end()
+            else:
+                stack.append({"kind": "do", "start": token.start(), "body": token.end()})
+        elif word == "end":
+            if stack:
+                block = stack.pop()
+                if block["kind"] == "loop":
+                    ranges.append((int(block["start"]), token.start(), "while" if code[int(block["start"]):].startswith("while") else "for"))
+        elif word == "until":
+            if stack and stack[-1]["kind"] == "repeat":
+                stack.pop()
+    return sorted(ranges)
+
+
+def loop_has_exit_or_yield(body: str) -> bool:
+    """Check loop-level exits without accepting return/break in nested scopes."""
+    # loop_ranges includes the loop header; exclude it so the outer loop itself
+    # does not make every break look like a nested-loop break.
+    header = re.search(r"^\s*(?:while|for)\b.*?\bdo\b", body, re.S)
+    if header:
+        body = body[header.end():]
+    if re.search(
+        r"\btask\.wait\s*\(|\b(?:Heartbeat|RenderStepped|Stepped)\s*:\s*Wait\s*\(|:\s*Wait\s*\(",
+        body,
+    ):
+        return True
+
+    tokens = re.compile(r"\b(function|if|for|while|do|repeat|end|until|break|return)\b")
+    stack: list[str] = []
+    for token in tokens.finditer(body):
+        word = token.group(1)
+        if word in ("function", "if", "repeat"):
+            stack.append(word)
+        elif word in ("for", "while"):
+            stack.append("pending_loop")
+        elif word == "do":
+            if stack and stack[-1] == "pending_loop":
+                stack[-1] = "loop"
+            else:
+                stack.append("do")
+        elif word == "end":
+            if stack:
+                stack.pop()
+        elif word == "until":
+            if stack and stack[-1] == "repeat":
+                stack.pop()
+        elif word == "break":
+            if "loop" not in stack and "pending_loop" not in stack:
+                return True
+        elif word == "return":
+            if "function" not in stack:
+                return True
+    return False
 
 def lint_source(source: str, path: str = "<memory>") -> list[Finding]:
     masked = mask_comments_and_strings(source)
@@ -158,11 +208,11 @@ def lint_source(source: str, path: str = "<memory>") -> list[Finding]:
             add("P2", code, match.start(), message)
 
     for start, end, kind in loop_ranges(masked):
-        header = masked[start:min(end, start + 100)]
         body = masked[start:end]
+        header = masked[start:min(end, start + 120)]
         if kind == "while" and re.match(r"while\s+true\s+do", header):
-            if not re.search(r"\btask\.wait\s*\(|\b(?:Heartbeat|RenderStepped|Stepped)\s*:\s*Wait\s*\(|:\s*Wait\s*\(|\bbreak\b|\breturn\b", body):
-                add("P1", "UI004", start, "while true loop has no visible yield, event wait or exit.")
+            if not loop_has_exit_or_yield(body):
+                add("P1", "UI004", start, "while true loop has no visible yield, loop-level break, or function-level return.")
         loop_source = list(body)
         comments_removed = mask_comments_only(source)[start:end]
         for literal in re.finditer(r"['\"]CanvasGroup['\"]", comments_removed):
@@ -172,15 +222,29 @@ def lint_source(source: str, path: str = "<memory>") -> list[Finding]:
         if creation:
             add("P2", "UI005", start + creation.start(), "CanvasGroup is created inside a loop; prefer bounded reuse and profile memory/clipping.")
 
-    if re.search(r"\bTweenService\s*:\s*Create\s*\(", masked):
-        if not re.search(r"\b(?:Cancel|Destroy|Disconnect|Trove|Maid|Janitor|Cleanup|clean)\b", masked, re.I):
-            match = re.search(r"\bTweenService\s*:\s*Create\s*\(", masked)
-            add("P2", "UI006", match.start(), "Tween creation has no visible cancellation or cleanup owner.")
+    tween_pattern = re.compile(r"\b(?:(?:local)\s+)?([A-Za-z_]\w*)\s*=\s*TweenService\s*:\s*Create\s*\(")
+    tween_matches = list(re.finditer(r"\bTweenService\s*:\s*Create\s*\(", masked))
+    for match in tween_matches:
+        assigned = re.search(r"([A-Za-z_]\w*)\s*=\s*$", masked[max(0, match.start()-80):match.start()])
+        owner = assigned.group(1) if assigned else None
+        owned = bool(owner and re.search(
+            rf"\b{re.escape(owner)}\s*:\s*(?:Cancel|Destroy)\s*\(|\b(?:Trove|Maid|Janitor)\s*:\s*(?:Add|GiveTask)\s*\(\s*{re.escape(owner)}\b",
+            masked[match.end():],
+        ))
+        if not owned:
+            add("P2", "UI006", match.start(), "Tween has no matching cancellation or cleanup owner; unrelated cleanup calls do not satisfy this check.")
 
-    if re.search(r":\s*Connect\s*\(", masked):
-        if not re.search(r"\b(?:Disconnect|Trove|Maid|Janitor|Cleanup|clean)\b", masked, re.I):
-            match = re.search(r":\s*Connect\s*\(", masked)
-            add("P2", "UI007", match.start(), "Event connection has no visible cleanup owner.")
+    connection_matches = list(re.finditer(r":\s*Connect\s*\(", masked))
+    for match in connection_matches:
+        prefix = masked[max(0, match.start()-100):match.start()]
+        assigned = re.search(r"(?:local\s+)?([A-Za-z_]\w*)\s*=\s*[^;\n]*$", prefix)
+        owner = assigned.group(1) if assigned else None
+        owned = bool(owner and re.search(
+            rf"\b{re.escape(owner)}\s*:\s*Disconnect\s*\(|\b(?:Trove|Maid|Janitor)\s*:\s*(?:Add|GiveTask)\s*\(\s*{re.escape(owner)}\b",
+            masked[match.end():],
+        ))
+        if not owned:
+            add("P2", "UI007", match.start(), "Connection has no matching Disconnect or cleanup owner; unrelated cleanup calls do not satisfy this check.")
 
     button = re.search(r"\b(?:TextButton|ImageButton)\b", masked)
     visual_tween = re.search(r"\bTweenService\s*:\s*Create\s*\(.*?\b(?:BackgroundColor3|TextColor3|ImageColor3|Size|UIScale)\b", masked, re.S)

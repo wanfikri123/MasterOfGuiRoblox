@@ -1,6 +1,8 @@
+import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +15,9 @@ from scripts.install_skills import (
     portable_skill_text,
     target_base,
     target_bases,
+    gather_source_files,
 )
+import scripts.install_skills as installer
 
 
 class SkillInstallerTests(unittest.TestCase):
@@ -118,6 +122,117 @@ class SkillInstallerTests(unittest.TestCase):
             planned = install(ROOT, "opencode", "project", project, dry_run=True)
             self.assertTrue(planned)
             self.assertFalse((project / ".opencode").exists())
+
+
+    def test_destination_symlink_cannot_escape_project_root(self):
+        with tempfile.TemporaryDirectory() as temp, tempfile.TemporaryDirectory() as outside:
+            project = Path(temp)
+            link = project / ".opencode"
+            try:
+                os.symlink(outside, link, target_is_directory=True)
+            except OSError as exc:
+                self.skipTest(f"symlink creation unavailable: {exc}")
+            with self.assertRaises(ValueError):
+                install(ROOT, "opencode", "project", project)
+            self.assertEqual(list(Path(outside).iterdir()), [])
+
+    def test_nested_destination_symlink_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp, tempfile.TemporaryDirectory() as outside:
+            project = Path(temp)
+            base = project / ".opencode"
+            base.mkdir()
+            try:
+                os.symlink(outside, base / "skills", target_is_directory=True)
+            except OSError as exc:
+                self.skipTest(f"symlink creation unavailable: {exc}")
+            with self.assertRaises(ValueError):
+                install(ROOT, "opencode", "project", project)
+            self.assertEqual(list(Path(outside).iterdir()), [])
+
+    def test_non_directory_install_root_is_rejected_during_preflight(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            (project / ".opencode").write_text("not a directory", encoding="utf-8")
+            with self.assertRaises(NotADirectoryError):
+                install(ROOT, "opencode", "project", project)
+
+    def test_source_symlink_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp, tempfile.TemporaryDirectory() as outside:
+            repo = Path(temp)
+            for relative in SKILLS.values():
+                path = repo / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("skill", encoding="utf-8")
+            for folder in ("library", "references", "assets", "templates", "examples", "scripts"):
+                (repo / folder).mkdir(exist_ok=True)
+            external = Path(outside) / "secret.txt"
+            external.write_text("outside", encoding="utf-8")
+            try:
+                os.symlink(external, repo / "references" / "external.txt")
+            except OSError as exc:
+                self.skipTest(f"symlink creation unavailable: {exc}")
+            with self.assertRaises(ValueError):
+                gather_source_files(repo)
+
+    def test_force_install_uses_unique_backups(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            install(ROOT, "opencode", "project", project)
+            destination = project / ".opencode/skills/master-of-gui-roblox/SKILL.md"
+            install(ROOT, "opencode", "project", project, force=True)
+            install(ROOT, "opencode", "project", project, force=True)
+            backups = list(destination.parent.glob("SKILL.md.backup-*"))
+            self.assertEqual(len(backups), 2)
+            self.assertEqual(len({path.name for path in backups}), 2)
+
+    def test_failed_first_install_removes_all_new_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            real_atomic_write = installer._atomic_write
+            calls = {"count": 0}
+
+            def fail_once(destination, data, mode=0o644):
+                calls["count"] += 1
+                if calls["count"] == 2:
+                    raise OSError("injected first-install failure")
+                return real_atomic_write(destination, data, mode)
+
+            with patch.object(installer, "_atomic_write", side_effect=fail_once):
+                with self.assertRaises(RuntimeError):
+                    install(ROOT, "opencode", "project", project)
+
+            base = project / ".opencode"
+            self.assertFalse([path for path in base.rglob("*") if path.is_file()])
+
+    def test_failed_force_install_rolls_back_all_replaced_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            install(ROOT, "opencode", "project", project)
+            base = project / ".opencode"
+            before = {
+                path.relative_to(base): path.read_bytes()
+                for path in base.rglob("*") if path.is_file()
+            }
+            real_atomic_write = installer._atomic_write
+            calls = {"count": 0}
+
+            def fail_once(destination, data, mode=0o644):
+                calls["count"] += 1
+                if calls["count"] == 2:
+                    raise OSError("injected disk failure")
+                return real_atomic_write(destination, data, mode)
+
+            with patch.object(installer, "_atomic_write", side_effect=fail_once):
+                with self.assertRaises(RuntimeError):
+                    install(ROOT, "opencode", "project", project, force=True)
+
+            after = {
+                path.relative_to(base): path.read_bytes()
+                for path in base.rglob("*") if path.is_file()
+                and ".backup-" not in path.name
+            }
+            self.assertEqual(after, before)
+            self.assertGreaterEqual(len(list(base.rglob("*.backup-*"))), 1)
 
 
 if __name__ == "__main__":

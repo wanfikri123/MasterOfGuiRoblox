@@ -20,6 +20,7 @@ from scripts.validate_repo import (
     validate_skill_set,
     validate_studio_catalog,
     validate_tween_example,
+    validate_installer_security,
 )
 
 
@@ -112,6 +113,34 @@ local b = 2"""
         self.assertFalse([item for item in findings if item.severity in ("P0", "P1")])
 
 
+    def test_unrelated_cancel_does_not_hide_unowned_tween(self):
+        source = "--!strict\nTweenService:Create(frame, info, {})\notherTween:Cancel()"
+        self.assertIn("UI006", self.codes(source))
+
+    def test_matching_tween_cancel_resolves_ownership(self):
+        source = "--!strict\nlocal tween = TweenService:Create(frame, info, {})\ntween:Cancel()"
+        self.assertNotIn("UI006", self.codes(source))
+
+    def test_unrelated_disconnect_does_not_hide_unowned_connection(self):
+        source = "--!strict\nbutton.Activated:Connect(function() end)\nother:Disconnect()"
+        self.assertIn("UI007", self.codes(source))
+
+    def test_matching_connection_disconnect_resolves_ownership(self):
+        source = "--!strict\nlocal connection = button.Activated:Connect(function() end)\nconnection:Disconnect()"
+        self.assertNotIn("UI007", self.codes(source))
+
+    def test_nested_function_return_does_not_hide_unbounded_outer_loop(self):
+        source = "--!strict\nwhile true do\n    local function callback()\n        return\n    end\n    update()\nend"
+        self.assertIn("UI004", self.codes(source))
+
+    def test_nested_loop_break_does_not_hide_unbounded_outer_loop(self):
+        source = "--!strict\nwhile true do\n    while condition do\n        break\n    end\n    update()\nend"
+        self.assertIn("UI004", self.codes(source))
+
+    def test_outer_loop_break_is_recognized(self):
+        source = "--!strict\nwhile true do\n    if done then break end\nend"
+        self.assertNotIn("UI004", self.codes(source))
+
 class RepositoryContractTests(unittest.TestCase):
     def assert_clean(self, validator, *args):
         errors = []
@@ -148,6 +177,9 @@ class RepositoryContractTests(unittest.TestCase):
         errors = []
         validate_json_files(ROOT, errors)
         self.assertEqual(errors, [])
+
+    def test_installer_security_model_matches_implementation(self):
+        self.assert_clean(validate_installer_security, ROOT)
 
     def test_full_repository_validator_passes(self):
         errors, warnings = validate_repository(ROOT)
