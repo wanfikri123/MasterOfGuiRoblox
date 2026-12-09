@@ -22,6 +22,8 @@ Record PlaceId, UniverseId, build/commit, exact GUI path, viewport, orientation,
 A mock-up is not E2; screenshot is not E3; test name is not result. Hash artifacts and validate with `../../scripts/validate_review_report.py`.
 
 ## 3. Five non-overlapping domains
+
+The canonical review responsibilities are **UX / Cognitive Load**, **Roblox Layout / Safe Area**, **2D Motion / Tactile**, **Luau Architecture / Performance**, and **Anti-Slop / Regression**. Complete at most three repair iterations.
 1. UX/cognitive load/multi-input — task clarity, scan order, recovery, truthful status, touch/mouse/keyboard/gamepad and focus. PASS requires E3.
 2. Roblox layout/safe area/device resilience — ScreenInsets, topbar/cutouts, aspect ratio, clipping, layout ownership, constraints, text growth. PASS requires E2; E4 for device claims.
 3. 2D motion/tactile feedback/interruption — purpose, timing, easing, continuity, property ownership, cancellation, reduced motion. PASS requires E2 and E3 for interactive claims.

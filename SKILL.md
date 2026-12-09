@@ -5,6 +5,8 @@ description: "Professional Roblox UI/UX/GUI design, responsive ScreenGui, HUD, m
 
 # Master Operator — Professional Roblox UI Production
 
+Do not activate for unrelated 3D world building, modelling, general gameplay or backend tasks unless they directly affect the requested interface.
+
 Deliver working, game-specific interfaces inside the real Roblox project. This is a production contract, not a prompt for generic templates.
 
 ## Non-negotiable rules
@@ -57,7 +59,7 @@ Use `library/PRO-DESIGN-PLAYBOOK.md` for the full method. Search `assets/DESIGN-
 
 A design system defines semantic tokens and component contracts, not a mandate to make every screen identical. Reuse behaviour and constraints; compose each screen for its task, game identity and platform. Reject interchangeable dashboards, arbitrary glass cards, decorative glow, emoji iconography, filler content, fake data and palette-swap-only originality.
 
-## Roblox Studio execution contract
+## Roblox Studio tool execution contract
 Use the call chain: identify → inspect/read → snapshot → mutate → read back → test → capture evidence → save/rollback status. For code, inspect source/callsites before narrow writes. For UI, inspect hierarchy and actual render. For motion, inspect property/layout ownership and lifecycle. For runtime, use the correct client/server context and stop cleanly. Missing tools are capability gaps, never simulated success.
 
 ## Five production roles
