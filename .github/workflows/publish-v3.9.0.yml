@@ -1,0 +1,100 @@
+name: Publish MasterOfGuiRoblox V3.9.0
+
+on:
+  push:
+    branches: [main]
+    paths: ["releases/v3.9.0.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-masterofgui-v3.9.0
+  cancel-in-progress: false
+
+jobs:
+  validate-release:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Match repository Git object format
+        run: |
+          git config --global init.defaultObjectFormat sha256
+          test "$(git config --global init.defaultObjectFormat)" = "sha256"
+      - name: Checkout release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate complete V3.9.0 package
+        run: |
+          test "$(cat VERSION)" = "3.9.0"
+          test -f SKILL.md
+          test -f skills/ui-art-direction/SKILL.md
+          test -f skills/roblox-ui-engineering/SKILL.md
+          test -f skills/motion-feedback/SKILL.md
+          test -f skills/visual-intelligence/SKILL.md
+          test -f assets/DESIGN-KNOWLEDGE-BASE.json
+          test -f library/PRO-DESIGN-PLAYBOOK.md
+          test -f references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md
+          test -f references/roblox-studio-tool-registry.json
+          test -f references/SAFE-UI-CHANGE-PROTOCOL.md
+          python3 scripts/validate_repo.py
+          python3 scripts/validate_skill_package.py .
+          python3 -m compileall -q scripts tests
+          python3 -m unittest discover -s tests -v
+          python3 scripts/lint_roblox_ui.py examples/luau/TweenDirector.luau
+      - name: Compile bundled Luau with pinned official compiler
+        env:
+          LUAU_VERSION: "0.749"
+          LUAU_SHA256: "f568cabf32f3ab69ce164de023cc0a089027092395b03ac66ec7093570f11bc4"
+        run: |
+          curl --fail --location --retry 3 "https://github.com/luau-lang/luau/releases/download/${LUAU_VERSION}/luau-ubuntu.zip" -o /tmp/luau.zip
+          echo "${LUAU_SHA256}  /tmp/luau.zip" | sha256sum --check
+          mkdir /tmp/luau
+          unzip -q /tmp/luau.zip -d /tmp/luau
+          compiler="$(find /tmp/luau -name luau-compile -type f -print -quit)"
+          test -n "$compiler"
+          chmod +x "$compiler"
+          while IFS= read -r -d '' file; do "$compiler" "$file" >/dev/null; done < <(find examples -name '*.luau' -type f -print0)
+      - name: Verify Vercel Skills CLI installation
+        run: |
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/project"
+          cd "$tmp/project"
+          npx --yes skills add "$GITHUB_WORKSPACE" --skill master-of-gui-roblox --agent opencode --copy --yes --no-lockfile
+          python3 "$GITHUB_WORKSPACE/scripts/validate_skill_package.py" "$tmp/project/.agents/skills/master-of-gui-roblox"
+  publish:
+    needs: validate-release
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Match repository Git object format
+        run: |
+          git config --global init.defaultObjectFormat sha256
+          test "$(git config --global init.defaultObjectFormat)" = "sha256"
+      - name: Checkout validated immutable release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build complete ZIP and checksum
+        run: |
+          git archive --format=zip --prefix=MasterOfGuiRoblox-v3.9.0/ HEAD -o MasterOfGuiRoblox-v3.9.0.zip
+          sha256sum MasterOfGuiRoblox-v3.9.0.zip > MasterOfGuiRoblox-v3.9.0.zip.sha256
+          unzip -t MasterOfGuiRoblox-v3.9.0.zip
+          test -s MasterOfGuiRoblox-v3.9.0.zip
+      - name: Publish immutable V3.9.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v3.9.0
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "Release exists; refusing overwrite." >&2; exit 1; fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then echo "Tag exists; refusing move." >&2; exit 1; fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "MasterOfGuiRoblox v3.9.0 — Professional Design Intelligence" --notes-file releases/v3.9.0.md MasterOfGuiRoblox-v3.9.0.zip MasterOfGuiRoblox-v3.9.0.zip.sha256

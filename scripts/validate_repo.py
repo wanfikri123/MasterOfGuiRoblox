@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository contract validator for MasterOfGuiRoblox V3.5.0."""
+"""Repository contract validator for MasterOfGuiRoblox V3.9.0."""
 from __future__ import annotations
 
 import json
@@ -216,6 +216,43 @@ def validate_pattern_database(root: Path, errors: list[str]) -> None:
             add_error(errors, f"Pattern database missing domain: {required}")
     if len(patterns) < 30:
         add_error(errors, "Quality pattern database should contain at least 30 evidence-backed patterns")
+
+
+def validate_design_knowledge_base(root: Path, errors: list[str]) -> None:
+    path = root / "assets/DESIGN-KNOWLEDGE-BASE.json"
+    if not path.is_file():
+        add_error(errors, "Missing searchable design knowledge base")
+        return
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        add_error(errors, f"Invalid design knowledge base JSON: {exc}")
+        return
+    records = data.get("records")
+    if data.get("schemaVersion") != 1 or not isinstance(records, list):
+        add_error(errors, "Design knowledge base schema/records invalid")
+        return
+    if data.get("recordCount") != len(records) or len(records) < 48:
+        add_error(errors, f"Design knowledge base must declare and contain at least 48 records; found {len(records)}")
+    required_domains = {"visual", "ux", "layout", "motion", "engineering", "accessibility", "asset", "qa"}
+    ids, domains = set(), set()
+    for index, record in enumerate(records):
+        if not isinstance(record, dict):
+            add_error(errors, f"Design record {index} must be an object")
+            continue
+        for field in ("id", "domain", "context", "decision", "avoid", "test", "tags"):
+            if not record.get(field):
+                add_error(errors, f"Design record {index} missing {field}")
+        rid = record.get("id")
+        if rid in ids:
+            add_error(errors, f"Duplicate design record ID: {rid}")
+        ids.add(rid)
+        domains.add(record.get("domain"))
+        if not isinstance(record.get("tags"), list) or not all(isinstance(tag, str) for tag in record.get("tags", [])):
+            add_error(errors, f"Design record {rid} tags must be strings")
+    missing = required_domains - domains
+    if missing:
+        add_error(errors, f"Design knowledge base missing domains: {sorted(missing)}")
 
 
 def validate_studio_catalog(root: Path, errors: list[str]) -> None:
@@ -469,7 +506,7 @@ def validate_release_metadata(root: Path, errors: list[str]) -> None:
         add_error(errors, f"Missing {notes.relative_to(root)}")
     else:
         content = notes.read_text(encoding="utf-8")
-        markers = [version_label, "292 exact tool identifiers", "Roblox Studio MCP tool catalog", "built-in Python installer"]
+        markers = [version_label, "292 exact tool identifiers", "Roblox Studio MCP tool catalog", "built-in Python installer"]\n        if version_value == "3.9.0":\n            markers.extend(("Professional Roblox UI", "Design Knowledge Base", "2D motion", "full-package ZIP", "SHA-256"))
         if version_value == "3.5.0":
             markers.extend(("Safe UI Change Protocol", "complete skill loading", "anti-slop", "Vercel Skills CLI"))
         for marker in markers:
@@ -516,4 +553,4 @@ if __name__ == "__main__":
         for error in errors:
             print(f"ERROR: {error}")
         sys.exit(1)
-    print(f"OK: V{(ROOT / 'VERSION').read_text(encoding='utf-8').strip()} five-role architecture, universal multi-agent installer, frontmatter/line budgets, five-persona review, 100-point rubric, Studio catalog, asset/pattern databases, TweenDirector lifecycle, UI linter, Markdown links, JSON and release metadata passed.")
+    print(f"OK: V{(ROOT / 'VERSION').read_text(encoding='utf-8').strip()} five-role architecture, universal multi-agent installer, professional design knowledge base, 100-point rubric, Studio catalog, asset/pattern databases, TweenDirector lifecycle, UI linter, Markdown links, JSON and release metadata passed.")

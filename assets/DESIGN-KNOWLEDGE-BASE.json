@@ -1,0 +1,1069 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Searchable, contextual design decisions for professional Roblox UI/UX/GUI, visual design, responsive layout, 2D motion, accessibility, engineering, asset provenance and QA. Entries are prompts, not universal templates or proof.",
+  "recordCount": 88,
+  "domains": [
+    "visual",
+    "ux",
+    "layout",
+    "motion",
+    "engineering",
+    "accessibility",
+    "asset",
+    "qa"
+  ],
+  "usage": "Filter by domain, tags, context and player task. Read only matching records. Confirm against live game, current Creator Hub docs and evidence.",
+  "records": [
+    {
+      "id": "VISU-001",
+      "domain": "visual",
+      "context": "HUD on bright gameplay",
+      "decision": "Separate text from moving world with tested surface contrast",
+      "avoid": "Translucent low-contrast labels",
+      "test": "Capture bright/dark scenes",
+      "tags": [
+        "hud",
+        "contrast"
+      ]
+    },
+    {
+      "id": "VISU-002",
+      "domain": "visual",
+      "context": "Single task screen",
+      "decision": "One dominant focal region and clear primary action",
+      "avoid": "Equal-weight competing panels",
+      "test": "Five-second task identification",
+      "tags": [
+        "hierarchy",
+        "composition"
+      ]
+    },
+    {
+      "id": "VISU-003",
+      "domain": "visual",
+      "context": "Game-specific identity",
+      "decision": "Derive materials/motifs/type from world references",
+      "avoid": "Generic glass dashboard palette swap",
+      "test": "Compare three existing screens",
+      "tags": [
+        "identity",
+        "anti-template"
+      ]
+    },
+    {
+      "id": "VISU-004",
+      "domain": "visual",
+      "context": "Inventory comparison",
+      "decision": "Stable item anatomy and aligned decision fields",
+      "avoid": "Decorative cards without useful comparison",
+      "test": "Compare item choice task",
+      "tags": [
+        "inventory",
+        "comparison"
+      ]
+    },
+    {
+      "id": "VISU-005",
+      "domain": "visual",
+      "context": "Competitive HUD",
+      "decision": "Minimise persistent footprint and protect aim/play space",
+      "avoid": "Large decorative panels over action",
+      "test": "Aim and movement capture",
+      "tags": [
+        "hud",
+        "competitive"
+      ]
+    },
+    {
+      "id": "VISU-006",
+      "domain": "visual",
+      "context": "Shop purchase",
+      "decision": "Expose price, quantity, eligibility and consequence",
+      "avoid": "Hidden cost or fabricated urgency",
+      "test": "Trace data to authority",
+      "tags": [
+        "shop",
+        "economy"
+      ]
+    },
+    {
+      "id": "VISU-007",
+      "domain": "visual",
+      "context": "Dialogue",
+      "decision": "Control line length and provide reading/skip time",
+      "avoid": "Auto-advance unreadable copy",
+      "test": "Slow-reader test",
+      "tags": [
+        "dialogue",
+        "typography"
+      ]
+    },
+    {
+      "id": "VISU-008",
+      "domain": "visual",
+      "context": "Compact viewport",
+      "decision": "Recompose and collapse secondary detail",
+      "avoid": "Uniformly shrink desktop canvas",
+      "test": "Native-size device capture",
+      "tags": [
+        "responsive",
+        "mobile"
+      ]
+    },
+    {
+      "id": "VISU-009",
+      "domain": "visual",
+      "context": "Long text",
+      "decision": "Bound content-driven sizing and intentional wrap",
+      "avoid": "Clip or shrink critical text",
+      "test": "Extreme string fixtures",
+      "tags": [
+        "typography",
+        "content"
+      ]
+    },
+    {
+      "id": "VISU-010",
+      "domain": "visual",
+      "context": "Icon-only control",
+      "decision": "Unique silhouette and label ambiguous actions",
+      "avoid": "Emoji/mixed icon families",
+      "test": "Native-size recognition test",
+      "tags": [
+        "iconography",
+        "affordance"
+      ]
+    },
+    {
+      "id": "VISU-011",
+      "domain": "visual",
+      "context": "Visual hierarchy",
+      "decision": "Use position/grouping/contrast before decoration",
+      "avoid": "Glow used to hide weak structure",
+      "test": "Disable effects and inspect",
+      "tags": [
+        "hierarchy",
+        "decoration"
+      ]
+    },
+    {
+      "id": "VISU-012",
+      "domain": "visual",
+      "context": "Asset treatment",
+      "decision": "Specify focal crop, scale, transparency and fallback",
+      "avoid": "Stretch/crop without art direction",
+      "test": "Aspect-ratio stress",
+      "tags": [
+        "imagery",
+        "crop"
+      ]
+    },
+    {
+      "id": "UX-001",
+      "domain": "ux",
+      "context": "First-time flow",
+      "decision": "Show next action and consequence in context",
+      "avoid": "Unexplained icon action",
+      "test": "First-use task test",
+      "tags": [
+        "onboarding",
+        "clarity"
+      ]
+    },
+    {
+      "id": "UX-002",
+      "domain": "ux",
+      "context": "Frequent repeat action",
+      "decision": "Reduce steps and preserve context",
+      "avoid": "Unnecessary repeated confirmation",
+      "test": "Repeat-task timing",
+      "tags": [
+        "efficiency",
+        "repeat"
+      ]
+    },
+    {
+      "id": "UX-003",
+      "domain": "ux",
+      "context": "Network-dependent action",
+      "decision": "Separate acknowledgement, pending and authoritative result",
+      "avoid": "Treat click as success",
+      "test": "Inject latency and rejection",
+      "tags": [
+        "network",
+        "truth"
+      ]
+    },
+    {
+      "id": "UX-004",
+      "domain": "ux",
+      "context": "Modal navigation",
+      "decision": "Own focus and restore prior focus/context",
+      "avoid": "Focus lost after close",
+      "test": "Open/navigate/close test",
+      "tags": [
+        "modal",
+        "focus"
+      ]
+    },
+    {
+      "id": "UX-005",
+      "domain": "ux",
+      "context": "Touch and gamepad",
+      "decision": "Provide input parity and visible selection",
+      "avoid": "Hover-only affordance",
+      "test": "Test without mouse",
+      "tags": [
+        "input",
+        "gamepad"
+      ]
+    },
+    {
+      "id": "UX-006",
+      "domain": "ux",
+      "context": "Destructive action",
+      "decision": "Explain consequence and offer undo when safe",
+      "avoid": "Ambiguous irreversible control",
+      "test": "Cancel/undo test",
+      "tags": [
+        "safety",
+        "destructive"
+      ]
+    },
+    {
+      "id": "UX-007",
+      "domain": "ux",
+      "context": "Empty collection",
+      "decision": "Explain absence and provide useful next action",
+      "avoid": "Blank screen or fake sample content",
+      "test": "Empty-data fixture",
+      "tags": [
+        "empty-state"
+      ]
+    },
+    {
+      "id": "UX-008",
+      "domain": "ux",
+      "context": "Failure and retry",
+      "decision": "Explain cause and next safe action",
+      "avoid": "Generic error with no recovery",
+      "test": "Force server rejection",
+      "tags": [
+        "error",
+        "recovery"
+      ]
+    },
+    {
+      "id": "UX-009",
+      "domain": "ux",
+      "context": "Navigation depth",
+      "decision": "Preserve entry, back route and return context",
+      "avoid": "Dead-end detail page",
+      "test": "Route graph traversal",
+      "tags": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "UX-010",
+      "domain": "ux",
+      "context": "Progress indicator",
+      "decision": "Use measured progress or honest indeterminate state",
+      "avoid": "Invented percentage",
+      "test": "Trace authoritative source",
+      "tags": [
+        "progress",
+        "truth"
+      ]
+    },
+    {
+      "id": "UX-011",
+      "domain": "ux",
+      "context": "Duplicate activation",
+      "decision": "Use idempotent request handling and pending state",
+      "avoid": "Multiple purchases from rapid taps",
+      "test": "Rapid activation stress",
+      "tags": [
+        "idempotency",
+        "purchase"
+      ]
+    },
+    {
+      "id": "UX-012",
+      "domain": "ux",
+      "context": "Stale data",
+      "decision": "Mark stale state and offer refresh/recovery",
+      "avoid": "Display outdated success as current",
+      "test": "Out-of-order response test",
+      "tags": [
+        "stale",
+        "async"
+      ]
+    },
+    {
+      "id": "LAYO-001",
+      "domain": "layout",
+      "context": "Interactive ScreenGui",
+      "decision": "Respect core UI and device safe areas",
+      "avoid": "Critical buttons under topbar/notch",
+      "test": "Emulator inset matrix",
+      "tags": [
+        "screengui",
+        "safe-area"
+      ]
+    },
+    {
+      "id": "LAYO-002",
+      "domain": "layout",
+      "context": "Edge-to-edge background",
+      "decision": "Use None only for intentional noninteractive backgrounds",
+      "avoid": "Interactive controls under cutouts",
+      "test": "Notch/topbar test",
+      "tags": [
+        "screengui",
+        "insets"
+      ]
+    },
+    {
+      "id": "LAYO-003",
+      "domain": "layout",
+      "context": "Repeated list",
+      "decision": "Let UIListLayout own order and geometry",
+      "avoid": "Per-frame Position writes",
+      "test": "Resize/reorder test",
+      "tags": [
+        "layout",
+        "list"
+      ]
+    },
+    {
+      "id": "LAYO-004",
+      "domain": "layout",
+      "context": "Uniform item grid",
+      "decision": "Use UIGridLayout with measured cell bounds",
+      "avoid": "Manual per-item offsets",
+      "test": "Min/max viewport test",
+      "tags": [
+        "layout",
+        "grid"
+      ]
+    },
+    {
+      "id": "LAYO-005",
+      "domain": "layout",
+      "context": "Fixed-ratio artwork",
+      "decision": "Use UIAspectRatioConstraint for real ratio content",
+      "avoid": "Apply ratio constraints universally",
+      "test": "Constraint interaction test",
+      "tags": [
+        "constraint",
+        "aspect"
+      ]
+    },
+    {
+      "id": "LAYO-006",
+      "domain": "layout",
+      "context": "Variable text",
+      "decision": "Use bounded content sizing and text constraints",
+      "avoid": "TextScaled as universal fix",
+      "test": "Long text and preference test",
+      "tags": [
+        "text",
+        "responsive"
+      ]
+    },
+    {
+      "id": "LAYO-007",
+      "domain": "layout",
+      "context": "Touch controls",
+      "decision": "Reserve control zones and reachable targets",
+      "avoid": "Buttons under thumbstick/jump",
+      "test": "Touch emulator test",
+      "tags": [
+        "touch",
+        "safe-zone"
+      ]
+    },
+    {
+      "id": "LAYO-008",
+      "domain": "layout",
+      "context": "Modal overlay",
+      "decision": "Define DisplayOrder/ZIndex/input capture",
+      "avoid": "Transparent overlay blocks unrelated controls",
+      "test": "Hit-test all layers",
+      "tags": [
+        "zindex",
+        "input"
+      ]
+    },
+    {
+      "id": "LAYO-009",
+      "domain": "layout",
+      "context": "Orientation",
+      "decision": "Declare support and reflow rules",
+      "avoid": "Assume aspect never changes",
+      "test": "Rotate and relayout",
+      "tags": [
+        "orientation"
+      ]
+    },
+    {
+      "id": "LAYO-010",
+      "domain": "layout",
+      "context": "Large dynamic list",
+      "decision": "Profile before pooling/paging/virtualising",
+      "avoid": "Unbounded instance tree",
+      "test": "Stress count and memory",
+      "tags": [
+        "performance",
+        "list"
+      ]
+    },
+    {
+      "id": "LAYO-011",
+      "domain": "layout",
+      "context": "Text expansion",
+      "decision": "Allow UITextSizeConstraint and content bounds",
+      "avoid": "Truncate critical meaning",
+      "test": "Localization fixture",
+      "tags": [
+        "text",
+        "localisation"
+      ]
+    },
+    {
+      "id": "LAYO-012",
+      "domain": "layout",
+      "context": "ViewportFrame",
+      "decision": "Bound camera/model and destroy preview resources",
+      "avoid": "Unbounded cloned preview models",
+      "test": "Open/close memory test",
+      "tags": [
+        "viewportframe",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "MOTI-001",
+      "domain": "motion",
+      "context": "Button press",
+      "decision": "Immediate subtle acknowledgement; action independent",
+      "avoid": "Wait for tween before action",
+      "test": "Rapid repeat test",
+      "tags": [
+        "button",
+        "feedback"
+      ]
+    },
+    {
+      "id": "MOTI-002",
+      "domain": "motion",
+      "context": "Panel entry",
+      "decision": "Enter from trigger-related spatial origin",
+      "avoid": "Arbitrary direction",
+      "test": "Open/close continuity review",
+      "tags": [
+        "panel",
+        "continuity"
+      ]
+    },
+    {
+      "id": "MOTI-003",
+      "domain": "motion",
+      "context": "Panel close",
+      "decision": "Reverse route, release input and restore focus",
+      "avoid": "Invisible panel remains interactive",
+      "test": "Close mid-transition",
+      "tags": [
+        "panel",
+        "focus"
+      ]
+    },
+    {
+      "id": "MOTI-004",
+      "domain": "motion",
+      "context": "Progress updates",
+      "decision": "Retarget from current value and guard stale updates",
+      "avoid": "Replay from zero on every update",
+      "test": "Rapid update stress",
+      "tags": [
+        "progress",
+        "retarget"
+      ]
+    },
+    {
+      "id": "MOTI-005",
+      "domain": "motion",
+      "context": "Reward reveal",
+      "decision": "Reveal only after server-confirmed success",
+      "avoid": "Celebrate predicted client reward",
+      "test": "Server rejection test",
+      "tags": [
+        "reward",
+        "authority"
+      ]
+    },
+    {
+      "id": "MOTI-006",
+      "domain": "motion",
+      "context": "Reduced motion",
+      "decision": "Remove nonessential travel but retain state cue",
+      "avoid": "Remove animation and all feedback",
+      "test": "Toggle during transition",
+      "tags": [
+        "accessibility",
+        "reduced-motion"
+      ]
+    },
+    {
+      "id": "MOTI-007",
+      "domain": "motion",
+      "context": "Concurrent tweens",
+      "decision": "Single owner and explicit cancel/retarget",
+      "avoid": "Two systems write same property",
+      "test": "Overlap/cancel race",
+      "tags": [
+        "tween",
+        "ownership"
+      ]
+    },
+    {
+      "id": "MOTI-008",
+      "domain": "motion",
+      "context": "Hidden loop",
+      "decision": "Pause/destroy while hidden and release connections",
+      "avoid": "Loop forever behind closed panel",
+      "test": "Hide/reopen/respawn profile",
+      "tags": [
+        "cleanup",
+        "performance"
+      ]
+    },
+    {
+      "id": "MOTI-009",
+      "domain": "motion",
+      "context": "Toast queue",
+      "decision": "Coalesce low priority and protect critical controls",
+      "avoid": "Notification spam and overlap",
+      "test": "Burst notification test",
+      "tags": [
+        "toast",
+        "queue"
+      ]
+    },
+    {
+      "id": "MOTI-010",
+      "domain": "motion",
+      "context": "UIGradient",
+      "decision": "Avoid frequent sequence rebuilds; prefer Offset/Rotation where apt",
+      "avoid": "Rebuild ColorSequence each frame",
+      "test": "Profiler/render test",
+      "tags": [
+        "gradient",
+        "performance"
+      ]
+    },
+    {
+      "id": "MOTI-011",
+      "domain": "motion",
+      "context": "Choreography",
+      "decision": "Stagger only to clarify reading order",
+      "avoid": "Animate every descendant independently",
+      "test": "Native-size playback",
+      "tags": [
+        "choreography",
+        "stagger"
+      ]
+    },
+    {
+      "id": "MOTI-012",
+      "domain": "motion",
+      "context": "Cancelled tween",
+      "decision": "Check PlaybackState and stale token",
+      "avoid": "Treat cancellation as completion",
+      "test": "Destroy target during tween",
+      "tags": [
+        "cancel",
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "ENGI-001",
+      "domain": "engineering",
+      "context": "Layout-managed component",
+      "decision": "Animate wrapper/UIScale not layout-owned geometry",
+      "avoid": "Tween Position controlled by UIListLayout",
+      "test": "Resize during transition",
+      "tags": [
+        "ownership",
+        "layout"
+      ]
+    },
+    {
+      "id": "ENGI-002",
+      "domain": "engineering",
+      "context": "ScreenGui lifecycle",
+      "decision": "Choose ResetOnSpawn/persistence per role",
+      "avoid": "Universal lifecycle defaults",
+      "test": "Respawn test",
+      "tags": [
+        "lifecycle",
+        "respawn"
+      ]
+    },
+    {
+      "id": "ENGI-003",
+      "domain": "engineering",
+      "context": "Async response",
+      "decision": "Use request identity/generation to ignore stale result",
+      "avoid": "Old response overwrites current view",
+      "test": "Out-of-order responses",
+      "tags": [
+        "async",
+        "race"
+      ]
+    },
+    {
+      "id": "ENGI-004",
+      "domain": "engineering",
+      "context": "Purchase/reward",
+      "decision": "Server validates and owns result",
+      "avoid": "Trust local button/balance",
+      "test": "Forged and duplicate request",
+      "tags": [
+        "security",
+        "server"
+      ]
+    },
+    {
+      "id": "ENGI-005",
+      "domain": "engineering",
+      "context": "CanvasGroup",
+      "decision": "Bound count/size and test memory/clipping",
+      "avoid": "CanvasGroup on every repeated card",
+      "test": "Low-quality device profile",
+      "tags": [
+        "render",
+        "memory"
+      ]
+    },
+    {
+      "id": "ENGI-006",
+      "domain": "engineering",
+      "context": "Component cleanup",
+      "decision": "Own connections/tweens/tasks and teardown",
+      "avoid": "Leaked events after close",
+      "test": "Repeated lifecycle stress",
+      "tags": [
+        "cleanup",
+        "leak"
+      ]
+    },
+    {
+      "id": "ENGI-007",
+      "domain": "engineering",
+      "context": "Shared component",
+      "decision": "Trace consumers and migrate in reversible stages",
+      "avoid": "Global API/token change without impact map",
+      "test": "Cross-screen regression",
+      "tags": [
+        "shared",
+        "compatibility"
+      ]
+    },
+    {
+      "id": "ENGI-008",
+      "domain": "engineering",
+      "context": "UI performance",
+      "decision": "Profile worst-case counts and effects",
+      "avoid": "Assume static source means fast",
+      "test": "MicroProfiler/device profile",
+      "tags": [
+        "profiling"
+      ]
+    },
+    {
+      "id": "ENGI-009",
+      "domain": "engineering",
+      "context": "Input routing",
+      "decision": "Use Activated or project input abstraction",
+      "avoid": "Mouse-only click handler",
+      "test": "Touch/gamepad test",
+      "tags": [
+        "input",
+        "activated"
+      ]
+    },
+    {
+      "id": "ENGI-010",
+      "domain": "engineering",
+      "context": "Data boundaries",
+      "decision": "Separate view state from server-owned values",
+      "avoid": "Client controls currency/progression",
+      "test": "Forged remote test",
+      "tags": [
+        "authority",
+        "data"
+      ]
+    },
+    {
+      "id": "ENGI-011",
+      "domain": "engineering",
+      "context": "UI rebuild",
+      "decision": "Patch changed nodes and preserve identity",
+      "avoid": "Recreate whole ScreenGui for small fix",
+      "test": "Instance identity comparison",
+      "tags": [
+        "preservation",
+        "mutation"
+      ]
+    },
+    {
+      "id": "ENGI-012",
+      "domain": "engineering",
+      "context": "Resource ownership",
+      "decision": "Cancel on close/rebind/respawn/destroy",
+      "avoid": "Orphaned tween/task/connections",
+      "test": "Lifecycle stress",
+      "tags": [
+        "resource",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "ACCE-001",
+      "domain": "accessibility",
+      "context": "Text preference",
+      "decision": "Observe PreferredTextSize and reflow",
+      "avoid": "Ignore player preference",
+      "test": "Live preference change",
+      "tags": [
+        "text",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "ACCE-002",
+      "domain": "accessibility",
+      "context": "Transparency preference",
+      "decision": "Respect PreferredTransparency without losing hierarchy",
+      "avoid": "Force faint text/surface",
+      "test": "Preference toggle",
+      "tags": [
+        "transparency"
+      ]
+    },
+    {
+      "id": "ACCE-003",
+      "domain": "accessibility",
+      "context": "Status communication",
+      "decision": "Pair colour with text/icon/shape",
+      "avoid": "Red/green alone",
+      "test": "Grayscale review",
+      "tags": [
+        "non-colour",
+        "status"
+      ]
+    },
+    {
+      "id": "ACCE-004",
+      "domain": "accessibility",
+      "context": "Focus visibility",
+      "decision": "Show clear focus independent of hover",
+      "avoid": "Hover-only highlight",
+      "test": "Gamepad-only navigation",
+      "tags": [
+        "focus",
+        "gamepad"
+      ]
+    },
+    {
+      "id": "ACCE-005",
+      "domain": "accessibility",
+      "context": "Motion sensitivity",
+      "decision": "Respect ReducedMotionEnabled and retain state cue",
+      "avoid": "Remove essential state meaning",
+      "test": "Toggle mid-transition",
+      "tags": [
+        "motion",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "ACCE-006",
+      "domain": "accessibility",
+      "context": "Localisation expansion",
+      "decision": "Allow text growth/plural/RTL where supported",
+      "avoid": "Bake essential text into images",
+      "test": "Long translated fixture",
+      "tags": [
+        "localisation",
+        "text"
+      ]
+    },
+    {
+      "id": "ACCE-007",
+      "domain": "accessibility",
+      "context": "Target reach",
+      "decision": "Provide separated reachable hitboxes",
+      "avoid": "Tiny crowded controls",
+      "test": "Touch reachability test",
+      "tags": [
+        "target-size",
+        "touch"
+      ]
+    },
+    {
+      "id": "ACCE-008",
+      "domain": "accessibility",
+      "context": "Audio/haptic",
+      "decision": "Keep cues optional and non-exclusive",
+      "avoid": "Sound/vibration as sole status",
+      "test": "Muted/no-haptics test",
+      "tags": [
+        "audio",
+        "haptics"
+      ]
+    },
+    {
+      "id": "ACCE-009",
+      "domain": "accessibility",
+      "context": "Flash/movement",
+      "decision": "Avoid flashing and repeated strong pulses",
+      "avoid": "Persistent attention animation",
+      "test": "Timed visual review",
+      "tags": [
+        "motion",
+        "flash"
+      ]
+    },
+    {
+      "id": "ACCE-010",
+      "domain": "accessibility",
+      "context": "Error comprehension",
+      "decision": "Use plain cause and safe recovery",
+      "avoid": "Colour-only error state",
+      "test": "Screen reader/visual review",
+      "tags": [
+        "error",
+        "clarity"
+      ]
+    },
+    {
+      "id": "ACCE-011",
+      "domain": "accessibility",
+      "context": "Input parity",
+      "decision": "Expose same critical task across supported inputs",
+      "avoid": "Mouse-only critical action",
+      "test": "Input matrix",
+      "tags": [
+        "input",
+        "parity"
+      ]
+    },
+    {
+      "id": "ACCE-012",
+      "domain": "accessibility",
+      "context": "Focus restoration",
+      "decision": "Return focus to invoking control after modal",
+      "avoid": "Focus lost to game world",
+      "test": "Modal open-close sequence",
+      "tags": [
+        "focus",
+        "modal"
+      ]
+    },
+    {
+      "id": "ASSE-001",
+      "domain": "asset",
+      "context": "Third-party asset",
+      "decision": "Verify creator/licence evidence/Roblox permission per item",
+      "avoid": "Assume free means unrestricted",
+      "test": "Record exact source/revision",
+      "tags": [
+        "provenance",
+        "licence"
+      ]
+    },
+    {
+      "id": "ASSE-002",
+      "domain": "asset",
+      "context": "Icon system",
+      "decision": "Pin coherent family/version and fallback",
+      "avoid": "Mix unrelated glyph styles",
+      "test": "Native-size icon comparison",
+      "tags": [
+        "icons",
+        "consistency"
+      ]
+    },
+    {
+      "id": "ASSE-003",
+      "domain": "asset",
+      "context": "Image crop",
+      "decision": "Specify aspect/crop/focal point and fallback",
+      "avoid": "Stretch subject or hide focal point",
+      "test": "Aspect stress test",
+      "tags": [
+        "imagery",
+        "crop"
+      ]
+    },
+    {
+      "id": "ASSE-004",
+      "domain": "asset",
+      "context": "Font choice",
+      "decision": "Verify font licence and platform availability",
+      "avoid": "Assume catalogue inclusion grants embedding rights",
+      "test": "Licence and runtime check",
+      "tags": [
+        "typography",
+        "licence"
+      ]
+    },
+    {
+      "id": "ASSE-005",
+      "domain": "asset",
+      "context": "Audio cue",
+      "decision": "Verify source, usage rights and volume envelope",
+      "avoid": "Use unlicensed trending sound",
+      "test": "Source and playback review",
+      "tags": [
+        "audio",
+        "rights"
+      ]
+    },
+    {
+      "id": "ASSE-006",
+      "domain": "asset",
+      "context": "Asset fallback",
+      "decision": "Design missing/failed load state",
+      "avoid": "Leave broken image placeholder",
+      "test": "Block asset request",
+      "tags": [
+        "fallback",
+        "resilience"
+      ]
+    },
+    {
+      "id": "ASSE-007",
+      "domain": "asset",
+      "context": "Rarity treatment",
+      "decision": "Use consistent semantic hierarchy and text labels",
+      "avoid": "Colour alone encodes rarity",
+      "test": "Grayscale item comparison",
+      "tags": [
+        "rarity",
+        "non-colour"
+      ]
+    },
+    {
+      "id": "ASSE-008",
+      "domain": "asset",
+      "context": "Asset provenance",
+      "decision": "Record creator/source/licence/attribution/permission",
+      "avoid": "Rely on unverified registry row",
+      "test": "Per-asset audit",
+      "tags": [
+        "rights",
+        "metadata"
+      ]
+    },
+    {
+      "id": "QA-001",
+      "domain": "qa",
+      "context": "Visual acceptance",
+      "decision": "Use actual Studio render at native player size",
+      "avoid": "Approve code/mock-up only",
+      "test": "E2 capture metadata",
+      "tags": [
+        "evidence",
+        "visual"
+      ]
+    },
+    {
+      "id": "QA-002",
+      "domain": "qa",
+      "context": "Functional acceptance",
+      "decision": "Execute primary journeys and failure paths",
+      "avoid": "Infer interaction from source",
+      "test": "E3 trace/recording",
+      "tags": [
+        "evidence",
+        "functional"
+      ]
+    },
+    {
+      "id": "QA-003",
+      "domain": "qa",
+      "context": "Existing redesign",
+      "decision": "Matched baseline/candidate and verified rollback",
+      "avoid": "Delete/rebuild before baseline",
+      "test": "Regression and restore test",
+      "tags": [
+        "preservation",
+        "rollback"
+      ]
+    },
+    {
+      "id": "QA-004",
+      "domain": "qa",
+      "context": "Five-persona review",
+      "decision": "Isolated contexts or explicit sequential label",
+      "avoid": "Fake consensus from five headings",
+      "test": "Reviewer provenance",
+      "tags": [
+        "review",
+        "independence"
+      ]
+    },
+    {
+      "id": "QA-005",
+      "domain": "qa",
+      "context": "Visual score",
+      "decision": "Score observable evidence after gates",
+      "avoid": "Score-first subjective AAA number",
+      "test": "Canonical rubric/evidence IDs",
+      "tags": [
+        "scoring",
+        "gates"
+      ]
+    },
+    {
+      "id": "QA-006",
+      "domain": "qa",
+      "context": "Asset rights",
+      "decision": "Exact source/licence/permission and fallback",
+      "avoid": "Trust database as blanket grant",
+      "test": "Per-item verification",
+      "tags": [
+        "rights",
+        "assets"
+      ]
+    },
+    {
+      "id": "QA-007",
+      "domain": "qa",
+      "context": "Device claim",
+      "decision": "Name exact emulator/physical device and build",
+      "avoid": "Claim universal mobile support from one viewport",
+      "test": "Device evidence matrix",
+      "tags": [
+        "device",
+        "coverage"
+      ]
+    },
+    {
+      "id": "QA-008",
+      "domain": "qa",
+      "context": "Regression",
+      "decision": "Replay adjacent screens and existing journeys",
+      "avoid": "Only inspect changed hero screen",
+      "test": "Cross-screen route replay",
+      "tags": [
+        "regression",
+        "journey"
+      ]
+    }
+  ]
+}
