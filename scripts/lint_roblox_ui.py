@@ -232,7 +232,7 @@ def lint_source(source: str, path: str = "<memory>") -> list[Finding]:
     connection_matches = list(re.finditer(r":\s*Connect\s*\(", masked))
     for match in connection_matches:
         prefix = masked[max(0, match.start()-100):match.start()]
-        assigned = re.search(r"([A-Za-z_]\w*)\s*=\s*$", prefix)
+        assigned = re.search(r"(?:local\s+)?([A-Za-z_]\w*)\s*=\s*[^;\n]*$", prefix)
         owner = assigned.group(1) if assigned else None
         owned = bool(owner and re.search(
             rf"\b{re.escape(owner)}\s*:\s*Disconnect\s*\(|\b(?:Trove|Maid|Janitor)\s*:\s*(?:Add|GiveTask)\s*\(\s*{re.escape(owner)}\b",
