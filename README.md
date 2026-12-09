@@ -1,85 +1,127 @@
-# MasterOfGuiRoblox V3.0.0
+# MasterOfGuiRoblox V3.1.0
 
-**A five-role production skill system for Roblox 2D GUI, UX, motion, Luau engineering and adversarial QA.**
+**A production-oriented Roblox GUI skill system with universal Agent Skills installation.**
 
-Version 3.0.0 upgrades the skill system from broad instruction files into a portable, progressively loaded production workflow. It adds tool discovery, Roblox Studio operation catalogues, a structured asset/provenance database, searchable good/bad quality patterns, five adversarial judges, a bounded repair loop, a Python UI linter and platform-aware installation.
+MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.1.0 makes the package installable across the wider Agent Skills ecosystem, not only five manually selected editors.
 
-## What this system does
+## What it installs
 
-The system guides an agent to inspect the existing experience, preserve what works, make evidence-backed decisions, implement real Roblox UI, and test the actual result. It is not a promise that any model can autonomously control every Studio feature or produce error-free games.
+The package has exactly five role files:
 
-### Five skill roles
-
-| Skill ID | Responsibility |
+| Role | Responsibility |
 |---|---|
-| **master-of-gui-roblox** | Tool pre-flight, scope, intent routing, safety, backups, sequencing, rollback and handoff |
-| **ui-art-direction** | Player journeys, UX, visual thesis, hierarchy, design tokens, responsive design and assets |
-| **roblox-ui-engineering** | Roblox DataModel, ScreenGui/layout, Luau, input/focus, state, security, lifecycle and performance |
-| **motion-feedback** | 2D motion intent, TweenService ownership, interruption, accessibility, audio and haptics |
-| **visual-intelligence** | Evidence-first QA, five adversarial judges, defects, regressions and acceptance |
+| **master-of-gui-roblox** | Master Operator: capability preflight, intent routing, tool permissions, sequencing, backups and rollback |
+| **ui-art-direction** | Player journeys, UX, visual direction, hierarchy, assets and responsive composition |
+| **roblox-ui-engineering** | Roblox UI architecture, strict Luau, layout, input, security, lifecycle and performance |
+| **motion-feedback** | TweenService motion, tactile feedback, interruption, reduced-motion and cleanup |
+| **visual-intelligence** | Five-persona adversarial review, evidence, defects, regressions and acceptance gates |
 
-There are exactly five skill entry files. Shared material is loaded only when needed.
+The master skill is the universal entry point. The four specialist files are bundled internal playbooks loaded by the master when needed. This prevents the universal installer from exposing duplicate top-level skills while keeping their full source and shared resources inside the package. The built-in Python installer can also install all five role folders as separate skills.
 
-## Install
+## Install on 70+ supported AI agents
 
-Python 3.11 or newer is required. The installer uses the Python standard library only.
+### Recommended: universal Skills CLI
 
-### OpenCode — global installation (recommended for reuse)
+Requires Node.js 22.20+ and internet access. Run from the game project directory.
 
-From the cloned repository root:
+~~~bash
+npx skills add wanfikri123/MasterOfGuiRoblox --all
+~~~
+
+This installs the package to the supported coding agents detected on the machine. The CLI maintains the host registry and native discovery paths. It supports Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Windsurf, Cline, Roo Code, Kiro CLI, Goose, Amp, Antigravity, OpenHands, Junie, Qwen Code, Trae and many more.
+
+For a global user-level installation:
+
+~~~bash
+npx skills add wanfikri123/MasterOfGuiRoblox --all -g
+~~~
+
+List the skill before installing:
+
+~~~bash
+npx skills add wanfikri123/MasterOfGuiRoblox --list
+~~~
+
+Check or update installed skills later:
+
+~~~bash
+npx skills list
+npx skills check
+npx skills update
+~~~
+
+Choose the agents yourself:
+
+~~~bash
+npx skills add wanfikri123/MasterOfGuiRoblox -a claude-code -a codex -a cursor -a opencode -y
+~~~
+
+The Skills CLI is the preferred route for newly supported agents because its agent registry and native paths are maintained independently of this repository.
+
+### Built-in Python installer (no Node.js required)
+
+Requires Python 3.11+ only. It supports 70+ target IDs, installs all five role folders plus their shared library, references, assets, templates, examples and scripts directories, and deduplicates agents that share the same native .agents/skills directory.
+
+Install to every built-in native target:
 
 ~~~powershell
+python scripts/install_skills.py --target all --scope global --dry-run
+python scripts/install_skills.py --target all --scope global
+~~~
+
+Project-local install to every built-in target:
+
+~~~powershell
+python scripts/install_skills.py --target all --scope project --project-root .
+~~~
+
+Install to one agent only:
+
+~~~powershell
+python scripts/install_skills.py --target codex --scope global
+python scripts/install_skills.py --target claude-code --scope project --project-root .
 python scripts/install_skills.py --target opencode --scope global
 ~~~
 
-Or in a shell with Python 3:
-
-~~~bash
-python3 scripts/install_skills.py --target opencode --scope global
-~~~
-
-### OpenCode — this project only
+See every built-in target ID and its install path:
 
 ~~~powershell
-python scripts/install_skills.py --target opencode --scope project --project-root .
+python scripts/install_skills.py --list-targets
 ~~~
 
-OpenCode project skills are installed under **.opencode/skills/skill-id/SKILL.md**; global skills are installed under **~/.config/opencode/skills/skill-id/SKILL.md**. Restart OpenCode and check its available skills list. Use **@master-of-gui-roblox** to explicitly invoke the master skill when needed.
-
-### Other Agent Skills hosts
-
-The installer also supports these target directories. Confirm the current host version and configured discovery paths before global use.
-
-| Target | Project skills directory | Global skills directory |
-|---|---|---|
-| OpenCode | .opencode/skills/ | ~/.config/opencode/skills/ |
-| Claude Code | .claude/skills/ | ~/.claude/skills/ |
-| Cursor | .cursor/skills/ | ~/.cursor/skills/ |
-| Windsurf | .windsurf/skills/ | ~/.codeium/windsurf/skills/ |
-| Cline | .cline/skills/ | ~/.cline/skills/ |
-
-Example for Cursor:
+The installer preflights all destinations before writing. It refuses to overwrite existing files unless --force is supplied. With --force, each replaced file gets a timestamped backup.
 
 ~~~powershell
-python scripts/install_skills.py --target cursor --scope project --project-root .
+python scripts/install_skills.py --target all --scope global --force
 ~~~
 
-### Updating an existing installation
+Windows PowerShell can use py -3 instead of python when multiple Python versions are installed. macOS/Linux can use python3.
 
-The installer refuses to overwrite existing files by default. To replace them, use **--force**; every overwritten file receives a timestamped backup. Preview paths first with **--dry-run**.
+## Supported Agent Skills hosts
 
-~~~powershell
-python scripts/install_skills.py --target opencode --scope global --dry-run
-python scripts/install_skills.py --target opencode --scope global --force
-~~~
+The Vercel Skills CLI maintains the broadest live compatibility registry. The built-in Python fallback contains explicit native paths for the major Agent Skills hosts and shared-directory aliases. This list changes as agents add or alter native skill discovery.
 
-The installer places five separate skill folders in the host's skills directory and shared **library**, **references**, **assets**, **templates**, **examples** and **scripts** folders beside the skills root. Skill paths are rewritten to resolve from each installed skill directory. It does not install Roblox Studio, grant plugin permissions, add MCP tools or connect a Studio session.
+Examples include:
+
+- Anthropic Claude Code.
+- OpenAI Codex.
+- Cursor and Windsurf.
+- OpenCode.
+- Google Gemini CLI and Antigravity.
+- GitHub Copilot.
+- Cline and Roo Code.
+- Kiro CLI.
+- Goose and Amp.
+- OpenHands and Junie.
+- Qwen Code, Trae and many additional hosts.
+
+A host must support the open Agent Skills format or read one of the standard skill directories. No installer can make a closed agent load skills when it has no skill-import mechanism. For the live agent IDs and paths, see the [Vercel Skills supported-agent registry](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
 ## Connect Roblox Studio
 
-Connect an authorised Studio integration: MCP server, plugin/automation bridge, project filesystem or other supported tooling. Then ask the agent to inspect its actual tool list and schemas. Do not treat a catalogue entry as proof that the active connection exposes that capability.
+The installed skill package does not install Roblox Studio, grant plugin permissions, create MCP tools or connect a Studio session. Connect an authorised Studio integration: MCP server, plugin/automation bridge, project filesystem or other supported tooling. Then ask the agent to inspect its actual tool list and schemas.
 
-Use **references/STUDIO-TOOL-CATALOG.md** to understand:
+Use references/STUDIO-TOOL-CATALOG.md to understand:
 - Ribbon tabs: Home, Model, Avatar, UI, Script and Plugins.
 - Explorer, Properties, Viewport, Toolbox, Asset Manager, Output, Script Analysis, Command Bar and debugger.
 - Developer Console, MicroProfiler, Device Emulator and test modes.
@@ -109,17 +151,17 @@ For LOBBY, JAPAN DIMENSION and NETHER DIMENSION, the agent must enumerate live S
 4. Luau Architecture, Performance and Server Authority.
 5. Anti-Slop, Regression and Evidence Integrity.
 
-Each judge reports evidence, defects/severity, binary gate verdict, remediation and only then a score. P0/P1 defects force FAIL. Missing evidence is NOT VERIFIED. **context: fork** is a host-specific isolation hint; if the platform cannot launch separate reviewer contexts, the skill requires separately labelled sequential passes and forbids claiming they were independent.
+Each judge reports evidence, defects/severity, binary gate verdict, remediation and only then a score. P0/P1 defects force FAIL. Missing evidence is NOT VERIFIED. context: fork is a host-specific isolation hint; if the platform cannot launch separate reviewer contexts, the skill requires separately labelled sequential passes and forbids claiming they were independent.
 
 ## Databases and references
 
-- **assets/ASSET-DATABASE.json** — searchable discovery/provenance records with categories, style tags, formats, use cases, source, licence evidence, Roblox permission checks and fallback.
-- **assets/QUALITY-PATTERN-DATABASE.json** — machine-readable GUI, UX, motion, engineering, asset and QA good/bad examples.
-- **library/GOOD-BAD-PATTERN-DATABASE.md** — human-readable diagnoses and retest criteria.
-- **library/DECISION-ENGINE.md** — player, developer, designer, animator, maintainer, accessibility and QA conflict resolution.
-- **library/PRODUCTION-QUALITY-GATES.md** — canonical 100-point rubric and hard acceptance gates.
-- **references/STUDIO-TOOL-CATALOG.md** — Studio panes, services, test modes and tool discovery contract.
-- **templates/SCREEN-REVIEW.md** — exact five-persona report contract.
+- assets/ASSET-DATABASE.json — searchable discovery/provenance records with categories, style tags, formats, use cases, source, licence evidence, Roblox permission checks and fallback.
+- assets/QUALITY-PATTERN-DATABASE.json — machine-readable GUI, UX, motion, engineering, asset and QA good/bad examples.
+- library/GOOD-BAD-PATTERN-DATABASE.md — human-readable diagnoses and retest criteria.
+- library/DECISION-ENGINE.md — player, developer, designer, animator, maintainer, accessibility and QA conflict resolution.
+- library/PRODUCTION-QUALITY-GATES.md — canonical 100-point rubric and hard acceptance gates.
+- references/STUDIO-TOOL-CATALOG.md — Studio panes, services, test modes and tool discovery contract.
+- templates/SCREEN-REVIEW.md — exact five-persona report contract.
 
 The asset database is an index, not an asset bundle or blanket licence grant. Every individual asset and Roblox permission still needs verification.
 
@@ -132,17 +174,9 @@ python3 scripts/lint_roblox_ui.py path/to/ScreenController.luau
 python3 scripts/lint_roblox_ui.py path/to/ui-folder/
 ~~~
 
-The linter checks:
-- Missing **--!strict** on UI-related scripts.
-- Server-owned scripts that appear to tween PlayerGui/ScreenGui.
-- Deprecated global **wait**, **spawn** and **delay**.
-- Unbounded **while true** loops without visible yield or exit.
-- CanvasGroup creation inside loops.
-- Tween and event connection cleanup ownership.
-- Custom button visual tweens without an explicit **AutoButtonColor=false** decision.
-- Dynamic loader and suspicious import/network patterns for manual review.
+The linter checks missing --!strict on UI-related scripts, server-owned scripts that appear to tween PlayerGui/ScreenGui, deprecated global wait/spawn/delay, unbounded loops, CanvasGroup creation inside loops, tween/connection cleanup, custom button feedback conflicts and suspicious dynamic loader/network patterns.
 
-P0/P1 findings return a failing exit code. P2 findings are review warnings by default; use **--strict-warnings** to make them fail CI. The linter is a heuristic static scanner, not a Luau parser, type checker, Roblox API validator, security proof or Studio runtime test. A valid project pattern may require a contextual manual decision.
+P0/P1 findings return a failing exit code. P2 findings are review warnings by default; use --strict-warnings to make them fail CI. The linter is a heuristic static scanner, not a Luau parser, type checker, Roblox API validator, security proof or Studio runtime test.
 
 ## Verification
 
@@ -157,14 +191,9 @@ python3 scripts/lint_roblox_ui.py examples/luau/TweenDirector.luau
 
 CI also verifies and compiles bundled Luau examples with a pinned official Luau compiler release and checksum. Compilation is syntax evidence; it is not Roblox API-aware type analysis or runtime evidence.
 
-For actual interface acceptance, use Studio Script Analysis, playtest, client/server separation, Device Emulator, Output and physical devices where available. Evidence labels are defined in the skills and QA template.
-
-## Research approach
-
-The skill format follows the Agent Skills progressive-disclosure model: small discovery metadata, one focused instruction file per role, and on-demand references/assets/scripts. Examples used for research include the Roblox UI Designer skill and UI Animation skill listed in **references/REFERENCES.md**. Their useful patterns—explicit triggers, scope ownership, staged routing, context-specific references, motion intent and lifecycle—were adapted rather than copied wholesale.
-
 ## Limitations
 
+- Agent Skills compatibility depends on the host's actual implementation and supported discovery paths.
 - A skill cannot create tools, MCP permissions or Studio runtime access that the host does not expose.
 - A screenshot, code scan or successful repository CI run cannot prove untested in-game interaction.
 - Static regex checks can miss complex syntax and can flag legitimate contextual code.
@@ -174,9 +203,10 @@ The skill format follows the Agent Skills progressive-disclosure model: small di
 ## Links
 
 - Repository: https://github.com/wanfikri123/MasterOfGuiRoblox
-- Release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.0.0
-- Roblox Creator documentation: https://create.roblox.com/docs
+- Latest release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.1.0
+- Vercel Skills CLI: https://github.com/vercel-labs/skills
+- Supported agent paths: https://github.com/vercel-labs/skills/blob/main/docs/agents.md
 - Agent Skills specification: https://agentskills.io/specification
-- OpenCode Skills: https://opencode.ai/docs/skills
+- Roblox Creator documentation: https://create.roblox.com/docs
 
-**Five specialist skills. One decision system. Judge the real result, not the generated code.**
+**Five production roles. One universal entry skill. Native installation across the Agent Skills ecosystem.**
