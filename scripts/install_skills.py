@@ -164,6 +164,8 @@ def _assert_no_symlink_components(path: Path, anchor: Path, *, include_leaf: boo
         current = current / part
         if current.is_symlink():
             raise ValueError(f"Symlinked install path component is not allowed: {current}")
+        if current.exists() and not current.is_dir() and current != path:
+            raise NotADirectoryError(f"Install path component is not a directory: {current}")
 
 
 def gather_source_files(repo_root: Path) -> dict[Path, Path]:
@@ -374,7 +376,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         bases, skipped = target_bases(args.target, args.scope, project_root)
         paths = install(repo_root, args.target, args.scope, project_root, args.force, args.dry_run)
-    except (FileNotFoundError, FileExistsError, ValueError) as exc:
+    except (FileNotFoundError, FileExistsError, NotADirectoryError, ValueError, RuntimeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
