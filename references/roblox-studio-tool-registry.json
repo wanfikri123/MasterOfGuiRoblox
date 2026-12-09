@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Exact tool names supplied by repository owner; domains inferred from names only.",
-  "toolCount": 289,
+  "toolCount": 292,
   "domains": {
     "data_model_instances_properties": 49,
     "luau_scripts": 30,
@@ -9,13 +9,13 @@
     "assets_library_import": 12,
     "audio_vfx": 9,
     "world_building_3d": 32,
-    "runtime_testing_debug_performance": 43,
-    "general_or_unclassified": 17,
+    "runtime_testing_debug_performance": 44,
+    "general_or_unclassified": 18,
     "terrain": 12,
     "environment_physics": 8,
     "studio_discovery_state_docs": 25,
     "ui_design_review": 19,
-    "project_files_source_control": 11,
+    "project_files_source_control": 12,
     "open_cloud_services": 7
   },
   "tools": [
@@ -220,6 +220,10 @@
       "domain": "data_model_instances_properties"
     },
     {
+      "name": "editScript",
+      "domain": "luau_scripts"
+    },
+    {
       "name": "environment",
       "domain": "environment_physics"
     },
@@ -248,7 +252,67 @@
       "domain": "world_building_3d"
     },
     {
-      "name": "find_and_replace_in_scripts",
+      "name": "extended_breakpoints",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_capture",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_clear_breakpoints",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "extended_execute_luau_from_file",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_insert_asset_from_file",
+      "domain": "assets_library_import"
+    },
+    {
+      "name": "extended_list_studios",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "extended_manage_instance",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "extended_run_tests",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_script_grep",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_script_search_and_read",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_skill",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "extended_studio_identity",
+      "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "extended_update_script",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "extended_wait_for",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_watch_output",
+      "domain": "runtime_testing_debug_performance"
+    },
+    {
+      "name": "extended_write_script",
       "domain": "luau_scripts"
     },
     {
@@ -258,6 +322,10 @@
     {
       "name": "fill_terrain_sphere",
       "domain": "terrain"
+    },
+    {
+      "name": "find_and_replace_in_scripts",
+      "domain": "luau_scripts"
     },
     {
       "name": "forge_status",
@@ -420,6 +488,22 @@
       "domain": "general_or_unclassified"
     },
     {
+      "name": "getChildren",
+      "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "getFunctionList",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "getModuleDependencies",
+      "domain": "luau_scripts"
+    },
+    {
+      "name": "getScript",
+      "domain": "luau_scripts"
+    },
+    {
       "name": "grep_scripts",
       "domain": "luau_scripts"
     },
@@ -450,6 +534,10 @@
     {
       "name": "insert_model",
       "domain": "assets_library_import"
+    },
+    {
+      "name": "insertCode",
+      "domain": "luau_scripts"
     },
     {
       "name": "inspect_instance",
@@ -506,6 +594,14 @@
     {
       "name": "list_studios",
       "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "listBackups",
+      "domain": "general_or_unclassified"
+    },
+    {
+      "name": "listScripts",
+      "domain": "luau_scripts"
     },
     {
       "name": "luau_check",
@@ -616,20 +712,20 @@
       "domain": "open_cloud_services"
     },
     {
-      "name": "parts_audit",
-      "domain": "world_building_3d"
-    },
-    {
-      "name": "parts_render",
-      "domain": "world_building_3d"
-    },
-    {
       "name": "particle_create",
       "domain": "audio_vfx"
     },
     {
       "name": "particle_tune",
       "domain": "audio_vfx"
+    },
+    {
+      "name": "parts_audit",
+      "domain": "world_building_3d"
+    },
+    {
+      "name": "parts_render",
+      "domain": "world_building_3d"
     },
     {
       "name": "patch_script_source",
@@ -646,6 +742,10 @@
     {
       "name": "ping_studio",
       "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "place_publish",
+      "domain": "project_files_source_control"
     },
     {
       "name": "play_focus",
@@ -708,12 +808,20 @@
       "domain": "data_model_instances_properties"
     },
     {
+      "name": "removeLines",
+      "domain": "luau_scripts"
+    },
+    {
       "name": "rename_instance",
       "domain": "data_model_instances_properties"
     },
     {
       "name": "reparent_instance",
       "domain": "data_model_instances_properties"
+    },
+    {
+      "name": "replaceInScript",
+      "domain": "luau_scripts"
     },
     {
       "name": "repo_drift",
@@ -738,6 +846,10 @@
     {
       "name": "save_place",
       "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "screen_capture",
+      "domain": "runtime_testing_debug_performance"
     },
     {
       "name": "script_create",
@@ -836,6 +948,10 @@
       "domain": "data_model_instances_properties"
     },
     {
+      "name": "setScript",
+      "domain": "luau_scripts"
+    },
+    {
       "name": "skill",
       "domain": "studio_discovery_state_docs"
     },
@@ -914,6 +1030,10 @@
     {
       "name": "studio_status",
       "domain": "studio_discovery_state_docs"
+    },
+    {
+      "name": "submit_feedback",
+      "domain": "general_or_unclassified"
     },
     {
       "name": "sync",
@@ -1066,114 +1186,6 @@
     {
       "name": "wait_job_finished",
       "domain": "runtime_testing_debug_performance"
-    },
-    {
-      "name": "editScript",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "getChildren",
-      "domain": "data_model_instances_properties"
-    },
-    {
-      "name": "getFunctionList",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "getModuleDependencies",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "getScript",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "insertCode",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "listBackups",
-      "domain": "general_or_unclassified"
-    },
-    {
-      "name": "listScripts",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "removeLines",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "replaceInScript",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "setScript",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "extended_skill",
-      "domain": "general_or_unclassified"
-    },
-    {
-      "name": "extended_script_grep",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "extended_script_search_and_read",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "extended_write_script",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "extended_update_script",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "extended_insert_asset_from_file",
-      "domain": "assets_library_import"
-    },
-    {
-      "name": "extended_capture",
-      "domain": "runtime_testing_debug_performance"
-    },
-    {
-      "name": "extended_watch_output",
-      "domain": "runtime_testing_debug_performance"
-    },
-    {
-      "name": "extended_studio_identity",
-      "domain": "studio_discovery_state_docs"
-    },
-    {
-      "name": "extended_list_studios",
-      "domain": "studio_discovery_state_docs"
-    },
-    {
-      "name": "extended_execute_luau_from_file",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "extended_wait_for",
-      "domain": "runtime_testing_debug_performance"
-    },
-    {
-      "name": "extended_run_tests",
-      "domain": "runtime_testing_debug_performance"
-    },
-    {
-      "name": "extended_breakpoints",
-      "domain": "luau_scripts"
-    },
-    {
-      "name": "extended_clear_breakpoints",
-      "domain": "general_or_unclassified"
-    },
-    {
-      "name": "extended_manage_instance",
-      "domain": "data_model_instances_properties"
     }
   ]
 }
