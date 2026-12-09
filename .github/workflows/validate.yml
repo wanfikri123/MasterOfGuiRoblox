@@ -1,4 +1,4 @@
-name: Validate MasterOfGuiRoblox V3.5.0
+name: Validate MasterOfGuiRoblox V3.6.0
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-v3.5-${{ github.workflow }}-${{ github.ref }}
+  group: validate-v3.6-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
