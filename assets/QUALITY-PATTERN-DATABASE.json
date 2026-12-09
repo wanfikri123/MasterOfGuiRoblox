@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Machine-searchable contextual GUI/UX/motion/engineering/asset/QA examples.",
+  "patterns": [
+    {
+      "id": "GUI-01",
+      "domain": "gui",
+      "bad": "Competing focal panels",
+      "good": "One task-first focal region",
+      "test": "Player identifies primary action"
+    },
+    {
+      "id": "GUI-02",
+      "domain": "gui",
+      "bad": "Random gaps and baselines",
+      "good": "Shared spacing rhythm",
+      "test": "Compare repeated parts"
+    },
+    {
+      "id": "GUI-03",
+      "domain": "gui",
+      "bad": "Hierarchy only by font size",
+      "good": "Position, contrast, grouping and wording",
+      "test": "Inspect scan order"
+    },
+    {
+      "id": "GUI-04",
+      "domain": "gui",
+      "bad": "Glow hides weak structure",
+      "good": "Composition works without decoration",
+      "test": "Toggle effects"
+    },
+    {
+      "id": "GUI-05",
+      "domain": "gui",
+      "bad": "Same card for unrelated actions",
+      "good": "Reuse only shared anatomy/behaviour",
+      "test": "Compare component contracts"
+    },
+    {
+      "id": "GUI-06",
+      "domain": "gui",
+      "bad": "Mixed icons or ambiguous emoji",
+      "good": "Coherent family and labels",
+      "test": "Native-size review"
+    },
+    {
+      "id": "GUI-07",
+      "domain": "gui",
+      "bad": "Translucent panel unreadable over gameplay",
+      "good": "Readable over actual light/dark scenes",
+      "test": "Capture backgrounds"
+    },
+    {
+      "id": "GUI-08",
+      "domain": "gui",
+      "bad": "Clip under topbar/notch",
+      "good": "Correct insets and constraints",
+      "test": "Device profiles"
+    },
+    {
+      "id": "GUI-09",
+      "domain": "gui",
+      "bad": "Only offsets or only scale",
+      "good": "Relative layout plus bounds",
+      "test": "Resize extremes"
+    },
+    {
+      "id": "GUI-10",
+      "domain": "gui",
+      "bad": "Tiny desktop-only targets",
+      "good": "Native-size text and touch affordance",
+      "test": "Measure hitboxes"
+    },
+    {
+      "id": "GUI-11",
+      "domain": "gui",
+      "bad": "Fake stats/prices",
+      "good": "Truthful data",
+      "test": "Trace values"
+    },
+    {
+      "id": "GUI-12",
+      "domain": "gui",
+      "bad": "Placeholder art",
+      "good": "Style-fit asset/provenance",
+      "test": "Inspect crop"
+    },
+    {
+      "id": "UX-01",
+      "domain": "ux",
+      "bad": "Control has no action",
+      "good": "Real action or disabled state",
+      "test": "Execute controls"
+    },
+    {
+      "id": "UX-02",
+      "domain": "ux",
+      "bad": "Hover-only feedback",
+      "good": "Focus/press/touch/gamepad parity",
+      "test": "Use without mouse"
+    },
+    {
+      "id": "UX-03",
+      "domain": "ux",
+      "bad": "Mouse-only activation",
+      "good": "Activated/input abstraction",
+      "test": "Touch/gamepad"
+    },
+    {
+      "id": "UX-04",
+      "domain": "ux",
+      "bad": "No pending/loading/error/retry",
+      "good": "Explicit state and recovery",
+      "test": "Force latency"
+    },
+    {
+      "id": "UX-05",
+      "domain": "ux",
+      "bad": "False progress completion",
+      "good": "Measured or indeterminate progress",
+      "test": "Trace progress"
+    },
+    {
+      "id": "UX-06",
+      "domain": "ux",
+      "bad": "Hidden cost or fake urgency",
+      "good": "Explicit price and eligibility",
+      "test": "Review purchase"
+    },
+    {
+      "id": "UX-07",
+      "domain": "ux",
+      "bad": "Modal loses focus/context",
+      "good": "Back/close/focus restoration",
+      "test": "Nested views"
+    },
+    {
+      "id": "UX-08",
+      "domain": "ux",
+      "bad": "Excess navigation depth",
+      "good": "Stable destinations",
+      "test": "Map routes"
+    },
+    {
+      "id": "UX-09",
+      "domain": "ux",
+      "bad": "Error without recovery",
+      "good": "Safe next action",
+      "test": "Simulate failure"
+    },
+    {
+      "id": "UX-10",
+      "domain": "ux",
+      "bad": "Colour-only state",
+      "good": "Text/icon/shape support",
+      "test": "Grayscale"
+    },
+    {
+      "id": "MOT-01",
+      "domain": "motion",
+      "bad": "Every element animates",
+      "good": "Meaningful transitions only",
+      "test": "Static comparison"
+    },
+    {
+      "id": "MOT-02",
+      "domain": "motion",
+      "bad": "Hidden loops continue",
+      "good": "Pause/cleanup on hide",
+      "test": "Hide/reopen"
+    },
+    {
+      "id": "MOT-03",
+      "domain": "motion",
+      "bad": "Linear on short press without reason",
+      "good": "Contextual easing",
+      "test": "Timing"
+    },
+    {
+      "id": "MOT-04",
+      "domain": "motion",
+      "bad": "Linear banned globally",
+      "good": "Linear for progress/rotation",
+      "test": "Semantics"
+    },
+    {
+      "id": "MOT-05",
+      "domain": "motion",
+      "bad": "Old callback overwrites state",
+      "good": "Single owner/cancel/generation",
+      "test": "Rapid retrigger"
+    },
+    {
+      "id": "MOT-06",
+      "domain": "motion",
+      "bad": "Focus/hitbox lags panel",
+      "good": "Visual/input sync",
+      "test": "Mid-transition"
+    },
+    {
+      "id": "MOT-07",
+      "domain": "motion",
+      "bad": "Cancelled tween counts complete",
+      "good": "Check PlaybackState",
+      "test": "Cancel"
+    },
+    {
+      "id": "MOT-08",
+      "domain": "motion",
+      "bad": "Bounce on every button",
+      "good": "Subtle common response",
+      "test": "Repeat"
+    },
+    {
+      "id": "MOT-09",
+      "domain": "motion",
+      "bad": "Audio/haptics spam",
+      "good": "Sparse optional cues",
+      "test": "Mute"
+    },
+    {
+      "id": "MOT-10",
+      "domain": "motion",
+      "bad": "Reduced motion skips one effect",
+      "good": "Preference-aware fallback",
+      "test": "Live change"
+    },
+    {
+      "id": "ENG-01",
+      "domain": "engineering",
+      "bad": "Position fights layout",
+      "good": "Layout owns geometry",
+      "test": "Resize"
+    },
+    {
+      "id": "ENG-02",
+      "domain": "engineering",
+      "bad": "Universal ScreenGui defaults",
+      "good": "Lifecycle-specific settings",
+      "test": "Respawn"
+    },
+    {
+      "id": "ENG-03",
+      "domain": "engineering",
+      "bad": "CanvasGroup per card",
+      "good": "Bounded group/profile memory",
+      "test": "Memory"
+    },
+    {
+      "id": "ENG-04",
+      "domain": "engineering",
+      "bad": "Tween fights AutoButtonColor",
+      "good": "Single visual owner",
+      "test": "Hover/press"
+    },
+    {
+      "id": "ENG-05",
+      "domain": "engineering",
+      "bad": "No strict types/cleanup",
+      "good": "Typed contracts/teardown",
+      "test": "Lint/compile/destroy"
+    },
+    {
+      "id": "ENG-06",
+      "domain": "engineering",
+      "bad": "Deprecated waits/unbounded loops",
+      "good": "Event-driven/bounded logic",
+      "test": "Exit/CPU"
+    },
+    {
+      "id": "ENG-07",
+      "domain": "engineering",
+      "bad": "Server trusts UI state",
+      "good": "Server validates authority",
+      "test": "Forged request"
+    },
+    {
+      "id": "ENG-08",
+      "domain": "engineering",
+      "bad": "Connections survive close",
+      "good": "Cleanup owner",
+      "test": "Reopen"
+    },
+    {
+      "id": "ASSET-01",
+      "domain": "asset",
+      "bad": "Free means commercial rights",
+      "good": "Verify exact licence",
+      "test": "Source check"
+    },
+    {
+      "id": "ASSET-02",
+      "domain": "asset",
+      "bad": "ID lacks provenance",
+      "good": "Owner/source/fallback",
+      "test": "Metadata"
+    },
+    {
+      "id": "ASSET-03",
+      "domain": "asset",
+      "bad": "Unrelated styles mixed",
+      "good": "Curated family",
+      "test": "Compare style"
+    },
+    {
+      "id": "QA-01",
+      "domain": "qa",
+      "bad": "Builder self-approves",
+      "good": "Evidence-first judges",
+      "test": "Reject score-first"
+    },
+    {
+      "id": "QA-02",
+      "domain": "qa",
+      "bad": "One screenshot is full proof",
+      "good": "Render/interaction/device/regression",
+      "test": "Evidence levels"
+    },
+    {
+      "id": "QA-03",
+      "domain": "qa",
+      "bad": "Redesign breaks old flow",
+      "good": "Baseline/regression",
+      "test": "Replay journey"
+    },
+    {
+      "id": "QA-04",
+      "domain": "qa",
+      "bad": "AI authorship means low quality",
+      "good": "Observable craft/rights/impact",
+      "test": "Concrete defect"
+    },
+    {
+      "id": "QA-05",
+      "domain": "qa",
+      "bad": "Sequential called independent",
+      "good": "Isolation or explicit label",
+      "test": "Review provenance"
+    },
+    {
+      "id": "QA-06",
+      "domain": "qa",
+      "bad": "Missing tool reported as success",
+      "good": "NOT VERIFIED/blocker",
+      "test": "Compare logs"
+    }
+  ]
+}

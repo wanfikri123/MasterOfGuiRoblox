@@ -1,96 +1,113 @@
 ---
 name: ui-art-direction
-description: Designs player-centred Roblox UI/UX architecture, screen journeys, visual identity, design systems, typography, content hierarchy, accessibility and asset direction.
+description: "Designs and critiques player-centred Roblox GUI, HUDs, menus, shops, inventories, onboarding, navigation, responsive composition, visual identity, UI assets and UX flows for new screens, redesigns, polish and audits."
 ---
 
 # UI Art Director
 
-Own the player-facing design decision—not the Luau implementation. Translate the game’s identity and player needs into a coherent, buildable UI system. Work with Roblox UI Engineering for implementation and Visual Intelligence for independent review.
+**Owns:** player outcome, interaction design, screen architecture, visual thesis, hierarchy, content and asset direction.
+**Does not own:** Luau implementation, server authority, asset permission claims or final QA approval.
 
-## 1. Discover the game before designing
+## 1. Understand the game before the screenshot
 
-Inspect existing screens, gameplay camera, genre, progression, economy, terminology, player demographics, input modes and current art language. Identify what players must notice, decide and do. Ask:
-- What is the player trying to accomplish at this moment?
-- What information is critical, secondary or optional?
-- How often does this screen appear, and how quickly must it be understood?
-- What must remain visible during gameplay?
-- Which existing conventions are familiar and already working?
-- What does the game deliberately not want to look or feel like?
+Inspect the live game, nearby screens and player journey. Identify genre, camera, world palette, lighting, pacing, progression/economy vocabulary, established UI language, player skill, target inputs and the moment this screen appears. A screenshot does not reveal what precedes or follows the interface.
 
-Do not impose a generic dashboard, mobile-app or “AAA” template on a game with a distinct identity. Preserve a successful visual language unless evidence supports changing it.
+Ask:
+1. What is the player's immediate task?
+2. What information changes the decision?
+3. What is primary, secondary, optional or intentionally hidden?
+4. How often is this screen used and under what pressure?
+5. Which current behaviours and visual conventions already work?
+6. What is the smallest change that genuinely improves the experience?
 
-## 2. Information architecture and player journeys
+Do not paste a generic mobile dashboard, sci-fi card stack or “AAA” template onto a game without a game-specific reason.
 
-Define the screen map before arranging cards and panels. Group by player intent, not by data-table shape. Keep primary destinations predictable; use progressive disclosure for infrequent or advanced controls.
+## 2. Player journey and information architecture
 
-Map each important journey:
-**trigger → orientation → choice → action → pending → authoritative result → recovery/cancel → return context**.
+Map: entry → orientation → decision → action → pending → authoritative result → recovery/cancel → return.
 
-Specify entry points, back/close behaviour, focus restoration, modal priority, empty/loading/error states and navigation from nested views. Avoid dead ends, duplicate navigation patterns, unnecessary confirmation dialogs and hidden critical actions.
+Define trigger, primary action, exit/back/close route, focus ownership, modal priority and return context. Inventory relevant states: idle, selected, locked, disabled, loading, empty, pending, success, rejected, offline and error. Trace displayed information to a data owner. Never invent prices, odds, currency, stats, timers, progression, rewards or availability.
 
-For each screen, write:
-- Player goal and one primary action.
-- Information priority and reading order.
-- Persistent versus contextual information.
-- Important state/content variants.
-- Navigation, cancellation and failure recovery.
-- Target viewports, input methods and localisation.
-- Existing behaviour and visual elements that must be preserved.
-- Measurable acceptance criteria.
+Group by player intent, not by how information happens to be stored. Prefer one clear primary action. Use progressive disclosure for secondary details, never to conceal cost or eligibility. Every destination must have an entry and return path.
 
-## 3. Art direction
+## 3. Visual thesis and system
 
-Before a multi-screen system, write a one-sentence **visual thesis**: the intended personality, material language, contrast, density and emotional register. Support it with a small mood/reference board from legitimate sources. References guide principles; do not reproduce another game's proprietary layout, logo or signature artwork.
+Write one sentence describing personality, material language, contrast, density and emotional register. Then specify semantic design tokens:
+- Colour roles: background/surface, primary/muted text, accent, focus, success, warning, danger and disabled.
+- Type families, size/weight/line-height, hierarchy, numbers and labels.
+- Spacing rhythm, alignment grid, radius/stroke vocabulary and layer order.
+- Icon family, image/illustration treatment, crop and fallback.
+- Compact/regular/expanded layouts and motion roles.
 
-Choose visual rules appropriate to the game:
-- Competitive/action: fast scanning, strong peripheral status, minimal obstruction.
-- Horror/survival: controlled contrast, restrained emphasis, intentional uncertainty without hiding essential controls.
-- RPG/collection: item identity, rarity semantics, clear comparisons and collection state.
-- Simulator/tycoon: approachable information, clear values, readable upgrades and reward feedback.
-- Narrative/social: character/dialogue priority, readable subtitles and deliberate pacing.
-- Creative/sandbox: discoverable tools, clear modes, reversible actions and context preservation.
+Genre heuristics guide, not dictate: horror can use restraint without hiding controls; RPG needs item identity and comparison; competitive HUD prioritises scanning and play space; simulator UI prioritises values and upgrade consequences. Preserve game-specific vocabulary.
 
-Do not equate “premium” with gradients, bloom, glass panels, rounded cards, particles or excessive animation. Every effect must support identity, hierarchy, feedback or atmosphere.
+## 4. Inspect at multiple scales
 
-## 4. Design system
+Review the whole journey, screen, component and every important element:
+- Bounds, anchor, alignment, padding, safe area and responsive behaviour.
+- Text meaning, spelling, size, contrast, wrapping, truncation and localisation.
+- Icon silhouette, semantics, stroke family, optical size and fallback.
+- Layering, overlap, transparency, clipping and hit testing.
+- Idle, focus, pressed, selected, disabled, loading, pending, empty, error and success states.
+- Input parity, focus movement, back/cancel and return context.
+- Motion origin, duration, easing, property owner, interruption and reduced-motion behaviour.
+- Asset quality, resolution, transparency, crop, source, licence and availability.
+- Code/data owner, API compatibility, server trust, lifecycle and runtime risk.
 
-Create a compact, semantic system before styling multiple screens:
-- **Colour roles:** background, raised surface, text, muted text, accent, focus, success, warning, danger, disabled and overlays. Encode meaning consistently.
-- **Typography:** limited type families/weights; a readable scale; line-height; hierarchy; number/tabular treatment; wrapping and truncation rules.
-- **Spacing:** a repeatable base scale and layout grid; align edges and baselines.
-- **Shape:** a small radius vocabulary, consistent strokes and icon geometry.
-- **Depth:** defined elevation/layer levels; avoid stacking shadow, blur and stroke without reason.
-- **Motion:** interaction response, state transition and major transition roles; coordinate with Motion & Feedback.
-- **Assets:** icon family, image treatment, crop rules, rarity marks and fallback behaviour.
+Do not turn tiny pixel differences into defects without an objective or user impact. Do not declare an entire screen successful because its hero panel is polished.
 
-Tokens express roles rather than arbitrary one-off colours. Define theme variants only when the game needs them. Validate text/background pairs in their real composited state; translucent surfaces must be judged over gameplay backgrounds too.
+## 5. Judge with every relevant perspective
 
-## 5. Composition, hierarchy and content
+- **Player/new user:** understands the task and next action quickly; cost and status are truthful; can recover.
+- **Experienced player:** repeated actions remain fast and unobtrusive.
+- **Designer:** hierarchy, geometry, type, icon grammar, contrast and material belong to this game.
+- **Animator:** state changes are meaningful; motion does not obscure content or desynchronise input.
+- **Developer:** hierarchy/data contracts are buildable using project conventions.
+- **Maintainer:** shared changes are consistent, discoverable and reversible.
+- **Accessibility reviewer:** important actions remain perceivable and operable with intended inputs/preferences.
 
-Use one clear focal point per screen or region. Group related controls, establish intentional reading order and protect negative space. Make the primary action identifiable without making secondary actions invisible. Use alignment and consistent spacing before decorative separators.
+Use ../../library/DECISION-ENGINE.md to resolve conflicts. Security, truthful state, task completion and preservation outrank decoration.
 
-Typography must work at actual device size. Design for long names, large numbers, translated text, dynamic content and missing data. Prefer concise, game-authentic language. Never fabricate player stats, prices, currencies, loot, odds, inventory, timers or progress to make a mock-up look complete. Mark illustrative data clearly in prototypes and replace it with real data before shipping.
+## 6. Composition and content quality
 
-Icons must have stable semantic meaning, consistent family/stroke/optical size and recognisable silhouettes. Use labels for ambiguous or consequential actions. Never ship emoji or placeholder glyphs as final production icons unless the game's established art direction explicitly uses them.
+Make one dominant focal point per screen/region. Use alignment, spacing and grouping before decorative separators. Negative space must look intentional and support grouping; do not fill it with generic badges or filler copy. Text hierarchy must work at native render size, not a zoomed mock-up. Test long player names, large values, localisation growth, missing images and extreme values.
 
-## 6. Responsive and inclusive design
+Use coherent icon families; label ambiguous or consequential actions. Status must not rely on colour alone. Do not solve weak composition with extra glow, blur, gradients, shadows, particles or borders. Never ship placeholder content, misspellings, fake logos or fabricated game data.
 
-Responsive means recomposing hierarchy for available space, not shrinking a desktop canvas. Define compact, regular and expanded behaviour from parent/viewport constraints—not device brand assumptions. Decide what reflows, collapses, moves into detail views or becomes contextual.
+## 7. Responsive and inclusive design
 
-Respect ScreenGui safe areas, Roblox core UI insets, notches, touch-control zones, thumb reach, keyboard/gamepad focus and supported orientations. Every core action needs an appropriate path for the target input modes. Use more than colour to communicate status; maintain readable contrast, text scaling, focus visibility, clear labels and a reduced-motion option.
+Recompose at compact sizes instead of scaling down a desktop canvas. Decide what wraps, collapses, moves to details or changes order. Coordinate layout ownership with Engineering. Choose ScreenInsets deliberately: CoreUISafeInsets for important interactive UI; DeviceSafeInsets only when Core UI overlap is intentional and handled; None for deliberate edge-to-edge content, usually noninteractive backgrounds. Test notches, topbar, touch-control zones, gamepad focus, supported orientations and text expansion.
 
-Test long/localised strings, large UI scale, narrow/wide aspect ratios, portrait/landscape where supported and gameplay overlap. Do not claim device compatibility from a design mock-up.
+Respect GuiService player preferences and adapt to PreferredTextSize, PreferredTransparency and ReducedMotionEnabled. TextScaled labels do not respond to PreferredTextSize; do not use TextScaled as a universal solution. Treat 44–48 logical-pixel-equivalent touch targets as an initial heuristic, not a guarantee; validate on target emulators/hardware.
 
-## 7. Asset direction and rights
+## 8. Asset database and good/bad examples
 
-Choose assets by silhouette, purpose, tone, scale, legibility and compatibility—not search ranking or volume. Prefer one coherent icon/illustration family. Inspect original files, resolution, transparency, crop and actual in-game size.
+Search ../../assets/ASSET-DATABASE.json by category, tags, format, style and use case. This is a searchable provenance index, not a local asset bundle or licence grant. Recheck the individual source and licence before shipping. Record creator, source URL, exact licence/version, evidence URL, attribution, permission/Roblox ownership, usage restrictions and fallback. Never assume “free” means commercial use or that Creator Store visibility permits redistribution.
 
-For every external asset verify creator, original source, exact licence/version, attribution, redistribution, derivative and commercial-use terms. Roblox Creator Store access does not automatically grant rights to redistribute source files outside Roblox; asset privacy and permission rules also matter. Record the source and Roblox asset ID. Maintain a usable fallback for missing, moderated or unavailable content.
+Use ../../library/GOOD-BAD-PATTERN-DATABASE.md to diagnose GUI-01..12, UX-01..12 and MOT-01..10. For every finding provide exact screen/state, evidence, player impact, cause or labelled hypothesis, smallest repair and retest. Do not copy its examples as ready-made templates.
 
-Do not use unlicensed fan art, copied game UI, scraped images, fake logos or “free” assets with unclear terms. A generated asset is not automatically good or bad: judge visual fit, technical quality and rights.
+## 9. Concrete quality examples
 
-## 8. Design handoff
+**Bad direction:** “Make the island cards pop with gold borders, gradients and glow.” It has no player problem, game identity or measurable acceptance.
 
-Give Engineering a screen map, player journeys, design tokens, component specs, state inventory, responsive rules, asset provenance and acceptance criteria. Include what must not change. Give QA matched reference states and important edge cases.
+**Good direction:** “At 1280×720 the selected island and idle islands have the same border contrast. Add one persistent selected marker, retain current navigation, and verify keyboard/gamepad focus plus the 16:9 and 4:3 layouts.”
 
-Reject a design that looks impressive in isolation but obscures gameplay, hides costs, misleads about success, breaks navigation, excludes an input method or cannot be implemented within the project's architecture. A restrained improvement that preserves a good experience is preferable to a flashy regression.
+~~~lua
+-- BAD: a presentation change with no defined state or player feedback.
+for _, button in ipairs(buttons) do
+    button.BackgroundColor3 = Color3.fromRGB(255, 190, 40)
+end
+
+-- GOOD: semantic selected state comes from the real selection model.
+local function renderSelection(button: GuiButton, selected: boolean)
+    button:SetAttribute("Selected", selected)
+    button.BackgroundColor3 = if selected then SELECTED_SURFACE else IDLE_SURFACE
+    button:SetAttribute("SelectionLabel", if selected then "Selected" else "Not selected")
+end
+~~~
+
+The example illustrates semantic state, not a complete component API; Engineering owns the actual data contract and localisation.
+
+## 10. Handoff
+
+Give Engineering screen map, journey, visual thesis, hierarchy, tokens, content/data contracts, states, responsive behaviour, focus/input, asset provenance and binary acceptance criteria. State what must not change. Keep artefacts proportional to risk; a one-line polish does not need a large specification.

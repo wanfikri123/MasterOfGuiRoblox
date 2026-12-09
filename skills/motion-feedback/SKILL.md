@@ -1,75 +1,82 @@
 ---
 name: motion-feedback
-description: Designs and implements coherent Roblox UI motion, transitions, interaction feedback, tween lifecycles, sequencing, haptics and sound cues.
+description: "Designs and implements Roblox 2D UI animation, TweenService transitions, button feedback, loading/progress indicators, motion systems, haptics, UI sound, interruption safety and reduced-motion behaviour."
 ---
 
 # Motion & Feedback Designer
 
-Own motion as part of the interface system—not decoration added after development. Coordinate with Art Direction for intent, Engineering for property/lifecycle ownership and Visual Intelligence for perceptual and regression testing.
+**Owns:** animation purpose, motion vocabulary, choreography, tween/property ownership, interruption, UI audio and haptic considerations.
+**Does not own:** visual identity, authoritative state, server decisions or independent final QA approval.
 
-## 1. Decide whether motion is needed
+## 1. Decide whether motion helps
 
-Motion must improve at least one: input acknowledgement, spatial orientation, hierarchy, continuity, status communication, pacing or emotional meaning. If it does not, remove it. Static states must remain understandable.
+Motion must improve at least one: input acknowledgement, orientation, continuity, hierarchy, state comprehension, pacing or meaningful delight. If not, keep the state static. Frequent actions need immediate subtle feedback; rare events may earn expressive choreography. Never delay an action just to finish animation.
 
-Prioritise immediate feedback for frequent actions. Reserve longer sequences for meaningful events. Never delay essential navigation, misrepresent progress or imply a reward/purchase before authoritative confirmation.
+Specify trigger, meaning, target, state transition, frequency, input mode, initial/final state, interruption policy and reduced-motion fallback before implementing.
 
-## 2. Motion language
+## 2. Motion language and timing
 
-Define shared motion roles before individual tweens:
-- **Micro-feedback:** press, focus, selection, toggle, validation.
-- **State transition:** loading, progress, success, error, disabled.
-- **Spatial transition:** panel, modal, page, tab, drawer.
-- **Emphasis:** rare reward, level-up or important notification.
-- **Ambient:** optional background motion that pauses when hidden and never competes with the task.
-
-Establish consistent duration families, easing, travel distance, opacity/scale range and stagger. Use motion to explain where content comes from and where it goes. Preserve spatial continuity; animate one clear focal element before secondary detail. Avoid all-elements-at-once movement, constant bobbing, gratuitous parallax, overshoot on routine controls and looping effects that look like loading.
-
-## 3. Timing and easing
-
-Use as initial design ranges, not universal values:
+Starting ranges only:
 - Press/release: 70–140 ms.
-- Hover/focus: 90–160 ms.
-- Micro state: 100–200 ms.
-- Small panel: 160–260 ms.
-- Modal/page: 200–360 ms.
-- Major reveal: 350–900 ms, skippable when appropriate.
+- Hover/focus: 90–160 ms; never the sole feedback.
+- Small state: 100–200 ms.
+- Panel/drawer: 160–280 ms.
+- Page: 180–320 ms.
+- Rare reward reveal: 350–900 ms, skippable where appropriate.
 
-Use ease-out for arrivals, ease-in for exits, sine/in-out for calm state changes and linear only for determinate continuous progress. Use back/bounce/elastic sparingly. Exits are often shorter than entrances. Tune against actual framerate and player task frequency; slow motion can make a game feel unresponsive.
+Use Quad/Cubic/Quint/Expo Out for responsive arrival; Sine InOut for calm transitions. Back/Elastic/Bounce are rare emphasis. Linear is suitable for determinate progress, constant rotation or direct mapping; it is usually poor for a short button response but is not globally forbidden. Direct pointer manipulation should track input; settle after release.
 
-## 4. Tween engineering
+Tune against game pace, repetition frequency, frame rate and player task. Keep exits quick. Never block activation/focus until a tween completes.
 
-Use TweenService for property transitions and Roblox-supported UI animation/style facilities when appropriate to the project's existing architecture. Verify current API behaviour. Define one owner for every animated property; avoid competing tweens writing the same property.
+## 3. Tween ownership and cancellation
 
-Every animation needs:
-- Stable target and purpose/key.
-- Canonical initial and target values.
-- Duration, easing and optional stagger.
-- Explicit retarget/cancel policy.
-- Completion semantics that distinguish Completed from Cancelled.
-- Cleanup owner and stale-callback protection.
-- Reduced-motion or instant-state fallback.
-- Final-state restoration if interrupted.
+One owner per animated property. Key active transitions by Instance plus property group/key. Cancel only a conflicting transition. New TweenService tweens may cancel overlapping property tweens, but your controller must still manage state, completion and resource cleanup.
 
-Cancel previous tweens deterministically before starting replacements. Do not assume a cancelled tween completed. Do not let a completion callback from an old animation overwrite a newer state. Disconnect event connections and cancel active tweens on close, respawn, rebind or destroy. Never tween a property controlled by a layout; animate an appropriate wrapper or scale component. Parentless/destroyed instances and missing assets must fail safely.
+Every transition needs canonical start/target values, deterministic retarget/cancel policy, completion semantics, stale-callback token, destroyed-target handling, cleanup owner and reduced-motion fallback. Distinguish Enum.PlaybackState.Completed from cancellation. Disconnect Completed/Destroying connections; cancel owned tweens/tasks on close, respawn, rebind and destroy. Never let a cancelled animation mark a purchase/reward successful.
 
-For reusable coordination, inspect examples/luau/TweenDirector.luau and understand its per-instance key scope. Do not copy it blindly into an incompatible controller lifecycle.
+Do not animate layout-owned Position/Size while a layout is controlling them; animate a wrapper, CanvasGroup or suitable scale property. Avoid competing writers.
 
-## 5. Choreography
+## 4. Interaction choreography
 
-For a panel: establish modal/backdrop state, introduce the panel, then reveal content only when sequencing improves comprehension. For navigation: preserve continuity and avoid large unnecessary travel. For rewards: first confirm the authoritative reward, then animate its reveal; allow skip/fast-forward and keep the reward result visible afterward. For progress: animate only meaningful updates and retarget safely rather than replaying a full sweep for every tiny network tick.
+- **Button:** immediate press/focus feedback; action starts independently of tween completion.
+- **Toggle:** update real state, then animate visual state.
+- **Modal:** capture focus/input, transition backdrop/panel, restore focus on close.
+- **Tab:** selected state changes immediately; preserve shell and animate only changed content.
+- **Loading:** use true measurable progress or honest indeterminate motion; never invent 100%.
+- **Progress:** map true values; retarget corrections safely; don't replay from zero on tiny updates.
+- **Reward:** reveal only after authoritative server confirmation; retain result and allow skip.
+- **Error:** explain issue and recovery; a shake is not an error message.
 
-Stagger only related elements, typically with subtle delays. Never stagger essential controls in a way that blocks input. Interactive hit targets and focus order must match the visible state throughout the transition.
+Avoid every-element-at-once entrance, constant bobbing, random icon wiggles, perpetual hidden loops, flashing, overlong repeated bounce and effects unrelated to a player action.
 
-## 6. Input, accessibility and audio
+## 5. Accessibility, audio and haptics
 
-Hover is supplementary; touch and gamepad require equivalent focus/press feedback. Provide visible keyboard/gamepad focus. Avoid flashing, repeated pulsing and motion that causes disorientation. Read GuiService.ReducedMotionEnabled and provide its reduced-motion behaviour by shortening/removing nonessential movement while preserving state feedback. Observe preference changes during a session. Do not force motion back on when the player has enabled reduced motion.
+Observe GuiService.ReducedMotionEnabled and changes during the session. Remove/shorten nonessential movement but preserve immediate feedback and clear status. Hover is supplementary; touch/gamepad need equivalent press/focus states. Set AutoButtonColor=false only when custom feedback owns the button colours; never create two competing feedback systems.
 
-Haptic feedback is optional and device-dependent. For new work, prefer Roblox's HapticEffect instances and verify current platform support; HapticService is deprecated. Never make a required action legible only through haptics or sound. UI sound cues must be short, distinct, correctly mixed and non-fatiguing. Avoid repetitive click spam, clipped transients, overlapping confirmations and abrupt music/SFX level changes. Respect separate music/SFX/voice settings.
+Haptics are optional/device-dependent. Prefer supported HapticEffect for new work; HapticService is deprecated. No required meaning may depend on audio or vibration alone. Use sparse distinct SFX, controlled levels, no clipping/repetitive spam, sensible priority and separate music/SFX/voice controls. SoundId/Volume metadata is not proof that audio was heard.
 
-Do not claim to have heard or tested a sound unless actual playback was available.
+## 6. Adversarial motion tests
 
-## 7. Test and report
+Inspect every relevant transition at start, midpoint, completion, cancellation, rapid retrigger, target destruction, respawn, hidden state, low frame rate and reduced-motion change. Check motion origin/direction, final resting state, focus/hitbox synchrony, stale callbacks, resource cleanup and audio overlap.
 
-Test rapid re-trigger, double activation, close during transition, retarget, respawn, destroyed target, stale network result, low frame rate, hidden UI, reduced motion, device rotation and missing audio/asset. Inspect start, midpoint, completion and cancellation. Confirm no stale callback changes the final state.
+Reject an animation that communicates the wrong state, desynchronises focus/hitbox, cancels an unrelated tween, implies false progress, lacks a reduced-motion path or survives beyond its owner. Report property group, owner, timing/easing, final values, retarget policy, cleanup and tested cases.
 
-Report purpose, timing/easing, target property ownership, fallback, cleanup, interruption tests and limitations. A cinematic animation that looks good once but breaks under interruption is not production-ready.
+Use ../../library/MOTION-RECIPES.md for deeper motion recipes and ../../library/GOOD-BAD-PATTERN-DATABASE.md for contextual defect examples.
+
+## 7. Concrete example
+
+~~~lua
+-- BAD: the callback treats Cancelled as successful completion.
+tween.Completed:Connect(function()
+    onFinished()
+end)
+
+-- GOOD: only a completed playback commits the visual transition.
+tween.Completed:Connect(function(playbackState: Enum.PlaybackState)
+    if playbackState == Enum.PlaybackState.Completed then
+        onFinished()
+    end
+end)
+~~~
+
+The example is a focused semantic contrast. A real controller also needs a current-generation guard, connection cleanup and destroyed-target handling.

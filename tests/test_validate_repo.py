@@ -6,86 +6,143 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from scripts.lint_roblox_ui import lint_source, mask_comments_and_strings
 from scripts.validate_repo import (
-    scan_luau_source,
-    validate_accessibility_api_guidance,
-    validate_asset_registry,
-    validate_design_system,
+    validate_asset_database,
+    validate_json_files,
+    validate_linter_example,
+    validate_markdown_links,
+    validate_pattern_database,
     validate_quality_rubric,
     validate_repository,
+    validate_review_template,
     validate_skill_set,
+    validate_studio_catalog,
     validate_tween_example,
 )
 
 
-class LuauScannerTests(unittest.TestCase):
-    def test_dynamic_loader_is_blocked(self):
-        errors, _ = scan_luau_source("local run = loadstring(source)")
-        self.assertIn("dynamic code execution (loadstring)", errors)
+class LinterTests(unittest.TestCase):
+    def codes(self, source, path="ui/Panel.luau"):
+        return {item.code for item in lint_source(source, path)}
+
+    def test_missing_strict_is_blocking(self):
+        self.assertIn("UI001", self.codes("local gui = Instance.new('ScreenGui')"))
+
+    def test_strict_header_passes(self):
+        self.assertNotIn("UI001", self.codes("--!strict\nlocal gui: ScreenGui"))
+
+    def test_server_screen_gui_tween_is_flagged(self):
+        src = "--!strict\nlocal TweenService = game:GetService('TweenService')\nlocal ui: ScreenGui\nTweenService:Create(ui, info, {Enabled = true})"
+        self.assertIn("UI002", self.codes(src, "ServerScriptService/Screen.server.luau"))
+
+    def test_server_world_tween_is_allowed(self):
+        src = "--!strict\nlocal TweenService = game:GetService('TweenService')\nTweenService:Create(workspace.Part, info, {Transparency = 1})"
+        self.assertNotIn("UI002", self.codes(src, "ServerScriptService/World.server.luau"))
+
+    def test_global_wait_is_flagged(self):
+        self.assertIn("UI003", self.codes("--!strict\nwait(1)\nlocal ui: ScreenGui"))
+
+    def test_task_wait_is_not_flagged(self):
+        self.assertNotIn("UI003", self.codes("--!strict\ntask.wait(1)\nlocal ui: ScreenGui"))
+
+    def test_unbounded_loop_is_flagged(self):
+        self.assertIn("UI004", self.codes("--!strict\nwhile true do\n    update()\nend"))
+
+    def test_yielding_loop_is_not_flagged(self):
+        self.assertNotIn("UI004", self.codes("--!strict\nwhile true do\n    task.wait(0.1)\nend"))
+
+    def test_break_loop_is_not_flagged(self):
+        self.assertNotIn("UI004", self.codes("--!strict\nwhile true do\n    if done then break end\nend"))
+
+    def test_canvas_group_loop_is_reviewed(self):
+        self.assertIn("UI005", self.codes("--!strict\nfor _, item in items do\n    local group = Instance.new('CanvasGroup')\nend"))
+
+    def test_canvas_group_outside_loop_is_not_flagged(self):
+        self.assertNotIn("UI005", self.codes("--!strict\nlocal group = Instance.new('CanvasGroup')\nfor _, item in items do\n    use(group)\nend"))
+
+    def test_unowned_tween_is_reviewed(self):
+        self.assertIn("UI006", self.codes("--!strict\nTweenService:Create(frame, info, {Transparency = 1})"))
+
+    def test_tween_with_cancel_is_not_reviewed(self):
+        self.assertNotIn("UI006", self.codes("--!strict\nlocal tween = TweenService:Create(frame, info, {})\ntween:Cancel()"))
+
+    def test_unowned_connection_is_reviewed(self):
+        self.assertIn("UI007", self.codes("--!strict\nbutton.Activated:Connect(function() end)"))
+
+    def test_connection_with_disconnect_is_not_reviewed(self):
+        self.assertNotIn("UI007", self.codes("--!strict\nlocal c = button.Activated:Connect(function() end)\nc:Disconnect()"))
+
+    def test_custom_button_tween_requires_explicit_feedback_owner(self):
+        src = "--!strict\nlocal button: TextButton\nTweenService:Create(button, info, {BackgroundColor3 = Color3.new(1, 1, 1)})"
+        self.assertIn("UI008", self.codes(src))
+
+    def test_auto_button_color_false_resolves_review(self):
+        src = "--!strict\nlocal button: TextButton\nbutton.AutoButtonColor = false\nTweenService:Create(button, info, {BackgroundColor3 = Color3.new(1, 1, 1)})"
+        self.assertNotIn("UI008", self.codes(src))
+
+    def test_dynamic_loader_is_blocking(self):
+        self.assertIn("SEC001", self.codes("--!strict\nloadstring(payload)"))
 
     def test_comments_and_strings_do_not_trigger(self):
-        source = '''
--- loadstring(source)
-local note = "require(123456) and HttpService:GetAsync(url)"
---[=[ InsertService:LoadAsset(123456) ]=]
-'''
-        errors, warnings = scan_luau_source(source)
+        source = """--!strict
+-- wait(1) while true do loadstring(source) end
+local note = "Instance.new('CanvasGroup') wait(1)"
+local data = [==[ loadstring(source) ]==]
+local label: TextLabel
+"""
+        codes = self.codes(source)
+        self.assertNotIn("UI003", codes)
+        self.assertNotIn("UI004", codes)
+        self.assertNotIn("SEC001", codes)
+        self.assertNotIn("UI005", codes)
+
+    def test_masking_preserves_line_count(self):
+        source = """local a = "one
+two"
+-- comment
+local b = 2"""
+        masked = mask_comments_and_strings(source)
+        self.assertEqual(masked.count("\n"), source.count("\n"))
+
+    def test_bundled_tween_director_has_no_blocking_findings(self):
+        source = (ROOT / "examples/luau/TweenDirector.luau").read_text(encoding="utf-8")
+        findings = lint_source(source, "examples/luau/TweenDirector.luau")
+        self.assertFalse([item for item in findings if item.severity in ("P0", "P1")])
+
+
+class RepositoryContractTests(unittest.TestCase):
+    def assert_clean(self, validator, *args):
+        errors = []
+        validator(*args, errors)
         self.assertEqual(errors, [])
-        self.assertEqual(warnings, [])
 
-    def test_long_string_does_not_trigger(self):
-        source = 'local note = [==[ loadstring(source) ]==]'
-        errors, warnings = scan_luau_source(source)
-        self.assertEqual(errors, [])
-        self.assertEqual(warnings, [])
-
-    def test_numeric_require_requires_manual_review(self):
-        errors, warnings = scan_luau_source("local module = require(123456)")
-        self.assertEqual(errors, [])
-        self.assertIn("numeric asset/module require", warnings)
-
-    def test_http_request_requires_manual_review(self):
-        errors, warnings = scan_luau_source("HttpService:RequestAsync(requestOptions)")
-        self.assertEqual(errors, [])
-        self.assertIn("outbound HTTP request", warnings)
-
-    def test_normal_module_path_is_not_flagged(self):
-        errors, warnings = scan_luau_source(
-            "local TweenDirector = require(script.Parent.TweenDirector)"
-        )
-        self.assertEqual(errors, [])
-        self.assertEqual(warnings, [])
-
-
-class ProductionContractTests(unittest.TestCase):
-    def test_exact_five_skill_architecture(self):
+    def test_exact_five_skill_architecture_and_budgets(self):
         errors = []
         validate_skill_set(ROOT, errors)
         self.assertEqual(errors, [])
 
-    def test_quality_score_is_valid_and_total_is_one_hundred(self):
-        errors = []
-        validate_quality_rubric(ROOT, errors)
-        self.assertEqual(errors, [])
+    def test_canonical_rubric_totals_one_hundred(self):
+        self.assert_clean(validate_quality_rubric, ROOT)
 
-    def test_design_system_json_and_semantic_tokens(self):
-        errors = []
-        validate_design_system(ROOT, errors)
-        self.assertEqual(errors, [])
+    def test_asset_database_has_provenance(self):
+        self.assert_clean(validate_asset_database, ROOT)
 
-    def test_asset_registry_has_provenance_fields(self):
-        errors = []
-        validate_asset_registry(ROOT, errors)
-        self.assertEqual(errors, [])
+    def test_good_bad_pattern_database_is_searchable(self):
+        self.assert_clean(validate_pattern_database, ROOT)
 
-    def test_current_accessibility_preferences_and_haptics_are_documented(self):
-        errors = []
-        validate_accessibility_api_guidance(ROOT, errors)
-        self.assertEqual(errors, [])
+    def test_studio_tool_catalog_covers_key_panels_and_test_modes(self):
+        self.assert_clean(validate_studio_catalog, ROOT)
 
-    def test_tween_example_exposes_lifecycle_contract(self):
+    def test_review_template_uses_five_persona_contract(self):
+        self.assert_clean(validate_review_template, ROOT)
+
+    def test_tween_director_lifecycle_contract(self):
+        self.assert_clean(validate_tween_example, ROOT)
+
+    def test_json_files_parse(self):
         errors = []
-        validate_tween_example(ROOT, errors)
+        validate_json_files(ROOT, errors)
         self.assertEqual(errors, [])
 
     def test_full_repository_validator_passes(self):
@@ -99,15 +156,17 @@ class ProductionContractTests(unittest.TestCase):
             root = temp_root / "repo"
             docs = root / "docs"
             docs.mkdir(parents=True)
-            outside = temp_root / "outside.tmp"
-            outside.write_text("x", encoding="utf-8")
-            (docs / "guide.md").write_text(
-                "[escape](../../outside.tmp)", encoding="utf-8"
-            )
-            from scripts.validate_repo import validate_markdown_links
+            outside = temp_root / "outside.txt"
+            outside.write_text("private", encoding="utf-8")
+            (docs / "guide.md").write_text("[escape](../../outside.txt)", encoding="utf-8")
             errors = []
             validate_markdown_links(root, errors)
-            self.assertTrue(any("escapes repository" in e for e in errors))
+            self.assertTrue(any("escapes repository" in item for item in errors))
+
+    def test_bundled_example_runs_through_ui_linter(self):
+        errors, warnings = [], []
+        validate_linter_example(ROOT, errors, warnings)
+        self.assertEqual(errors, [])
 
 
 if __name__ == "__main__":

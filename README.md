@@ -1,156 +1,182 @@
-# MasterOfGuiRoblox
+# MasterOfGuiRoblox V3.0.0
 
-**Five-role production system for Roblox UI/UX, Luau engineering, motion, perception and regression QA.**
+**A five-role production skill system for Roblox 2D GUI, UX, motion, Luau engineering and adversarial QA.**
 
-**Version: 2.5.0**
+Version 3.0.0 upgrades the skill system from broad instruction files into a portable, progressively loaded production workflow. It adds tool discovery, Roblox Studio operation catalogues, a structured asset/provenance database, searchable good/bad quality patterns, five adversarial judges, a bounded repair loop, a Python UI linter and platform-aware installation.
 
-MasterOfGuiRoblox is an agent skill system for building and improving real Roblox interfaces without replacing working game behaviour with generic redesigns. It routes design, code, animation and independent QA to separate specialists, with shared production contracts and evidence-based acceptance.
+## What this system does
 
-## The five skills
+The system guides an agent to inspect the existing experience, preserve what works, make evidence-backed decisions, implement real Roblox UI, and test the actual result. It is not a promise that any model can autonomously control every Studio feature or produce error-free games.
 
-| Skill | Responsibility |
+### Five skill roles
+
+| Skill ID | Responsibility |
 |---|---|
-| [Master Operator](SKILL.md) | Scope, tools, authority, baseline, backups, orchestration, rollback and delivery |
-| [UI Art Director](skills/ui-art-direction/SKILL.md) | Player journeys, information architecture, visual identity, design systems, content and asset direction |
-| [Roblox UI Engineer](skills/roblox-ui-engineering/SKILL.md) | Roblox DataModel, Luau, component/state architecture, input, security and runtime performance |
-| [Motion & Feedback Designer](skills/motion-feedback/SKILL.md) | Motion language, transitions, tween lifecycle, input feedback, UI audio and interruption |
-| [Visual Intelligence & QA](skills/visual-intelligence/SKILL.md) | Whole-game inventory, visual/code review, interaction/device tests, anti-slop and no-regression acceptance |
+| **master-of-gui-roblox** | Tool pre-flight, scope, intent routing, safety, backups, sequencing, rollback and handoff |
+| **ui-art-direction** | Player journeys, UX, visual thesis, hierarchy, design tokens, responsive design and assets |
+| **roblox-ui-engineering** | Roblox DataModel, ScreenGui/layout, Luau, input/focus, state, security, lifecycle and performance |
+| **motion-feedback** | 2D motion intent, TweenService ownership, interruption, accessibility, audio and haptics |
+| **visual-intelligence** | Evidence-first QA, five adversarial judges, defects, regressions and acceptance |
 
-The five slots have distinct responsibilities. Do not load all five for every task. Master Operator routes only the specialists needed.
+There are exactly five skill entry files. Shared material is loaded only when needed.
 
-## Production principles
+## Install
 
-1. **Preserve before improving.** Record working screens and journeys, retain a known-good snapshot, and compare before/after under matched conditions.
-2. **Real functionality over screenshots.** Every visible control must perform its actual action and reflect authoritative state.
-3. **Design for the game.** Art direction must fit the genre, identity and player task; avoid generic templates and decorative noise.
-4. **Server truth.** Client UI can request actions, not authorise purchases, currency, inventory, rewards or permissions.
-5. **Motion has a job.** Animation must clarify feedback, hierarchy, orientation or emotion, and survive interruption/destruction.
-6. **Independent QA.** The builder does not approve its own unverified work. P0/P1, failed hard gates or regressions block acceptance.
-7. **Evidence before claims.** Source review, static checks, Studio runtime, visual captures, device tests and audio listening are separate evidence.
+Python 3.11 or newer is required. The installer uses the Python standard library only.
 
-## Repository map
+### OpenCode — global installation (recommended for reuse)
 
-```text
-MasterOfGuiRoblox/
-├── SKILL.md
-├── VERSION
-├── skills/
-│   ├── ui-art-direction/SKILL.md
-│   ├── roblox-ui-engineering/SKILL.md
-│   ├── motion-feedback/SKILL.md
-│   └── visual-intelligence/SKILL.md
-├── library/
-│   ├── WORKFLOW-AND-HANDOFF.md
-│   ├── DESIGN-SYSTEMS.md
-│   ├── STATE-AND-DATA-PATTERNS.md
-│   ├── ROBLOX-UI-ENGINEERING.md
-│   ├── UX-PATTERNS.md
-│   ├── MOTION-RECIPES.md
-│   ├── ACCESSIBILITY-AND-LOCALISATION.md
-│   ├── PERCEPTION-QA.md
-│   ├── PRODUCTION-QUALITY-GATES.md
-│   └── SECURITY-AND-RECOVERY.md
-├── assets/
-│   ├── ASSET-LIBRARY.md
-│   ├── ASSET-REGISTRY.json
-│   └── ICON-MAP.md
-├── references/
-│   ├── REFERENCES.md
-│   └── GUI-VISION-LAB.md
-├── templates/
-│   ├── DESIGN-SYSTEM.json
-│   ├── COMPONENT-SPEC.md
-│   ├── SCREEN-REVIEW.md
-│   ├── UI-ARCHITECTURE-SPEC.md
-│   └── TEST-PLAN.md
-├── examples/luau/TweenDirector.luau
-├── scripts/validate_repo.py
-├── tests/test_validate_repo.py
-└── releases/v2.5.0.md
-```
+From the cloned repository root:
 
-## Installation
+~~~powershell
+python scripts/install_skills.py --target opencode --scope global
+~~~
 
-### Clone the release
+Or in a shell with Python 3:
 
-```bash
-git clone --branch v2.5.0 --depth 1 https://github.com/wanfikri123/MasterOfGuiRoblox.git
-```
+~~~bash
+python3 scripts/install_skills.py --target opencode --scope global
+~~~
 
-For the latest maintained V2.5.0 line, use the main branch:
+### OpenCode — this project only
 
-```bash
-git clone --branch main --depth 1 https://github.com/wanfikri123/MasterOfGuiRoblox.git
-```
+~~~powershell
+python scripts/install_skills.py --target opencode --scope project --project-root .
+~~~
 
-### Register all five skills
+OpenCode project skills are installed under **.opencode/skills/skill-id/SKILL.md**; global skills are installed under **~/.config/opencode/skills/skill-id/SKILL.md**. Restart OpenCode and check its available skills list. Use **@master-of-gui-roblox** to explicitly invoke the master skill when needed.
 
-Your AI platform must support Markdown skill/instruction files and allow the master skill to load its specialists and local references. Register these five files using the platform's supported convention:
+### Other Agent Skills hosts
 
-- `SKILL.md`
-- `skills/ui-art-direction/SKILL.md`
-- `skills/roblox-ui-engineering/SKILL.md`
-- `skills/motion-feedback/SKILL.md`
-- `skills/visual-intelligence/SKILL.md`
+The installer also supports these target directories. Confirm the current host version and configured discovery paths before global use.
 
-Keep the shared `library/`, `assets/`, `references/`, `templates/` and `examples/` directories available beside the root skill. If the platform requires separate skill folders, install each file accordingly while preserving its access to the shared resources.
+| Target | Project skills directory | Global skills directory |
+|---|---|---|
+| OpenCode | .opencode/skills/ | ~/.config/opencode/skills/ |
+| Claude Code | .claude/skills/ | ~/.claude/skills/ |
+| Cursor | .cursor/skills/ | ~/.cursor/skills/ |
+| Windsurf | .windsurf/skills/ | ~/.codeium/windsurf/skills/ |
+| Cline | .cline/skills/ | ~/.cline/skills/ |
 
-### Connect Roblox Studio
+Example for Cursor:
 
-Connect an authorised Roblox Studio integration (MCP, plugin/automation bridge, CLI or supported project filesystem tooling). This repository supplies instructions and examples; it does not install Studio integrations or grant account permissions.
+~~~powershell
+python scripts/install_skills.py --target cursor --scope project --project-root .
+~~~
 
-The agent must inspect its actual tool capabilities. Screenshot, device-emulation, audio playback, filesystem and Studio runtime access cannot be assumed.
+### Updating an existing installation
 
-### Activation prompt
+The installer refuses to overwrite existing files by default. To replace them, use **--force**; every overwritten file receives a timestamped backup. Preview paths first with **--dry-run**.
 
-```text
-Read and activate MasterOfGuiRoblox V2.5.0.
+~~~powershell
+python scripts/install_skills.py --target opencode --scope global --dry-run
+python scripts/install_skills.py --target opencode --scope global --force
+~~~
 
-Use SKILL.md as the operating contract.
-Route UI/UX design to UI Art Director.
-Route Roblox implementation and Luau to Roblox UI Engineer.
-Route transitions and interface feedback to Motion & Feedback Designer.
-Use Visual Intelligence & QA as an independent reviewer.
+The installer places five separate skill folders in the host's skills directory and shared **library**, **references**, **assets**, **templates**, **examples** and **scripts** folders beside the skills root. Skill paths are rewritten to resolve from each installed skill directory. It does not install Roblox Studio, grant plugin permissions, add MCP tools or connect a Studio session.
 
-Inspect the available Studio tools and use only real capabilities.
-Preserve existing working features and visual identity.
-Establish a baseline and verified snapshot before editing.
-Build actual functional UI, not a mock-up or disconnected code.
-Test client/server behaviour, target inputs and regressions where tools allow.
-Do not claim tests, screenshots, audio or success that were not verified.
-Load only the relevant libraries and references for the task.
-```
+## Connect Roblox Studio
 
-## Validation
+Connect an authorised Studio integration: MCP server, plugin/automation bridge, project filesystem or other supported tooling. Then ask the agent to inspect its actual tool list and schemas. Do not treat a catalogue entry as proof that the active connection exposes that capability.
 
-With Python 3.11+:
+Use **references/STUDIO-TOOL-CATALOG.md** to understand:
+- Ribbon tabs: Home, Model, Avatar, UI, Script and Plugins.
+- Explorer, Properties, Viewport, Toolbox, Asset Manager, Output, Script Analysis, Command Bar and debugger.
+- Developer Console, MicroProfiler, Device Emulator and test modes.
+- Test, Test Here, Run, Client/Server, Server & Clients, VirtualInput and Studio-only programmatic testing services.
+- Safe call ordering and identity verification when several Studio windows are open.
 
-```bash
+For LOBBY, JAPAN DIMENSION and NETHER DIMENSION, the agent must enumerate live Studio windows and verify each PlaceId, UniverseId, local file and expected hierarchy before editing. Window order or focus is not proof of place identity.
+
+## How the agent works
+
+1. Discover capabilities and exact tool schemas.
+2. Route the request to only the relevant specialist(s).
+3. Inspect the game and reproduce the current player journey.
+4. Capture a matched baseline and verify a backup/restore path.
+5. Make the smallest justified change.
+6. Run the static linter and available compiler/Studio checks.
+7. Review using all five adversarial judge personas.
+8. Repair confirmed defects for at most three iterations.
+9. Re-test existing paths, save and read back the saved state.
+10. Report exact evidence, tests, unresolved risks and what remains unverified.
+
+### The five adversarial judges
+
+1. UX, Cognitive Load and Multi-Input Ergonomics.
+2. Roblox Layout, Safe Area and Device Resilience.
+3. 2D Motion, Tactile Feedback and Interruption Safety.
+4. Luau Architecture, Performance and Server Authority.
+5. Anti-Slop, Regression and Evidence Integrity.
+
+Each judge reports evidence, defects/severity, binary gate verdict, remediation and only then a score. P0/P1 defects force FAIL. Missing evidence is NOT VERIFIED. **context: fork** is a host-specific isolation hint; if the platform cannot launch separate reviewer contexts, the skill requires separately labelled sequential passes and forbids claiming they were independent.
+
+## Databases and references
+
+- **assets/ASSET-DATABASE.json** — searchable discovery/provenance records with categories, style tags, formats, use cases, source, licence evidence, Roblox permission checks and fallback.
+- **assets/QUALITY-PATTERN-DATABASE.json** — machine-readable GUI, UX, motion, engineering, asset and QA good/bad examples.
+- **library/GOOD-BAD-PATTERN-DATABASE.md** — human-readable diagnoses and retest criteria.
+- **library/DECISION-ENGINE.md** — player, developer, designer, animator, maintainer, accessibility and QA conflict resolution.
+- **library/PRODUCTION-QUALITY-GATES.md** — canonical 100-point rubric and hard acceptance gates.
+- **references/STUDIO-TOOL-CATALOG.md** — Studio panes, services, test modes and tool discovery contract.
+- **templates/SCREEN-REVIEW.md** — exact five-persona report contract.
+
+The asset database is an index, not an asset bundle or blanket licence grant. Every individual asset and Roblox permission still needs verification.
+
+## Static linter
+
+Run against one Luau file or a directory:
+
+~~~bash
+python3 scripts/lint_roblox_ui.py path/to/ScreenController.luau
+python3 scripts/lint_roblox_ui.py path/to/ui-folder/
+~~~
+
+The linter checks:
+- Missing **--!strict** on UI-related scripts.
+- Server-owned scripts that appear to tween PlayerGui/ScreenGui.
+- Deprecated global **wait**, **spawn** and **delay**.
+- Unbounded **while true** loops without visible yield or exit.
+- CanvasGroup creation inside loops.
+- Tween and event connection cleanup ownership.
+- Custom button visual tweens without an explicit **AutoButtonColor=false** decision.
+- Dynamic loader and suspicious import/network patterns for manual review.
+
+P0/P1 findings return a failing exit code. P2 findings are review warnings by default; use **--strict-warnings** to make them fail CI. The linter is a heuristic static scanner, not a Luau parser, type checker, Roblox API validator, security proof or Studio runtime test. A valid project pattern may require a contextual manual decision.
+
+## Verification
+
+From repository root, Python 3.11+:
+
+~~~bash
 python3 -m compileall -q scripts tests
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_repo.py
-```
+python3 scripts/lint_roblox_ui.py examples/luau/TweenDirector.luau
+~~~
 
-CI additionally downloads the official Luau compiler at a pinned version with a verified SHA-256 digest and compiles the bundled Luau examples. This verifies Luau syntax for those examples; it does not provide Roblox API-aware type analysis or a Studio runtime test.
+CI also verifies and compiles bundled Luau examples with a pinned official Luau compiler release and checksum. Compilation is syntax evidence; it is not Roblox API-aware type analysis or runtime evidence.
 
-For actual UI work, test in Roblox Studio using the relevant Test/Test Here/Run, Client/Server, Server & Clients and Device Emulator modes. Use physical devices when they are required and available.
+For actual interface acceptance, use Studio Script Analysis, playtest, client/server separation, Device Emulator, Output and physical devices where available. Evidence labels are defined in the skills and QA template.
 
-## What a PASS means
+## Research approach
 
-A PASS requires all applicable hard gates in `library/PRODUCTION-QUALITY-GATES.md`, including functional correctness, code integrity, no regression, security/data integrity, visual usability, responsive/input coverage, asset rights and runtime/performance checks. Missing essential evidence is NOT VERIFIED. A numerical score cannot override a failed gate or P0/P1 defect.
+The skill format follows the Agent Skills progressive-disclosure model: small discovery metadata, one focused instruction file per role, and on-demand references/assets/scripts. Examples used for research include the Roblox UI Designer skill and UI Animation skill listed in **references/REFERENCES.md**. Their useful patterns—explicit triggers, scope ownership, staged routing, context-specific references, motion intent and lifecycle—were adapted rather than copied wholesale.
 
 ## Limitations
 
-- Output quality depends on the game project, actual AI model, tool access, implementation and test coverage.
-- CI validates the repository and bundled examples; it does not certify every future generated Luau script or Roblox place.
-- Static scans cannot prove a place/plugin is malware-free.
-- Device Emulator evidence is not physical-device evidence.
-- This system does not guarantee error-free, universally compatible or AAA outcomes. It provides stricter processes for producing and verifying them.
+- A skill cannot create tools, MCP permissions or Studio runtime access that the host does not expose.
+- A screenshot, code scan or successful repository CI run cannot prove untested in-game interaction.
+- Static regex checks can miss complex syntax and can flag legitimate contextual code.
+- Asset listings and CC0/MIT/ISC labels do not replace verification of the exact item, source revision, attribution and Roblox usage permissions.
+- The system cannot guarantee error-free output, universal device support or an AAA result on every game. It makes scope, decisions, evidence, regression and recovery explicit.
 
 ## Links
 
 - Repository: https://github.com/wanfikri123/MasterOfGuiRoblox
-- Issues: https://github.com/wanfikri123/MasterOfGuiRoblox/issues
+- Release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.0.0
 - Roblox Creator documentation: https://create.roblox.com/docs
+- Agent Skills specification: https://agentskills.io/specification
+- OpenCode Skills: https://opencode.ai/docs/skills
 
-**MasterOfGuiRoblox V2.5.0 — Five specialised roles. One production workflow. Preserve first. Verify everything.**
+**Five specialist skills. One decision system. Judge the real result, not the generated code.**
