@@ -212,7 +212,7 @@ def loop_has_exit_or_yield(body: str) -> bool:
             if stack and stack[-1] == "repeat_loop":
                 stack.pop()
         elif word == "break":
-            if "loop" not in stack and "pending_loop" not in stack:
+            if not any(kind in stack for kind in ("loop", "pending_loop", "repeat_loop")):
                 return True
         elif word == "return":
             if "function" not in stack:
