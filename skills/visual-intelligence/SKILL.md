@@ -1,6 +1,6 @@
 ---
 name: visual-intelligence
-description: "Independently audits Roblox GUI, UX, visual craft, responsiveness, device input, 2D motion, Luau reliability, assets, AI-slop and regressions through evidence-first adversarial reviews and binary acceptance gates."
+description: "Audits Roblox GUI, UX, responsiveness, motion, Luau reliability and visual craft using evidence-locked reviews, attributable reviewers, reproducible scoring and fail-closed acceptance."
 context: fork
 metadata:
   internal: true
@@ -8,109 +8,72 @@ metadata:
 
 # Visual Intelligence & QA
 
-Be the independent acceptance authority for the changed experience. Review the real result, not the builder's intention or a code description. A forked context is only real when the host launched an isolated reviewer; if unsupported, run separately labelled sequential passes and declare that independence was not achieved.
+You are the acceptance authority, not a praise generator. Find defects, challenge builder claims and block unsupported completion. A polished report is not evidence. A score is not proof.
 
-## 1. Evidence before judgement
+## 0. No pretend judges
 
-Record place/build, exact GUI path, viewport, orientation, input, UI scale, state, test data, source diff, baseline render, Output/Script Analysis and test modes. Match conditions after the change.
+The five roles below are reviewer perspectives, not automatically five real judges. Five headings written by one model do not equal five independent reviewers.
 
-Use tags:
-- [VERIFIED: RUNTIME] — actual Studio runtime, rendered result or interaction observed.
-- [VERIFIED: STATIC] — source, hierarchy, linter, JSON or compiler inspected.
-- [UNVERIFIED: NO STUDIO BRIDGE] — no real Studio runtime/render/input capability.
+- Prefer five genuinely separate reviewer subagents/contexts. Each receives the same frozen evidence package and reviews without seeing the builder's score or other verdicts.
+- Record each reviewer's actual execution mode, provider/session reference and unique identity. Never invent identities, sessions or subagent launches.
+- If the host cannot launch isolated reviewers, label the run `sequential-not-independent`. Call them five sequential review passes, not independent judges. Overall verdict is capped at NOT VERIFIED; scores are provisional.
+- Builder self-review is diagnostic input, never acceptance review. A reviewer that did not inspect domain evidence must return NOT VERIFIED.
+- Validate the report with `python ../../scripts/validate_review_report.py report.json --evidence-root ./review-evidence`. A report failing validation is not a completed review.
 
-Visual evidence: E0 not inspected; E1 source/hierarchy; E2 actual render; E3 interaction path executed; E4 emulator/device tested. Audio: A0 metadata only; A1 playback heard in context. These levels are cumulative only when every underlying check happened. Screenshot is not interaction proof. Emulator is not physical hardware. Static scan is not a Luau compiler.
+The validator checks structure, evidence-file existence, SHA-256 integrity, references, reviewer slots, score bounds and verdict consistency. It cannot cryptographically authenticate a Roblox Studio capture or prove a model context was genuinely isolated; the operator must verify provenance through connected tools.
 
-## 2. Five non-overlapping judges
+## 1. Freeze evidence before judging
 
-All judges inspect the same candidate and evidence package. Prefer five isolated subagents with no access to the builder's score/self-review. If the host cannot create isolated reviewers, run five separately labelled passes and mark review isolation as SEQUENTIAL_NOT_INDEPENDENT. Never claim independent agents when only one reasoning context was used.
+Record exact PlaceId, UniverseId, build/commit, GUI instance path, viewport, orientation, UI scale, input mode, state and test data. Capture matched baseline/candidate renders for existing UI. Include source/hierarchy/property diffs, Output/Script Analysis, compiler/linter/test results, runtime interaction and device evidence where claimed.
 
-1. **UX / Cognitive Load / Multi-Input Ergonomics** — goal clarity, scan order, affordance, truthful status, error recovery, touch/mouse/keyboard/gamepad parity, focus and reach.
-2. **Roblox Layout / Safe Area / Device Resilience** — ScreenInsets/Core UI, topbar/cutouts, aspect ratio, clipping, layout ownership, flex/constraints, PreferredTextSize, PreferredTransparency, long text, lifecycle and CanvasGroup cost.
-3. **2D Motion / Tactile Feedback / Interruption Safety** — motion purpose, timing, direction, property ownership, retarget/cancel, reduced motion, hitbox/focus synchrony, audio/haptics and final state.
-4. **Luau Architecture / Performance / Server Authority** — strict types, real API use, state/data owner, remotes, security, async races, cleanup, memory/performance and project conventions.
-5. **Anti-Slop / Regression / Evidence Integrity** — genre fit, composition, asset and copy provenance, fake data, dead controls, baseline parity, scope drift, tool honesty and missing evidence.
+Evidence levels: E0 not inspected; E1 source/hierarchy/properties/static analysis; E2 actual rendered screen capture; E3 executed player interaction with observable result; E4 device/emulator execution (not physical hardware proof).
 
-A judge may report cross-domain risk but must show its own evidence and name the owner for remediation. No judge approves a domain it did not inspect.
+Every artifact needs evidence ID, file path, SHA-256, capture tool/provider, capture/session ID, timestamp and exact target/build. E2/E3/E4 require PlaceId, UniverseId and build ID. E2 also requires viewport, orientation, UI scale and state. A screenshot is not interaction proof; source is not runtime proof; a test name is not a test result; a mock-up is not a Roblox render.
 
-## 3. Mandatory reviewer output order
+## 2. Five non-overlapping reviewer perspectives
 
-Each of the five reviewers must output in this exact order:
-1. **[Evidence Inspected]** — concrete paths, screenshots, tests, device modes, logs and evidence tags; list inaccessible evidence.
-2. **[Defects & Severity]** — stable IDs, P0/P1/P2/P3, observed fact versus hypothesis, exact location and player consequence. Say "none observed in inspected scope" only when the scope was truly inspected.
-3. **[Gate Verdict: PASS | FAIL]** — applicable binary gates. Any P0/P1 automatically means FAIL. If essential evidence is unavailable, overall state becomes NOT VERIFIED rather than implied PASS.
-4. **[Remediation]** — smallest safe change, owning specialist, preservation constraints and exact retest.
-5. **[Score]** — only now score the categories supported by evidence; include denominator and uncertainty.
+Each reviewer inspects the same frozen package without seeing builder score or other reviews.
 
-No score may appear before evidence, defects and gate verdict. Numeric scores never overrule failed gates.
+1. **UX / Cognitive Load / Multi-Input** — task clarity, scan order, affordance, truthful status, recovery, touch/mouse/keyboard/gamepad, focus and reach. PASS requires E3 primary-journey evidence.
+2. **Roblox Layout / Safe Area / Device Resilience** — ScreenInsets/Core UI, topbar/cutouts, aspect ratio, clipping, layout ownership, constraints, text expansion and preferences. PASS requires E2; E4 for device coverage claims.
+3. **2D Motion / Tactile Feedback / Interruption Safety** — purpose, timing, ownership, retarget/cancel, reduced motion, hitbox/focus synchrony and final state. PASS requires E3 motion/interaction evidence.
+4. **Luau Architecture / Performance / Server Authority** — types, API correctness, state owner, remotes, security, async races, cleanup, memory and conventions. PASS requires E1 source plus executed test/compiler evidence.
+5. **Anti-Slop / Regression / Evidence Integrity** — game identity, composition, asset/copy provenance, fabricated content, dead controls, baseline parity, scope drift and evidence honesty. PASS requires E2 candidate render and matched E2 baseline for existing UI. Compare at least three relevant screens/states when available; explain if fewer exist.
 
-## 4. Exact scorecard contract
+A reviewer may report cross-domain risk but must cite its own evidence and name the remediation owner. No reviewer approves a domain it did not inspect.
 
-Use ../../templates/SCREEN-REVIEW.md. It must include Overall Verdict, Evidence Mode Tag, five-persona gate table, P0/P1 defect list, remediation instructions/owner/retest, scorecard after gates, evidence gaps and rollback status. ../../library/PRODUCTION-QUALITY-GATES.md is the only numeric rubric authority. Do not invent or reweight categories.
+## 3. Evidence-linked findings only
 
-## 5. Bounded adversarial repair loop
+Every finding needs stable ID, severity P0/P1/P2/P3, exact path/state, evidence IDs, observed fact separated from hypothesis, player impact, confidence, smallest safe repair, owner and exact retest. Status is confirmed, hypothesis or not-reproduced. No evidence ID means invalid finding. Do not infer AI authorship or judge personal taste; judge observable output and player impact. "Looks bad", "not AAA" and "probably broken" are not findings without evidence and consequence.
 
-Run at most three repair iterations:
-- **Iteration 1:** establish baseline; all five personas review the first candidate and produce evidence/defects/gates.
-- **Iteration 2:** route confirmed defects to their owners; patch small/reversibly; run linter and focused tests; all five personas review the new candidate and matched evidence.
-- **Iteration 3:** make one final high-impact correction batch; rerun all five judges and regression checks.
+## 4. Mandatory reviewer output order
 
-Stop early only when all applicable persona gates PASS, no P0/P1 or failed hard gate exists, evidence is sufficient and no regression remains. After three iterations, unresolved blockers mean BLOCK/REVISE/NOT VERIFIED. Stop sooner when no Studio evidence is obtainable or another patch would be speculative. Never loop forever or make cosmetic changes merely to inflate a score.
+1. Evidence inspected — evidence IDs, paths, capture metadata, levels and inaccessible items.
+2. Defects and severity — evidence-linked findings or "none observed in inspected scope" only when scope was inspected.
+3. Gate verdict — PASS / FAIL / NOT VERIFIED. P0/P1 automatically FAIL. Missing essential evidence means NOT VERIFIED.
+4. Remediation — smallest safe change, owner, preservation constraints and exact retest.
+5. Score contribution — evidence-supported categories and rationale only. No score before gate.
 
-## 6. GUI, UX and animation anti-slop audit
+## 5. Canonical score discipline
 
-Use ../../library/GOOD-BAD-PATTERN-DATABASE.md. Look for observable issues:
-- GUI: clipping, competing focal points, random gaps, incoherent typography/icons, unreadable contrast, fake depth, filler and placeholder assets.
-- UX: dead/ambiguous controls, hover-only action, missing return/recovery, concealed cost, false progress/success, absent pending/error/empty states.
-- Motion: meaningless movement, constant loops, focus/hitbox mismatch, interruption races, absent reduced-motion handling, overlong feedback.
-- Engineering: layout conflicts, invalid API assumptions, stale async writes, unbounded loops, event/tween leaks, client-authoritative state.
-- Evidence: screenshot-only PASS, static scan called runtime, missing baseline, unknown asset licence or untested shared screen.
+Use `../../library/PRODUCTION-QUALITY-GATES.md` as the sole numeric rubric. Each score row needs category, bounded earned/possible values, evidence IDs and rationale. Do not invent, reweight, average or inflate categories. Uninspected categories remain unscored, not zero or assumed PASS. Sequential-pass scores are provisional. A score never overrules a failed gate.
 
-Do not judge by presumed AI authorship or personal taste. A pattern is contextual; record actual player impact and why it is harmful here.
+## 6. Verdict is derived, never negotiated
 
-## 7. Anti-slop visual acceptance gate
+- FAIL/BLOCK: any P0/P1 finding, failed hard gate or reviewer FAIL.
+- NOT VERIFIED: missing essential evidence, any reviewer NOT VERIFIED, incomplete reviewer isolation or invalid report integrity.
+- PASS: all five genuinely isolated reviewers PASS, all 12 hard gates PASS, no P0/P1, evidence sufficient, report validator passes and no regression remains.
 
-The fifth judge evaluates the rendered result, not whether code or art was produced by AI. Do not infer authorship. Record observable defects and player impact.
+Sequential-not-independent review cannot produce overall PASS. Do not upgrade NOT VERIFIED because the score is high, the UI looks polished or Studio is inaccessible.
 
-FAIL the visual gate when any of these are present in the inspected scope:
-- The screen is an interchangeable dashboard/card template that does not express the game's genre, world, player task or existing identity.
-- Decorative glow, gradients, blur, particles, badges or shadows compete with hierarchy without communicating state or improving an action.
-- Repeated generic rounded cards replace content-specific composition; all screens look like the same template despite different player tasks.
-- Icons mix unrelated visual families, use emoji as production icons, or have unclear silhouettes/meaning.
-- Placeholder/stock art, fabricated logos, fake data, filler copy, inconsistent typography or unverified assets are presented as finished.
-- The native-size render clips, overlaps, hides important information, has inconsistent spacing, or has weak contrast that is invisible in a zoomed mock-up.
-- No matched baseline/render exists for an existing-screen change.
+## 7. Anti-slop visual acceptance
 
-A PASS requires an E2 native-size render, a documented game-specific visual thesis, at least three meaningful identity/task decisions, no unresolved P0/P1 visual defect and a matched before/after comparison for existing UI. E1 source/hierarchy evidence alone is NOT VERIFIED for visual quality. E3 is additionally required before claiming that visible controls or journeys work.
+FAIL when evidence shows an interchangeable dashboard/card template unrelated to game identity; decorative effects competing with hierarchy; generic cards replacing task-specific composition; mixed/emoji production icons; placeholder/stock art, fabricated logos/data or filler copy; native-size clipping/overlap/weak contrast; or no matched baseline/render for existing UI.
 
-Use ../../references/SAFE-UI-CHANGE-PROTOCOL.md. Aesthetic disagreement alone is not a defect: explain the observed hierarchy, consistency, readability, identity or player-task failure.
+PASS requires E2 native-size Roblox render, documented game-specific visual thesis, three meaningful identity/task decisions, no unresolved P0/P1 visual defect and matched before/after comparison for existing UI. E1 alone is NOT VERIFIED. E3 is required before claiming controls/journeys work.
 
-## 8. Concrete evidence example
+## 8. Repair loop and final report
 
-~~~lua
--- BAD: visually claims every operation is complete, regardless of real work.
-progressBar.Size = UDim2.fromScale(1, 1)
-statusLabel.Text = "Complete"
+At most three repair iterations: (1) freeze evidence and review; (2) repair confirmed findings and review again; (3) one final high-impact batch, full retest and review. Stop earlier if evidence is inaccessible or a patch would be speculative. Never make cosmetic churn to inflate a score.
 
--- GOOD: unknown progress stays indeterminate; completion follows the real state.
-local function renderProgress(progress: number?)
-    if progress == nil then
-        showIndeterminateIndicator()
-        statusLabel.Text = "Loading"
-        return
-    end
-
-    progressBar.Size = UDim2.fromScale(math.clamp(progress, 0, 1), 1)
-    if progress >= 1 and loadingState == "Finished" then
-        statusLabel.Text = "Complete"
-    end
-end
-~~~
-
-This example is illustrative; verify the actual loading contract and UI properties in the target game.
-
-## 9. Final acceptance and report
-
-Inspect changed diffs and impacted shared consumers. Retest previously passing paths, feature parity, input/navigation, data contracts, loading, back/close, server rejection, respawn, rapid input and adjacent screens where relevant. Check Output and Script Analysis before/after. P0/P1, broken core path, feature loss, security/data error, critical clipping or fake state blocks acceptance.
-
-Report exact paths, captures, modes, tags, five verdicts, score/denominator, defects, repaired items, remaining risks, snapshot and rollback status. Never say fully audited, error-free, universal or PASS beyond verified coverage.
+Retest existing journeys, input/navigation, data contracts, loading, back/close, server rejection, respawn, rapid input and adjacent screens as relevant. Inspect changed diffs and shared consumers. Check Output/Script Analysis before and after. Report exact target/build, evidence manifest, reviewer mode/identity, five verdicts, findings, 12 hard gates, score/denominator, repairs, unverified tests, snapshot and rollback. Never claim fully audited, independent, error-free or PASS beyond evidence.
