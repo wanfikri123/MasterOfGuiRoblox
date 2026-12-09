@@ -185,6 +185,25 @@ class SkillInstallerTests(unittest.TestCase):
             self.assertEqual(len(backups), 2)
             self.assertEqual(len({path.name for path in backups}), 2)
 
+    def test_failed_first_install_removes_all_new_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            real_atomic_write = installer._atomic_write
+            calls = {"count": 0}
+
+            def fail_once(destination, data, mode=0o644):
+                calls["count"] += 1
+                if calls["count"] == 2:
+                    raise OSError("injected first-install failure")
+                return real_atomic_write(destination, data, mode)
+
+            with patch.object(installer, "_atomic_write", side_effect=fail_once):
+                with self.assertRaises(RuntimeError):
+                    install(ROOT, "opencode", "project", project)
+
+            base = project / ".opencode"
+            self.assertFalse([path for path in base.rglob("*") if path.is_file()])
+
     def test_failed_force_install_rolls_back_all_replaced_files(self):
         with tempfile.TemporaryDirectory() as temp:
             project = Path(temp)
