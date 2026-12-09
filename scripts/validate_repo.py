@@ -35,13 +35,10 @@ def add_error(errors: list[str], message: str) -> None:
 def parse_frontmatter(path: Path, errors: list[str]) -> dict[str, str]:
     text = path.read_text(encoding="utf-8")
     rel = path.relative_to(ROOT).as_posix()
-    if not text.startswith("---
-"):
+    if not text.startswith("---\n"):
         add_error(errors, f"Missing YAML frontmatter: {rel}")
         return {}
-    close = text.find("
----
-", 4)
+    close = text.find("\n---\n", 4)
     if close < 0:
         add_error(errors, f"Unclosed YAML frontmatter: {rel}")
         return {}
