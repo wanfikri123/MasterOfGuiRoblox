@@ -137,6 +137,11 @@ def loop_ranges(code: str) -> list[tuple[int, int, str]]:
 
 def loop_has_exit_or_yield(body: str) -> bool:
     """Check loop-level exits without accepting return/break in nested scopes."""
+    # loop_ranges includes the loop header; exclude it so the outer loop itself
+    # does not make every break look like a nested-loop break.
+    header = re.search(r"^\\s*(?:while|for)\\b.*?\\bdo\\b", body, re.S)
+    if header:
+        body = body[header.end():]
     if re.search(
         r"\btask\.wait\s*\(|\b(?:Heartbeat|RenderStepped|Stepped)\s*:\s*Wait\s*\(|:\s*Wait\s*\(",
         body,
