@@ -35,10 +35,13 @@ def add_error(errors: list[str], message: str) -> None:
 def parse_frontmatter(path: Path, errors: list[str]) -> dict[str, str]:
     text = path.read_text(encoding="utf-8")
     rel = path.relative_to(ROOT).as_posix()
-    if not text.startswith("---\n"):
+    if not text.startswith("---
+"):
         add_error(errors, f"Missing YAML frontmatter: {rel}")
         return {}
-    close = text.find("\n---\n", 4)
+    close = text.find("
+---
+", 4)
     if close < 0:
         add_error(errors, f"Unclosed YAML frontmatter: {rel}")
         return {}
@@ -506,7 +509,9 @@ def validate_release_metadata(root: Path, errors: list[str]) -> None:
         add_error(errors, f"Missing {notes.relative_to(root)}")
     else:
         content = notes.read_text(encoding="utf-8")
-        markers = [version_label, "292 exact tool identifiers", "Roblox Studio MCP tool catalog", "built-in Python installer"]\n        if version_value == "3.9.0":\n            markers.extend(("Professional Roblox UI", "Design Knowledge Base", "2D motion", "full-package ZIP", "SHA-256"))
+        markers = [version_label, "292 exact tool identifiers", "Roblox Studio MCP tool catalog", "built-in Python installer"]
+        if version_value == "3.9.0":
+            markers.extend(("Professional Roblox UI", "Design Knowledge Base", "2D motion", "full-package ZIP", "SHA-256"))
         if version_value == "3.5.0":
             markers.extend(("Safe UI Change Protocol", "complete skill loading", "anti-slop", "Vercel Skills CLI"))
         for marker in markers:
