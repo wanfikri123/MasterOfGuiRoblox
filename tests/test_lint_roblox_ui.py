@@ -93,5 +93,87 @@ local b = 2"""
         self.assertFalse([f for f in findings if f.severity in ("P0", "P1")])
 
 
+    def test_nested_callback_yield_does_not_hide_unbounded_loop(self):
+        source = """--!strict
+while true do
+    button.Activated:Connect(function()
+        task.wait()
+    end)
+    update()
+end"""
+        self.assertIn("UI004", self.codes(source))
+
+    def test_nested_helper_yield_does_not_hide_unbounded_loop(self):
+        source = """--!strict
+while true do
+    local function waitForSignal()
+        RunService.Heartbeat:Wait()
+    end
+    update()
+end"""
+        self.assertIn("UI004", self.codes(source))
+
+    def test_yield_inside_outer_loop_conditional_is_accepted(self):
+        source = """--!strict
+while true do
+    if pending then
+        task.wait(0.1)
+    end
+    update()
+end"""
+        self.assertNotIn("UI004", self.codes(source))
+
+    def test_unrelated_function_tween_cancel_does_not_satisfy_cleanup(self):
+        source = """--!strict
+local function create()
+    local tween = TweenService:Create(frame, info, {})
+end
+local function cleanup()
+    tween:Cancel()
+end"""
+        self.assertIn("UI006", self.codes(source))
+
+    def test_nested_cleanup_closure_can_own_tween(self):
+        source = """--!strict
+local function mount()
+    local tween = TweenService:Create(frame, info, {})
+    local function cleanup()
+        tween:Cancel()
+    end
+end"""
+        self.assertNotIn("UI006", self.codes(source))
+
+    def test_unrelated_function_disconnect_does_not_satisfy_connection_cleanup(self):
+        source = """--!strict
+local function connect()
+    local connection = button.Activated:Connect(function() end)
+end
+local function cleanup()
+    connection:Disconnect()
+end"""
+        self.assertIn("UI007", self.codes(source))
+
+    def test_nested_cleanup_closure_can_own_connection(self):
+        source = """--!strict
+local function mount()
+    local connection = button.Activated:Connect(function() end)
+    local function cleanup()
+        connection:Disconnect()
+    end
+end"""
+        self.assertNotIn("UI007", self.codes(source))
+
+
+    def test_nested_repeat_break_does_not_hide_unbounded_outer_loop(self):
+        source = """--!strict
+while true do
+    repeat
+        break
+    until finished
+    update()
+end"""
+        self.assertIn("UI004", self.codes(source))
+
+
 if __name__ == "__main__":
     unittest.main()

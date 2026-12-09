@@ -38,7 +38,7 @@ The installer test suite covers:
 - First-install and multi-target planning behavior.
 - Dry-run non-mutation.
 
-The UI linter regression suite separately covers nested-function returns, nested-loop breaks, outer-loop breaks, and cleanup ownership tied to the specific tween/connection variable.
+The UI linter regression suite separately covers nested-function returns and yields, nested `for`/`while`/`repeat` breaks, outer-loop breaks, yields inside outer-loop conditionals, and tween/connection cleanup ownership constrained to the owning function while permitting nested cleanup closures.
 
 ## Explicit limitations
 
