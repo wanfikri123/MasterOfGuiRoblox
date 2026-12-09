@@ -164,5 +164,16 @@ end"""
         self.assertNotIn("UI007", self.codes(source))
 
 
+    def test_nested_repeat_break_does_not_hide_unbounded_outer_loop(self):
+        source = """--!strict
+while true do
+    repeat
+        break
+    until finished
+    update()
+end"""
+        self.assertIn("UI004", self.codes(source))
+
+
 if __name__ == "__main__":
     unittest.main()
