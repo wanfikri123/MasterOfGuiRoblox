@@ -1,6 +1,8 @@
 ---
 name: motion-feedback
 description: "Designs and implements Roblox 2D UI animation, TweenService transitions, button feedback, loading/progress indicators, motion systems, haptics, UI sound, interruption safety and reduced-motion behaviour."
+metadata:
+  internal: true
 ---
 
 # Motion & Feedback Designer
