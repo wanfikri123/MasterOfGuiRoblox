@@ -1,6 +1,6 @@
 # Production Quality Gates
 
-This is the sole acceptance authority. A score never overrules a failed gate, P0/P1 defect or regression.
+This is the sole acceptance authority. A score never overrules a failed gate, P0/P1 defect or regression. A report must pass `scripts/validate_review_report.py`.
 
 ## Hard gates
 1. Player outcome fits request and game identity.
@@ -14,12 +14,15 @@ This is the sole acceptance authority. A score never overrules a failed gate, P0
 9. Shipped assets have verified creator, licence/permission, attribution and Roblox ownership.
 10. No new errors, leaks, runaway loops or material performance regression.
 11. Existing UI changes are non-destructive by default, have a verified rollback route and introduce no out-of-scope mutations.
-12. Visual output is game-specific and task-led; interchangeable templates, fabricated content and meaningless decoration fail the anti-slop gate.
+12. Visual output is game-specific and task-led; interchangeable templates, fabricated content and meaningless decoration fail anti-slop.
 
-Any P0/P1, failed gate or regression means BLOCK. Missing essential evidence means NOT VERIFIED. Repository CI is not Studio runtime evidence.
+A gate is PASS only with evidence IDs. No evidence means NOT VERIFIED, never PASS. P0/P1, failed gate or regression means BLOCK. Repository CI is not Studio runtime evidence.
 
 ## Five-persona review requirement
-Before scoring, five reviewers report evidence, defects, binary verdict and remediation: UX/cognitive load/multi-input; layout/safe area/device; motion/interruption; Luau/performance/server authority; anti-slop/regression/evidence. P0/P1 forces FAIL. Prefer isolated reviewers; sequential passes must be labelled non-independent.
+
+Five reviewer perspectives are mandatory, but five headings written by one model are not five independent judges. Independent review requires five separate contexts, distinct reviewer IDs and session references, same frozen evidence and no access to builder score/other reviews. If isolation is unavailable, label `sequential-not-independent`; overall verdict is capped at NOT VERIFIED and scores are provisional. Builder self-review is not acceptance evidence.
+
+The report validator checks structure, file containment/existence, SHA-256, evidence references, reviewer slots, score bounds and verdict arithmetic. It cannot authenticate capture provenance or prove separate model contexts; verify those from actual connected tools.
 
 ## Canonical score /100
 | Category | Points |
@@ -39,12 +42,12 @@ Before scoring, five reviewers report evidence, defects, binary verdict and reme
 | Security and data integrity | 7 |
 | **Total** | **100** |
 
-Score only evidence-supported categories. Missing evidence is not zero; report assessed/possible and unverified categories. Bands never overrule gates.
+Each awarded category needs rationale and evidence IDs; category maxima cannot be exceeded. Omit uninspected categories and report assessed/possible, not a guessed zero or automatic 100. Sequential scores are provisional. Bands never overrule gates.
 
 ## Defects and verdict
 - P0 Critical: exploit/backdoor, data loss, security or experience-wide blocker.
 - P1 Major: primary flow blocked, core screen unusable or major regression.
 - P2 Moderate: common confusion, secondary failure or meaningful accessibility defect.
-- P3 Polish: minor spacing, copy, timing or consistency issue.
+- P3 Polish: minor spacing, copy, timing or consistency defect.
 
-Each finding has stable ID, exact path, evidence, impact, cause or hypothesis, fix, snapshot, retest and result. BLOCK for P0/P1 or failed gate; REVISE for issues preventing acceptance; PASS only with sufficient evidence; NOT VERIFIED when evidence/tools are insufficient.
+Each finding needs stable ID, exact path, evidence IDs, impact, fact/hypothesis status, fix, snapshot, retest and result. BLOCK for P0/P1 or failed hard gate; REVISE for issues preventing acceptance; PASS only with sufficient evidence and five isolated reviewers; NOT VERIFIED when evidence/tools/reviewer isolation are insufficient.
