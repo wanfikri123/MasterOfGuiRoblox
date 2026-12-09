@@ -46,4 +46,11 @@ class ReviewReportTests(unittest.TestCase):
   self.report["findings"]=[{"id":"F1","severity":"P1","evidenceIds":["REN"]}]; self.assertTrue(any("Overall PASS conflicts" in x for x in validate_report(self.report,self.root)))
  def test_missing_hard_gate(self):
   self.report["hardGates"].pop(); self.assertTrue(any("exactly the 12" in x for x in validate_report(self.report,self.root)))
+ def test_gate_requires_domain_evidence(self):
+  gate=next(g for g in self.report["hardGates"] if g["id"]=="G01-player-outcome")
+  gate["evidenceIds"]=["REN"]
+  self.assertTrue(any("G01-player-outcome: PASS requires E3" in x for x in validate_report(self.report,self.root)))
+ def test_reviewer_p1_cannot_be_hidden(self):
+  self.report["reviewers"][0]["findings"]=[{"id":"UX-P1","severity":"P1","status":"confirmed","evidenceIds":["INT"],"path":"PlayerGui/HUD","impact":"Primary action blocked","remediation":"Repair input route","retest":"Replay primary flow"}]
+  self.assertTrue(any("Overall PASS conflicts" in x for x in validate_report(self.report,self.root)))
 if __name__=="__main__": unittest.main()
