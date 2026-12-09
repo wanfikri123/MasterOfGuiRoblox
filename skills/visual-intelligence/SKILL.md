@@ -74,6 +74,6 @@ PASS requires E2 native-size Roblox render, documented game-specific visual thes
 
 ## 8. Repair loop and final report
 
-At most three repair iterations: (1) freeze evidence and review; (2) repair confirmed findings and review again; (3) one final high-impact batch, full retest and review. Stop earlier if evidence is inaccessible or a patch would be speculative. Never make cosmetic churn to inflate a score.
+at most three repair iterations: (1) freeze evidence and review; (2) repair confirmed findings and review again; (3) one final high-impact batch, full retest and review. Stop earlier if evidence is inaccessible or a patch would be speculative. Never make cosmetic churn to inflate a score.
 
 Retest existing journeys, input/navigation, data contracts, loading, back/close, server rejection, respawn, rapid input and adjacent screens as relevant. Inspect changed diffs and shared consumers. Check Output/Script Analysis before and after. Report exact target/build, evidence manifest, reviewer mode/identity, five verdicts, findings, 12 hard gates, score/denominator, repairs, unverified tests, snapshot and rollback. Never claim fully audited, independent, error-free or PASS beyond evidence.
