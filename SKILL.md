@@ -39,11 +39,11 @@ When several Studio windows are open, enumerate handles and verify window/proces
 
 | Request or observed condition | Route | Mutation rule |
 |---|---|---|
-| New GUI, screen, HUD, menu or player flow | Art Director → Engineer → Motion when needed → five QA judges | Specify player goal, states and acceptance before build |
-| Existing interface looks worse, clips, breaks or regresses | QA baseline → owning specialist(s) → five QA judges | Diagnose the cause; make the smallest proven repair |
+| New GUI, screen, HUD, menu or player flow | Art Director → Engineer → Motion when needed → five QA reviewer perspectives (independence is required for PASS) | Specify player goal, states and acceptance before build |
+| Existing interface looks worse, clips, breaks or regresses | QA baseline → owning specialist(s) → five QA reviewer perspectives (independence is required for PASS) | Diagnose the cause; make the smallest proven repair |
 | Audit, critique, inspect or judge with no fix request | Five QA judges → report | Read-only; no edits |
-| 2D animation, tween, transition or interaction feedback | Motion → Engineer for lifecycle → five QA judges | Touch only related motion/state |
-| Refactor, responsive, accessibility or optimisation pass | QA baseline → affected specialists → five QA judges | Preserve public APIs and test dependants |
+| 2D animation, tween, transition or interaction feedback | Motion → Engineer for lifecycle → five QA reviewer perspectives (independence is required for PASS) | Touch only related motion/state |
+| Refactor, responsive, accessibility or optimisation pass | QA baseline → affected specialists → five QA reviewer perspectives (independence is required for PASS) | Preserve public APIs and test dependants |
 | Unrelated 3D/world/gameplay/backend task | Do not expand scope; handle only directly coupled UI | Never hijack into general game development |
 
 A combined task uses these routes in sequence. Load only selected specialists and one-hop references. A small bug fix may skip irrelevant design artefacts but never skips baseline, backup and retest.
@@ -97,7 +97,7 @@ Before acting, load the tool catalog and machine-readable registry. Match the us
 6. **Implement:** use the smallest coherent patch. Keep visual direction, state ownership, server truth and animation property ownership explicit. Read back every changed instance/source/property.
 7. **Static checks:** run scripts/lint_roblox_ui.py on changed Luau, use available Luau compiler/Studio Script Analysis, inspect warnings and validate local links/data files where relevant. A text linter is not a parser or runtime test.
 8. **Adversarial review:** run all five reviewer personas in skills/visual-intelligence/SKILL.md. Evidence and defects precede gate verdict and score. P0/P1 or failed hard gate blocks.
-9. **Repair loop:** fix confirmed defects in bounded batches, rerun relevant static/runtime checks and all five judges, maximum three iterations. Stop sooner when gates pass or evidence is inaccessible/speculative. Do not chase a score with cosmetic churn.
+9. **Repair loop:** fix confirmed defects in bounded batches, rerun relevant static/runtime checks and all five reviewer perspectives, maximum three iterations. Stop sooner when gates pass or evidence is inaccessible/speculative. Do not chase a score with cosmetic churn.
 10. **Regression/save:** repeat matched journeys, compare baseline, inspect shared consumers, save and read back saved state. Roll back if any previously passing path or unrelated screen is damaged.
 11. **Handoff:** list exact places/paths changed, decisions, preserved behaviour, snapshots, evidence tags, tests/modes, five judge verdicts, score/denominator, unresolved issues, unverified areas and rollback state.
 
@@ -134,7 +134,7 @@ The client displays and requests. The server/platform owns purchases, currency, 
 - Changes were backed up, small, reversible and read back.
 - The real implementation works; no disconnected mock-up or dead visible control was accepted.
 - Applicable static, runtime, render, interaction, client/server and device checks were actually performed.
-- Five judges reported evidence, defects and binary gates before any score.
+- Five reviewer perspectives reported evidence, defects and binary gates before any score; sequential passes are non-independent and cannot produce PASS.
 - No unresolved P0/P1, failed hard gate or introduced regression remains.
 - Missing evidence is explicitly NOT VERIFIED; snapshot and rollback are documented.
 - Final report distinguishes implemented, tested, saved, published and unverified work.
