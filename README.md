@@ -1,4 +1,4 @@
-# MasterOfGuiRoblox V3.5.0
+# MasterOfGuiRoblox V3.6.0
 
 **A production-oriented Roblox GUI skill system with universal Agent Skills installation.**
 
@@ -170,7 +170,7 @@ Visual work must be based on the actual game's screens, world, typography, asset
 9. Re-test existing paths, save and read back the saved state.
 10. Report exact evidence, tests, unresolved risks and what remains unverified.
 
-### The five adversarial judges
+### The five adversarial reviewer perspectives
 
 1. UX, Cognitive Load and Multi-Input Ergonomics.
 2. Roblox Layout, Safe Area and Device Resilience.
@@ -178,7 +178,7 @@ Visual work must be based on the actual game's screens, world, typography, asset
 4. Luau Architecture, Performance and Server Authority.
 5. Anti-Slop, Regression and Evidence Integrity.
 
-Each judge reports evidence, defects/severity, binary gate verdict, remediation and only then a score. P0/P1 defects force FAIL. Missing evidence is NOT VERIFIED. context: fork is a host-specific isolation hint; if the platform cannot launch separate reviewer contexts, the skill requires separately labelled sequential passes and forbids claiming they were independent.
+Each reviewer reports evidence, defects/severity, binary gate verdict, remediation and only then an evidence-linked score. P0/P1 defects force FAIL. Missing evidence is NOT VERIFIED. Five perspectives written by one model are not five independent judges. Independent review requires five isolated contexts with distinct recorded reviewer/session identities. Sequential passes are labelled non-independent, are capped at NOT VERIFIED and produce provisional scores only. A report validator checks evidence references, SHA-256 artifact integrity, all 12 hard gates and score arithmetic; it cannot cryptographically authenticate Studio capture provenance or prove reviewer isolation.
 
 ## Databases and references
 
