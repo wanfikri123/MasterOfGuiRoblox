@@ -1,6 +1,6 @@
 # Roblox Studio Tool and Call Catalog
 
-This describes Studio capabilities, not MCP method names. Discover exact live tools and schemas before calling.
+This describes Studio panes and capabilities, not MCP method names. For the complete 292-name MCP inventory and task routing, use ROBLOX-STUDIO-MCP-TOOL-CATALOG.md and roblox-studio-tool-registry.json. Discover exact live tools and schemas before calling.
 
 ## Ribbon
 | Tab | Tools | UI use |
