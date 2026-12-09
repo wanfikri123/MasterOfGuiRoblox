@@ -51,6 +51,8 @@ python scripts/install_skills.py --list-targets
 
 The Python installer supports 77 target IDs. Read `references/INSTALLER-SECURITY.md` before forced/shared installs. Backups and rollback reduce risk but do not guarantee crash recovery or eliminate same-user filesystem races.
 
+Vercel Skills supported-agent registry: https://github.com/vercel-labs/skills/blob/main/docs/agents.md
+
 ## Roblox Studio connection
 
 This package does not install Studio, connect MCP or grant permissions. Connect your authorised Studio integration, then ask the agent to enumerate live tools and read exact schemas. The catalog lists 292 exact tool identifiers but is not proof that every tool is connected.
