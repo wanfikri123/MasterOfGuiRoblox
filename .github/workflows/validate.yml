@@ -42,7 +42,7 @@ jobs:
           mkdir -p "$temp_root/project"
           cd "$temp_root/project"
           npx --yes skills add "$GITHUB_WORKSPACE" --skill master-of-gui-roblox --agent opencode --copy --yes --no-lockfile
-          installed="$temp_root/project/.opencode/skills/master-of-gui-roblox"
+          installed="$temp_root/project/.agents/skills/master-of-gui-roblox"
           python3 "$GITHUB_WORKSPACE/scripts/validate_skill_package.py" "$installed"
 
       - name: Check Python version
