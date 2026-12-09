@@ -24,7 +24,7 @@ Do not activate for unrelated 3D world building, modelling, general gameplay or 
 
 Enumerate the tools actually exposed in the current session: Studio MCP/plugin, filesystem/project bridge, source/property editing, command execution, browser/docs, screenshot/render capture, Output/Script Analysis, test runner, client/server simulation, device emulator, audio playback, save/export and version-control operations.
 
-For every useful tool, record exact name/provider, accepted arguments/schema, target place/window and what it can prove. Read descriptions before use. Test read-only discovery first. Use references/STUDIO-TOOL-CATALOG.md to map Studio capabilities to the type of operation. Studio menu labels are not MCP tool names.
+For every useful tool, record exact name/provider, accepted arguments/schema, target place/window and what it can prove. Read descriptions before use. Test read-only discovery first. Use references/STUDIO-TOOL-CATALOG.md for Studio panes and tests, and references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md plus references/roblox-studio-tool-registry.json for the complete supplied MCP/tool inventory (292 exact names). The registry is a routing index only; a listed name is not proof of live availability. Studio menu labels are not MCP tool names.
 
 Tag evidence precisely:
 - [VERIFIED: RUNTIME] — actual Studio runtime, rendered result or interaction was observed.
@@ -47,6 +47,21 @@ When several Studio windows are open, enumerate handles and verify window/proces
 | Unrelated 3D/world/gameplay/backend task | Do not expand scope; handle only directly coupled UI | Never hijack into general game development |
 
 A combined task uses these routes in sequence. Load only selected specialists and one-hop references. A small bug fix may skip irrelevant design artefacts but never skips baseline, backup and retest.
+
+
+## Roblox Studio tool execution contract
+
+Before acting, load the tool catalog and machine-readable registry. Match the user's requested result to the relevant domains: Studio discovery, DataModel/instances, Luau scripts, UI, animation, asset/import, 3D/Blender, lighting/material/terrain, audio/VFX, playtest/runtime/debug, performance, project/source control and Open Cloud/text chat.
+
+- Discover exact live names and schemas. Prefer the provider-native tool functions that are actually exposed, including applicable `extended_*` and camelCase variants. Similar names may have different schemas or effects.
+- Build a task-specific call chain: **identify → inspect/read → snapshot → mutate → read back → test → capture evidence → save/rollback status**. Do not blindly invoke every listed tool.
+- For code generation or edits, use the script read/search tools first, then the narrowest write tool, then read back source and run Luau checks/tests.
+- For UI work, use UI tree/build/render/preview and interaction tools where available; inspect the real runtime result, not only generated source.
+- For animation, inspect the rig/tracks/keyframes before generating or editing; sample, trace, filmstrip and replay where available.
+- For world/build/Blender/terrain/material/lighting work, inspect current scene and bounds first; snapshot before bulk generation, import or deletion; audit imported descendants and scripts.
+- For runtime/debug/performance work, start the correct playtest/client/server context, collect logs and profiler evidence, and stop the session cleanly.
+- Treat execution, HTTP, import, publishing, Open Cloud, text chat, deletion, clear, bulk and mass-edit operations as higher-risk. Require clear user scope, confirm target/environment, protect backups, and verify result.
+- A missing provider, disabled permission or unavailable MCP connection is a capability gap, not permission to imitate tool results. Report exact missing tools and use a safe alternative only when its schema and semantics are verified.
 
 ## The five production roles
 

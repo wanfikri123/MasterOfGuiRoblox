@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.2.0] - 2026-12-09
+
+### Added
+- Complete Roblox Studio MCP inventory containing 292 exact tool names supplied for this integration, grouped into task domains in a readable catalog and machine-readable JSON registry.
+- Master Operator tool-execution contract: discover live capabilities and schemas, map tasks to tools, verify Studio identity, snapshot before risky edits, read back writes and capture real runtime evidence.
+- Repository validation and tests that ensure the complete 292-name inventory appears in both catalog formats and is referenced by the root skill.
+
+### Changed
+- Updated README and release metadata to explain the difference between a skill's tool registry and a real MCP connection. A listed name is not treated as proof of live availability or permission.
+- Preserved all 77 native Python installer targets and universal Agent Skills CLI installation from V3.1.0.
+
+### Preserved
+- Exactly five roles, the five-persona QA system, Luau UI linter and existing production-quality gates.
+- V3.1.0, V3.0.0 and V2.5.0 releases remain immutable.
+
 ## [3.1.0] - 2026-12-09
 
 ### Added

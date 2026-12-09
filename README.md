@@ -1,8 +1,8 @@
-# MasterOfGuiRoblox V3.1.0
+# MasterOfGuiRoblox V3.2.0
 
 **A production-oriented Roblox GUI skill system with universal Agent Skills installation.**
 
-MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.1.0 makes the package installable across the wider Agent Skills ecosystem, not only five manually selected editors.
+MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.2.0 adds a complete 292-name Roblox Studio MCP tool registry and task-to-tool routing while preserving universal Agent Skills installation across compatible hosts.
 
 ## What it installs
 
@@ -130,6 +130,19 @@ Use references/STUDIO-TOOL-CATALOG.md to understand:
 
 For LOBBY, JAPAN DIMENSION and NETHER DIMENSION, the agent must enumerate live Studio windows and verify each PlaceId, UniverseId, local file and expected hierarchy before editing. Window order or focus is not proof of place identity.
 
+## Roblox Studio MCP tool registry
+
+V3.2.0 includes a complete catalog of **292 exact tool identifiers** supplied for the Roblox Studio integration. It groups the tools into Studio discovery, DataModel/instances, Luau scripts, UI, animation, assets, Blender/build, environment/lighting/physics, terrain, audio/VFX, runtime/playtest/debug, profiling, project/source-control and Open Cloud/text-chat domains.
+
+- Human-readable routing guide: references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md
+- Machine-readable registry: references/roblox-studio-tool-registry.json
+
+The Master Operator reads the registry and maps each task to a suitable tool chain: identify the Studio session, inspect/read, snapshot, mutate, read back, test, capture evidence and save/verify. It is instructed to use relevant available tools rather than blindly call all 292.
+
+**Important:** the registry records the exact names provided for this project; it does not itself connect an MCP server, grant permissions, or prove that every name is currently exposed. Every AI agent must enumerate its live connected tools and inspect the provider's actual description and argument schema. Missing tools are reported as unavailable instead of being simulated. Extended and camelCase names remain distinct until the provider verifies that their behavior is equivalent.
+
+Before using the skill, connect the Roblox Studio MCP/plugin integration in the target AI agent and make sure the tools appear in that agent's tool list. Installation of the skill alone cannot create that connection.
+
 ## How the agent works
 
 1. Discover capabilities and exact tool schemas.
@@ -160,7 +173,8 @@ Each judge reports evidence, defects/severity, binary gate verdict, remediation 
 - library/GOOD-BAD-PATTERN-DATABASE.md — human-readable diagnoses and retest criteria.
 - library/DECISION-ENGINE.md — player, developer, designer, animator, maintainer, accessibility and QA conflict resolution.
 - library/PRODUCTION-QUALITY-GATES.md — canonical 100-point rubric and hard acceptance gates.
-- references/STUDIO-TOOL-CATALOG.md — Studio panes, services, test modes and tool discovery contract.
+- references/STUDIO-TOOL-CATALOG.md — Studio panes, services and test modes.
+- references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md and references/roblox-studio-tool-registry.json — 292 exact MCP tool identifiers, task routing and live-schema safety contract.
 - templates/SCREEN-REVIEW.md — exact five-persona report contract.
 
 The asset database is an index, not an asset bundle or blanket licence grant. Every individual asset and Roblox permission still needs verification.
@@ -203,7 +217,7 @@ CI also verifies and compiles bundled Luau examples with a pinned official Luau 
 ## Links
 
 - Repository: https://github.com/wanfikri123/MasterOfGuiRoblox
-- Latest release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.1.0
+- Latest release: https://github.com/wanfikri123/MasterOfGuiRoblox/releases/tag/v3.2.0
 - Vercel Skills CLI: https://github.com/vercel-labs/skills
 - Supported agent paths: https://github.com/vercel-labs/skills/blob/main/docs/agents.md
 - Agent Skills specification: https://agentskills.io/specification

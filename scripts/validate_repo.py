@@ -229,6 +229,55 @@ def validate_studio_catalog(root: Path, errors: list[str]) -> None:
             add_error(errors, f"Studio tool catalog missing: {marker}")
 
 
+def validate_roblox_tool_registry(root: Path, errors: list[str]) -> None:
+    registry_path = root / "references/roblox-studio-tool-registry.json"
+    catalog_path = root / "references/ROBLOX-STUDIO-MCP-TOOL-CATALOG.md"
+    if not registry_path.is_file():
+        add_error(errors, "Missing machine-readable Roblox Studio MCP tool registry")
+        return
+    if not catalog_path.is_file():
+        add_error(errors, "Missing human-readable Roblox Studio MCP tool catalog")
+        return
+    try:
+        data = json.loads(registry_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        add_error(errors, f"Invalid Roblox Studio tool registry JSON: {exc}")
+        return
+    tools = data.get("tools")
+    if data.get("schemaVersion") != 1 or not isinstance(tools, list):
+        add_error(errors, "Roblox Studio tool registry schema or tools array is invalid")
+        return
+    names: list[str] = []
+    for index, tool in enumerate(tools):
+        if not isinstance(tool, dict):
+            add_error(errors, f"Roblox Studio tool record {index} must be an object")
+            continue
+        name = tool.get("name")
+        domain = tool.get("domain")
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
+            add_error(errors, f"Roblox Studio tool record {index} has an invalid exact name")
+            continue
+        if not isinstance(domain, str) or not domain:
+            add_error(errors, f"Roblox Studio tool record {index} has no domain: {name}")
+        names.append(name)
+    if len(names) != len(set(names)):
+        add_error(errors, "Roblox Studio tool registry contains duplicate names")
+    if data.get("toolCount") != len(names) or len(names) != 292:
+        add_error(errors, f"Roblox Studio tool registry must contain 292 unique names; found {len(names)}")
+
+    catalog = catalog_path.read_text(encoding="utf-8")
+    missing = [name for name in names if f"**{name}**" not in catalog]
+    if missing:
+        add_error(errors, f"Human-readable tool catalog is missing names: {', '.join(missing[:12])}")
+
+    root_skill = root / "SKILL.md"
+    if root_skill.is_file():
+        skill_text = root_skill.read_text(encoding="utf-8")
+        for marker in ("ROBLOX-STUDIO-MCP-TOOL-CATALOG.md", "roblox-studio-tool-registry.json", "Roblox Studio tool execution contract"):
+            if marker not in skill_text:
+                add_error(errors, f"Root skill does not route agents to tool registry: {marker}")
+
+
 def validate_review_template(root: Path, errors: list[str]) -> None:
     path = root / "templates/SCREEN-REVIEW.md"
     if not path.is_file():
@@ -378,7 +427,7 @@ def validate_release_metadata(root: Path, errors: list[str]) -> None:
         add_error(errors, f"Missing {notes.relative_to(root)}")
     else:
         content = notes.read_text(encoding="utf-8")
-        for marker in (version_label, "universal Agent Skills installation", "native-path installation", "built-in Python installer"):
+        for marker in (version_label, "292 exact tool identifiers", "Roblox Studio MCP tool catalog", "built-in Python installer"):
             if marker.lower() not in content.lower():
                 add_error(errors, f"{tag} release notes missing: {marker}")
 
@@ -400,6 +449,7 @@ def validate_repository(root: Path = ROOT) -> tuple[list[str], list[str]]:
     validate_asset_database(root, errors)
     validate_pattern_database(root, errors)
     validate_studio_catalog(root, errors)
+    validate_roblox_tool_registry(root, errors)
     validate_review_template(root, errors)
     validate_tween_example(root, errors)
     validate_linter_example(root, errors, warnings)
