@@ -72,3 +72,29 @@ jobs:
             echo "Compiling $file"
             "$LUAU_COMPILER" "$file" >/dev/null
           done
+  installer-platform:
+    name: Installer security (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run installer adversarial tests
+        shell: bash
+        run: |
+          if command -v python3 >/dev/null 2>&1; then
+            PYTHON=python3
+          else
+            PYTHON=python
+          fi
+          "$PYTHON" -m compileall -q scripts tests
+          "$PYTHON" -m unittest discover -s tests -p 'test_install_skills.py' -v
