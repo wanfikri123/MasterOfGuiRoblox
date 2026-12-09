@@ -38,6 +38,15 @@ For each perspective, report evidence first, defects second, gate verdict third,
 
 No evidence ID means invalid finding. Hypotheses must not be reported as confirmed defects.
 
+### P0/P1 blockers
+
+List every P0/P1 with evidence IDs, player impact, owner, repair and retest. Any P0/P1 blocks acceptance.
+
+## Remediation instructions
+
+| Priority | Finding IDs | Smallest safe patch | Owner | Preserve constraints | Retest evidence |
+|---|---|---|---|---|---|
+
 ## Hard gates
 | Gate ID | Gate | PASS / FAIL / NOT VERIFIED | Evidence IDs | Explanation |
 |---|---|---|---|---|
