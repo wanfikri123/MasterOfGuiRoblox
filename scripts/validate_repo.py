@@ -536,6 +536,7 @@ def validate_repository(root: Path = ROOT) -> tuple[list[str], list[str]]:
     validate_quality_rubric(root, errors)
     validate_asset_database(root, errors)
     validate_pattern_database(root, errors)
+    validate_design_knowledge_base(root, errors)
     validate_studio_catalog(root, errors)
     validate_roblox_tool_registry(root, errors)
     validate_review_template(root, errors)
