@@ -194,8 +194,10 @@ def loop_has_exit_or_yield(body: str) -> bool:
     stack: list[str] = []
     for token in tokens.finditer(body):
         word = token.group(1)
-        if word in ("function", "if", "repeat"):
+        if word in ("function", "if"):
             stack.append(word)
+        elif word == "repeat":
+            stack.append("repeat_loop")
         elif word in ("for", "while"):
             stack.append("pending_loop")
         elif word == "do":
@@ -207,7 +209,7 @@ def loop_has_exit_or_yield(body: str) -> bool:
             if stack:
                 stack.pop()
         elif word == "until":
-            if stack and stack[-1] == "repeat":
+            if stack and stack[-1] == "repeat_loop":
                 stack.pop()
         elif word == "break":
             if "loop" not in stack and "pending_loop" not in stack:
