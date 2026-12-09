@@ -2,7 +2,7 @@
 
 **A production-oriented Roblox GUI skill system with universal Agent Skills installation.**
 
-MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.2.0 makes the package installable across the wider Agent Skills ecosystem, not only five manually selected editors.
+MasterOfGuiRoblox gives compatible AI coding agents a five-role workflow for Roblox 2D GUI, UX, motion, Luau engineering and evidence-first adversarial QA. V3.2.0 adds a complete 292-name Roblox Studio MCP tool registry and task-to-tool routing while preserving universal Agent Skills installation across compatible hosts.
 
 ## What it installs
 
